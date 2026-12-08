@@ -7,4262 +7,4262 @@ base $7E8000
 ;===================================================================================================
 
 ROUTINE_7E8000:
-#_7E8000: JMP StoryTimeCutscene_Initialize
+|7E8000| JMP StoryTimeCutscene_Initialize
 
 ;===================================================================================================
 
 ROUTINE_7E8003:
-#_7E8003: JMP StoryTimeCutscene_Main
+|7E8003| JMP StoryTimeCutscene_Main
 
 ;===================================================================================================
 
 StoryTimeCutscene_Initialize:
-#_7E8006: PEA.w $0000
-#_7E8009: PLB
-#_7E800A: PLB
+|7E8006| PEA.w $0000
+|7E8009| PLB
+|7E800A| PLB
 
-#_7E800B: CMP.w #$0003
-#_7E800E: BNE .not_three
+|7E800B| CMP.w #$0003
+|7E800E| BNE .not_three
 
-#_7E8010: LDA.w #$0004
-#_7E8013: BRA .continue
+|7E8010| LDA.w #$0004
+|7E8013| BRA .continue
 
 .not_three
-#_7E8015: CMP.w #$0004
-#_7E8018: BNE .continue
+|7E8015| CMP.w #$0004
+|7E8018| BNE .continue
 
-#_7E801A: LDA.w #$0003
-#_7E801D: BRA .continue
+|7E801A| LDA.w #$0003
+|7E801D| BRA .continue
 
 ;---------------------------------------------------------------------------------------------------
 
 .continue
-#_7E801F: STA.b $22
+|7E801F| STA.b $22
 
-#_7E8021: LDA.w #$00FD ; SFX FD - Fade music
-#_7E8024: STA.l $0004A0
+|7E8021| LDA.w #$00FD ; SFX FD - Fade music
+|7E8024| STA.l $0004A0
 
-#_7E8028: JSL ResetOBSELandOAM_long
+|7E8028| JSL ResetOBSELandOAM_long
 
-#_7E802C: LDA.b $22
-#_7E802E: DEC A
-#_7E802F: ASL A
-#_7E8030: STA.w $080A
+|7E802C| LDA.b $22
+|7E802E| DEC A
+|7E802F| ASL A
+|7E8030| STA.w $080A
 
-#_7E8033: JSR StoryTimeCutscene_ClearSpriteMemory
-#_7E8036: JSL ROUTINE_00D912_long
+|7E8033| JSR StoryTimeCutscene_ClearSpriteMemory
+|7E8036| JSL ROUTINE_00D912_long
 
-#_7E803A: LDA.w #$0000
-#_7E803D: STA.w $0520
+|7E803A| LDA.w #$0000
+|7E803D| STA.w $0520
 
-#_7E8040: LDA.w #$0001
-#_7E8043: STA.l $7E258C
-#_7E8047: STA.l $7E258E
+|7E8040| LDA.w #$0001
+|7E8043| STA.l $7E258C
+|7E8047| STA.l $7E258E
 
-#_7E804B: STZ.w $0F02
+|7E804B| STZ.w $0F02
 
-#_7E804E: STZ.w $0800
-#_7E8051: STZ.w $0804
-#_7E8054: STZ.w $0806
-#_7E8057: STZ.w $0808
+|7E804E| STZ.w $0800
+|7E8051| STZ.w $0804
+|7E8054| STZ.w $0806
+|7E8057| STZ.w $0808
 
-#_7E805A: STZ.w $0506
-#_7E805D: STZ.w $0508
+|7E805A| STZ.w $0506
+|7E805D| STZ.w $0508
 
-#_7E8060: INC.w $0500
+|7E8060| INC.w $0500
 
-#_7E8063: RTL
+|7E8063| RTL
 
 ;===================================================================================================
 
 StoryTimeCutscene_Main:
-#_7E8064: LDA.w $0F02
-#_7E8067: BNE .just_go
+|7E8064| LDA.w $0F02
+|7E8067| BNE .just_go
 
-#_7E8069: LDA.w $0546
-#_7E806C: AND.w #$1000
-#_7E806F: BEQ .just_go
+|7E8069| LDA.w $0546
+|7E806C| AND.w #$1000
+|7E806F| BEQ .just_go
 
-#_7E8071: INC.w $0F02
+|7E8071| INC.w $0F02
 
-#_7E8074: LDA.w #$0001
-#_7E8077: TRB.w $0530
+|7E8074| LDA.w #$0001
+|7E8077| TRB.w $0530
 
-#_7E807A: LDA.w #$0005
-#_7E807D: STA.w $0506
+|7E807A| LDA.w #$0005
+|7E807D| STA.w $0506
 
-#_7E8080: DEC A
-#_7E8081: STA.w $0508
+|7E8080| DEC A
+|7E8081| STA.w $0508
 
 .just_go:
-#_7E8084: JSL ROUTINE_00A947_long
+|7E8084| JSL ROUTINE_00A947_long
 
-#_7E8088: LDA.w $0506
-#_7E808B: ASL A
-#_7E808C: TAX
+|7E8088| LDA.w $0506
+|7E808B| ASL A
+|7E808C| TAX
 
-#_7E808D: JMP (.vectors,X)
+|7E808D| JMP (.vectors,X)
 
 ;---------------------------------------------------------------------------------------------------
 
 .vectors
-#_7E8090: dw ROUTINE_7E80E0
-#_7E8092: dw ROUTINE_7E8135
-#_7E8094: dw ROUTINE_7E815B
-#_7E8096: dw ROUTINE_7E81AC
-#_7E8098: dw ROUTINE_7E81E4
-#_7E809A: dw ROUTINE_7E84AA
-#_7E809C: dw ROUTINE_7E9585
+|7E8090| dw ROUTINE_7E80E0
+|7E8092| dw ROUTINE_7E8135
+|7E8094| dw ROUTINE_7E815B
+|7E8096| dw ROUTINE_7E81AC
+|7E8098| dw ROUTINE_7E81E4
+|7E809A| dw ROUTINE_7E84AA
+|7E809C| dw ROUTINE_7E9585
 
 ;===================================================================================================
 
 ROUTINE_7E80E0_decomp_pointers:
-#_7E809E: dw $0000
-#_7E80A0: dw data0080C5
-#_7E80A2: dw data0080D9
-#_7E80A4: dw data0080ED
-#_7E80A6: dw data008101
-#_7E80A8: dw data00812D
-#_7E80AA: dw data008153
-#_7E80AC: dw data008179
-#_7E80AE: dw data0081AB
-#_7E80B0: dw data0081BF
+|7E809E| dw $0000
+|7E80A0| dw data0080C5
+|7E80A2| dw data0080D9
+|7E80A4| dw data0080ED
+|7E80A6| dw data008101
+|7E80A8| dw data00812D
+|7E80AA| dw data008153
+|7E80AC| dw data008179
+|7E80AE| dw data0081AB
+|7E80B0| dw data0081BF
 
 ;---------------------------------------------------------------------------------------------------
 
 ROUTINE_7E80E0_vectors:
-#_7E80B2: dw $0000
-#_7E80B4: dw ROUTINE_7E81EE
-#_7E80B6: dw ROUTINE_7E8276
-#_7E80B8: dw ROUTINE_7E82ED
-#_7E80BA: dw ROUTINE_7E833C
-#_7E80BC: dw ROUTINE_7E837D
-#_7E80BE: dw Cutscene_RequestSong0A
-#_7E80C0: dw Cutscene_RequestSong0A_Again
-#_7E80C2: dw EXIT_7E8401
-#_7E80C4: dw EXIT_7E8401
+|7E80B2| dw $0000
+|7E80B4| dw ROUTINE_7E81EE
+|7E80B6| dw ROUTINE_7E8276
+|7E80B8| dw ROUTINE_7E82ED
+|7E80BA| dw ROUTINE_7E833C
+|7E80BC| dw ROUTINE_7E837D
+|7E80BE| dw Cutscene_RequestSong0A
+|7E80C0| dw Cutscene_RequestSong0A_Again
+|7E80C2| dw EXIT_7E8401
+|7E80C4| dw EXIT_7E8401
 
 ;===================================================================================================
 
 StoryTimeCutscene_DMAtoVRAM:
-#_7E80C6: SEP #$20
-#_7E80C8: REP #$10
+|7E80C6| SEP #$20
+|7E80C8| REP #$10
 
-#_7E80CA: STY.w DMA0SIZE
-#_7E80CD: STA.w DMA0ADDRB
-#_7E80D0: STX.w VMADDR
+|7E80CA| STY.w DMA0SIZE
+|7E80CD| STA.w DMA0ADDRB
+|7E80D0| STX.w VMADDR
 
-#_7E80D3: LDY.b $20
-#_7E80D5: STY.w DMA0ADDR
+|7E80D3| LDY.b $20
+|7E80D5| STY.w DMA0ADDR
 
-#_7E80D8: LDA.b #$01
-#_7E80DA: STA.w MDMAEN
+|7E80D8| LDA.b #$01
+|7E80DA| STA.w MDMAEN
 
-#_7E80DD: REP #$20
+|7E80DD| REP #$20
 
-#_7E80DF: RTS
+|7E80DF| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E80E0:
-#_7E80E0: STZ.w $0524
-#_7E80E3: STZ.w $0526
+|7E80E0| STZ.w $0524
+|7E80E3| STZ.w $0526
 
-#_7E80E6: LDA.w #$0009
-#_7E80E9: STA.w $0522
+|7E80E6| LDA.w #$0009
+|7E80E9| STA.w $0522
 
-#_7E80EC: JSL DisableInterruptsAndHDMAbutEnableFBlank_long
+|7E80EC| JSL DisableInterruptsAndHDMAbutEnableFBlank_long
 
-#_7E80F0: LDA.w #data00804B>>16
-#_7E80F3: LDX.w #data00804B
-#_7E80F6: JSL BulkDecompression_verylong
+|7E80F0| LDA.w #data00804B>>16
+|7E80F3| LDX.w #data00804B
+|7E80F6| JSL BulkDecompression_verylong
 
-#_7E80FA: LDA.w #$0020
-#_7E80FD: STA.w $0512
-#_7E8100: STA.w $0516
+|7E80FA| LDA.w #$0020
+|7E80FD| STA.w $0512
+|7E8100| STA.w $0516
 
-#_7E8103: STZ.w $051A
-#_7E8106: STZ.w $0510
-#_7E8109: STZ.w $0514
+|7E8103| STZ.w $051A
+|7E8106| STZ.w $0510
+|7E8109| STZ.w $0514
 
-#_7E810C: LDA.w #$00D5
-#_7E810F: STA.w $0518
+|7E810C| LDA.w #$00D5
+|7E810F| STA.w $0518
 
-#_7E8112: LDX.w $080A
+|7E8112| LDX.w $080A
 
-#_7E8115: JSR (ROUTINE_7E80E0_vectors,X)
+|7E8115| JSR (ROUTINE_7E80E0_vectors,X)
 
 ;---------------------------------------------------------------------------------------------------
 
-#_7E8118: LDX.w $080A
+|7E8118| LDX.w $080A
 
-#_7E811B: LDA.l ROUTINE_7E80E0_decomp_pointers,X
-#_7E811F: TAX
+|7E811B| LDA.l ROUTINE_7E80E0_decomp_pointers,X
+|7E811F| TAX
 
-#_7E8120: LDA.w #data0080C5>>16
-#_7E8123: JSL BulkDecompression_verylong
+|7E8120| LDA.w #data0080C5>>16
+|7E8123| JSL BulkDecompression_verylong
 
-#_7E8127: JSL EnableNMIandVIRQandFBlank_long
+|7E8127| JSL EnableNMIandVIRQandFBlank_long
 
-#_7E812B: INC.w $056E
+|7E812B| INC.w $056E
 
-#_7E812E: JSR CutsceneWindowing_7E94CF
+|7E812E| JSR CutsceneWindowing_7E94CF
 
-#_7E8131: INC.w $0506
+|7E8131| INC.w $0506
 
-#_7E8134: RTL
+|7E8134| RTL
 
 ;===================================================================================================
 
 ROUTINE_7E8135:
-#_7E8135: LDA.w #data7E8432
-#_7E8138: STA.b $20
-#_7E813A: LDA.w #data7E8432>>16
-#_7E813D: STA.b $22
+|7E8135| LDA.w #data7E8432
+|7E8138| STA.b $20
+|7E813A| LDA.w #data7E8432>>16
+|7E813D| STA.b $22
 
-#_7E813F: JSL QuadtableDataWriter_verylong
-#_7E8143: JSL ROUTINE_00F957_long
+|7E813F| JSL QuadtableDataWriter_verylong
+|7E8143| JSL ROUTINE_00F957_long
 
-#_7E8147: LDA.w #$000F
-#_7E814A: STA.w $0520
+|7E8147| LDA.w #$000F
+|7E814A| STA.w $0520
 
-#_7E814D: LDA.w #$001F
-#_7E8150: STA.w $0524
+|7E814D| LDA.w #$001F
+|7E8150| STA.w $0524
 
-#_7E8153: INC.w $0506
+|7E8153| INC.w $0506
 
-#_7E8156: JSL ROUTINE_00A974_IRQRelated_long
+|7E8156| JSL ROUTINE_00A974_IRQRelated_long
 
-#_7E815A: RTL
+|7E815A| RTL
 
 ;===================================================================================================
 
 ROUTINE_7E815B:
-#_7E815B: JSL ROUTINE_00F957_long
+|7E815B| JSL ROUTINE_00F957_long
 
-#_7E815F: LDX.w #$0002
+|7E815F| LDX.w #$0002
 
-#_7E8162: LDA.l $7E2460,X
-#_7E8166: CMP.l $7E2440,X
-#_7E816A: BNE .exit
+|7E8162| LDA.l $7E2460,X
+|7E8166| CMP.l $7E2440,X
+|7E816A| BNE .exit
 
-#_7E816C: LDA.w $080A
-#_7E816F: CMP.w #$000E
-#_7E8172: BNE .not_floating
+|7E816C| LDA.w $080A
+|7E816F| CMP.w #$000E
+|7E8172| BNE .not_floating
 
-#_7E8174: LDA.w #data7E8498
-#_7E8177: STA.b $20
-#_7E8179: LDA.w #data7E8498>>16
-#_7E817C: STA.b $22
+|7E8174| LDA.w #data7E8498
+|7E8177| STA.b $20
+|7E8179| LDA.w #data7E8498>>16
+|7E817C| STA.b $22
 
-#_7E817E: BRA .continue
+|7E817E| BRA .continue
 
 .not_floating
-#_7E8180: LDA.w #data7E8464
-#_7E8183: STA.b $20
-#_7E8185: LDA.w #data7E8464>>16
-#_7E8188: STA.b $22
+|7E8180| LDA.w #data7E8464
+|7E8183| STA.b $20
+|7E8185| LDA.w #data7E8464>>16
+|7E8188| STA.b $22
 
 ;---------------------------------------------------------------------------------------------------
 
 .continue
-#_7E818A: JSL QuadtableDataWriter_verylong
-#_7E818E: JSL ROUTINE_00F957_long
+|7E818A| JSL QuadtableDataWriter_verylong
+|7E818E| JSL ROUTINE_00F957_long
 
-#_7E8192: INC.w $0506
+|7E8192| INC.w $0506
 
 .exit
-#_7E8195: RTL
+|7E8195| RTL
 
 ;===================================================================================================
 
 ROUTINE_7E81AC_vectors:
-#_7E8196: dw $0000
-#_7E8198: dw EXIT_7E879D
-#_7E819A: dw EXIT_7E879D
-#_7E819C: dw EXIT_7E879D
-#_7E819E: dw EXIT_7E879D
-#_7E81A0: dw EXIT_7E879D
-#_7E81A2: dw EXIT_7E879D
-#_7E81A4: dw EXIT_7E879D
-#_7E81A6: dw EXIT_7E879D
-#_7E81A8: dw EXIT_7E879D
-#_7E81AA: dw EXIT_7E879D
+|7E8196| dw $0000
+|7E8198| dw EXIT_7E879D
+|7E819A| dw EXIT_7E879D
+|7E819C| dw EXIT_7E879D
+|7E819E| dw EXIT_7E879D
+|7E81A0| dw EXIT_7E879D
+|7E81A2| dw EXIT_7E879D
+|7E81A4| dw EXIT_7E879D
+|7E81A6| dw EXIT_7E879D
+|7E81A8| dw EXIT_7E879D
+|7E81AA| dw EXIT_7E879D
 
 ;===================================================================================================
 
 ROUTINE_7E81AC:
-#_7E81AC: LDX.w $080A
-#_7E81AF: JSR (ROUTINE_7E81AC_vectors,X)
+|7E81AC| LDX.w $080A
+|7E81AF| JSR (ROUTINE_7E81AC_vectors,X)
 
-#_7E81B2: JSR StoryTimeSprite_ExecuteAll
-#_7E81B5: JSL ROUTINE_00F957_long
+|7E81B2| JSR StoryTimeSprite_ExecuteAll
+|7E81B5| JSL ROUTINE_00F957_long
 
-#_7E81B9: LDX.w #$0004
-#_7E81BC: JSL ROUTINE_00A990_ScrollsBG3Down_long
+|7E81B9| LDX.w #$0004
+|7E81BC| JSL ROUTINE_00A990_ScrollsBG3Down_long
 
-#_7E81C0: BNE .exit
+|7E81C0| BNE .exit
 
-#_7E81C2: INC.w $0506
+|7E81C2| INC.w $0506
 
-#_7E81C5: LDX.w $080A
+|7E81C5| LDX.w $080A
 
-#_7E81C8: LDA.l data7E81D0,X
-#_7E81CC: STA.w $0508
+|7E81C8| LDA.l data7E81D0,X
+|7E81CC| STA.w $0508
 
 .exit
-#_7E81CF: RTL
+|7E81CF| RTL
 
 ;===================================================================================================
 
 data7E81D0:
-#_7E81D0: dw $0000
-#_7E81D2: dw $0001
-#_7E81D4: dw $0005
-#_7E81D6: dw $0007
-#_7E81D8: dw $0009
-#_7E81DE: dw $000B
-#_7E81DC: dw $000D
-#_7E81DE: dw $000F
-#_7E81E0: dw $0014
-#_7E81E2: dw $0016
+|7E81D0| dw $0000
+|7E81D2| dw $0001
+|7E81D4| dw $0005
+|7E81D6| dw $0007
+|7E81D8| dw $0009
+|7E81DE| dw $000B
+|7E81DC| dw $000D
+|7E81DE| dw $000F
+|7E81E0| dw $0014
+|7E81E2| dw $0016
 
 ;===================================================================================================
 
 ROUTINE_7E81E4:
-#_7E81E4: JSR StoryTimeSprite_ExecuteAll
-#_7E81E7: JSR CutsceneWindowing_7E952A
+|7E81E4| JSR StoryTimeSprite_ExecuteAll
+|7E81E7| JSR CutsceneWindowing_7E952A
 
-#_7E81EA: INC.w $0506
+|7E81EA| INC.w $0506
 
-#_7E81ED: RTL
+|7E81ED| RTL
 
 ;===================================================================================================
 
 ROUTINE_7E81EE:
-#_7E81EE: LDA.w #data208000
-#_7E81F1: STA.b $20
+|7E81EE| LDA.w #data208000
+|7E81F1| STA.b $20
 
-#_7E81F3: LDA.w #data208000>>16
-#_7E81F6: LDX.w #$6000
-#_7E81F9: LDY.w #$0400
-#_7E81FC: JSR StoryTimeCutscene_DMAtoVRAM
+|7E81F3| LDA.w #data208000>>16
+|7E81F6| LDX.w #$6000
+|7E81F9| LDY.w #$0400
+|7E81FC| JSR StoryTimeCutscene_DMAtoVRAM
 
-#_7E81FF: LDA.w #data209000
-#_7E8202: STA.b $20
+|7E81FF| LDA.w #data209000
+|7E8202| STA.b $20
 
-#_7E8204: LDA.w #data209000>>16
-#_7E8207: LDX.w #$6200
-#_7E820A: LDY.w #$0C00
-#_7E820D: JSR StoryTimeCutscene_DMAtoVRAM
+|7E8204| LDA.w #data209000>>16
+|7E8207| LDX.w #$6200
+|7E820A| LDY.w #$0C00
+|7E820D| JSR StoryTimeCutscene_DMAtoVRAM
 
-#_7E8210: LDA.w #data21F100
-#_7E8213: STA.b $20
+|7E8210| LDA.w #data21F100
+|7E8213| STA.b $20
 
-#_7E8215: LDA.w #data21F100>>16
-#_7E8218: LDX.w #$6800
-#_7E821B: LDY.w #$0400
-#_7E821E: JSR StoryTimeCutscene_DMAtoVRAM
+|7E8215| LDA.w #data21F100>>16
+|7E8218| LDX.w #$6800
+|7E821B| LDY.w #$0400
+|7E821E| JSR StoryTimeCutscene_DMAtoVRAM
 
-#_7E8221: LDA.w #data21B500
-#_7E8224: STA.b $20
+|7E8221| LDA.w #data21B500
+|7E8224| STA.b $20
 
-#_7E8226: LDA.w #data21B500>>16
-#_7E8229: LDX.w #$6A00
-#_7E822C: LDY.w #$0400
-#_7E822F: JSR StoryTimeCutscene_DMAtoVRAM
+|7E8226| LDA.w #data21B500>>16
+|7E8229| LDX.w #$6A00
+|7E822C| LDY.w #$0400
+|7E822F| JSR StoryTimeCutscene_DMAtoVRAM
 
 ;---------------------------------------------------------------------------------------------------
 
-#_7E8232: LDA.w #data7E825E
-#_7E8235: LDY.w #data7E825E>>16
-#_7E8238: LDX.w #$0020
-#_7E823B: JSR SomeSmallTransfer_7E8960
+|7E8232| LDA.w #data7E825E
+|7E8235| LDY.w #data7E825E>>16
+|7E8238| LDX.w #$0020
+|7E823B| JSR SomeSmallTransfer_7E8960
 
-#_7E823E: LDA.w #data7E8266
-#_7E8241: LDY.w #data7E8266>>16
-#_7E8244: LDX.w #$0040
-#_7E8247: JSR SomeSmallTransfer_7E8960
+|7E823E| LDA.w #data7E8266
+|7E8241| LDY.w #data7E8266>>16
+|7E8244| LDX.w #$0040
+|7E8247| JSR SomeSmallTransfer_7E8960
 
-#_7E824A: LDA.w #data7E826E
-#_7E824D: LDY.w #data7E826E>>16
-#_7E8250: LDX.w #$0060
-#_7E8253: JSR SomeSmallTransfer_7E8960
+|7E824A| LDA.w #data7E826E
+|7E824D| LDY.w #data7E826E>>16
+|7E8250| LDX.w #$0060
+|7E8253| JSR SomeSmallTransfer_7E8960
 
-#_7E8256: LDA.w #$000A ; SONG 0A
-#_7E8259: JSL RequestSong_verylong
+|7E8256| LDA.w #$000A ; SONG 0A
+|7E8259| JSL RequestSong_verylong
 
-#_7E825D: RTS
+|7E825D| RTS
 
 ;---------------------------------------------------------------------------------------------------
 
 data7E825E:
-#_7E825E: dw $0B00, $0680, $0001, $3000
+|7E825E| dw $0B00, $0680, $0001, $3000
 
 data7E8266:
-#_7E8266: dw $0940, $0680, $0003, $7000
+|7E8266| dw $0940, $0680, $0003, $7000
 
 data7E826E:
-#_7E826E: dw $09F0, $04F0, $0005, $7000
+|7E826E| dw $09F0, $04F0, $0005, $7000
 
 ;===================================================================================================
 
 ROUTINE_7E8276:
-#_7E8276: LDA.w #data208400
-#_7E8279: STA.b $20
+|7E8276| LDA.w #data208400
+|7E8279| STA.b $20
 
-#_7E827B: LDA.w #data208400>>16
-#_7E827E: LDX.w #$6000
-#_7E8281: LDY.w #$0400
-#_7E8284: JSR StoryTimeCutscene_DMAtoVRAM
+|7E827B| LDA.w #data208400>>16
+|7E827E| LDX.w #$6000
+|7E8281| LDY.w #$0400
+|7E8284| JSR StoryTimeCutscene_DMAtoVRAM
 
-#_7E8287: LDA.w #data208D00
-#_7E828A: STA.b $20
+|7E8287| LDA.w #data208D00
+|7E828A| STA.b $20
 
-#_7E828C: LDA.w #data208D00>>16
-#_7E828F: LDX.w #$6400
-#_7E8292: LDY.w #$0400
-#_7E8295: JSR StoryTimeCutscene_DMAtoVRAM
+|7E828C| LDA.w #data208D00>>16
+|7E828F| LDX.w #$6400
+|7E8292| LDY.w #$0400
+|7E8295| JSR StoryTimeCutscene_DMAtoVRAM
 
-#_7E8298: LDA.w #data209000
-#_7E829B: STA.b $20
+|7E8298| LDA.w #data209000
+|7E829B| STA.b $20
 
-#_7E829D: LDA.w #data209000>>16
-#_7E82A0: LDX.w #$6600
-#_7E82A3: LDY.w #$0400
-#_7E82A6: JSR StoryTimeCutscene_DMAtoVRAM
+|7E829D| LDA.w #data209000>>16
+|7E82A0| LDX.w #$6600
+|7E82A3| LDY.w #$0400
+|7E82A6| JSR StoryTimeCutscene_DMAtoVRAM
 
 ;---------------------------------------------------------------------------------------------------
 
-#_7E82A9: LDX.w #$0020
-#_7E82AC: LDA.w #data7E82D5
-#_7E82AF: LDY.w #data7E82D5>>16
-#_7E82B2: JSR SomeSmallTransfer_7E8960
+|7E82A9| LDX.w #$0020
+|7E82AC| LDA.w #data7E82D5
+|7E82AF| LDY.w #data7E82D5>>16
+|7E82B2| JSR SomeSmallTransfer_7E8960
 
-#_7E82B5: LDX.w #$0040
-#_7E82B8: LDA.w #data7E82E5
-#_7E82BB: LDY.w #data7E82E5>>16
-#_7E82BE: JSR SomeSmallTransfer_7E8960
+|7E82B5| LDX.w #$0040
+|7E82B8| LDA.w #data7E82E5
+|7E82BB| LDY.w #data7E82E5>>16
+|7E82BE| JSR SomeSmallTransfer_7E8960
 
-#_7E82C1: LDX.w #$00C0
-#_7E82C4: LDA.w #data7E82DD
-#_7E82C7: LDY.w #data7E82DD>>16
-#_7E82CA: JSR SomeSmallTransfer_7E8960
+|7E82C1| LDX.w #$00C0
+|7E82C4| LDA.w #data7E82DD
+|7E82C7| LDY.w #data7E82DD>>16
+|7E82CA| JSR SomeSmallTransfer_7E8960
 
-#_7E82CD: LDA.w #$0009 ; SONG 09
-#_7E82D0: JSL RequestSong_verylong
+|7E82CD| LDA.w #$0009 ; SONG 09
+|7E82D0| JSL RequestSong_verylong
 
-#_7E82D4: RTS
+|7E82D4| RTS
 
 ;---------------------------------------------------------------------------------------------------
 
 data7E82D5:
-#_7E82D5: dw $0800, $02B0, $0009, $3000
+|7E82D5| dw $0800, $02B0, $0009, $3000
 
 data7E82DD:
-#_7E82DD: dw $0800, $04B0, $000B, $3000
+|7E82DD| dw $0800, $04B0, $000B, $3000
 
 data7E82E5:
-#_7E82E5: dw $0720, $0240, $000D, $3000
+|7E82E5| dw $0720, $0240, $000D, $3000
 
 ;===================================================================================================
 
 ROUTINE_7E82ED:
-#_7E82ED: LDA.w #data208400
-#_7E82F0: STA.b $20
+|7E82ED| LDA.w #data208400
+|7E82F0| STA.b $20
 
-#_7E82F2: LDA.w #data208400>>16
-#_7E82F5: LDX.w #$6000
-#_7E82F8: LDY.w #$0400
-#_7E82FB: JSR StoryTimeCutscene_DMAtoVRAM
+|7E82F2| LDA.w #data208400>>16
+|7E82F5| LDX.w #$6000
+|7E82F8| LDY.w #$0400
+|7E82FB| JSR StoryTimeCutscene_DMAtoVRAM
 
-#_7E82FE: LDA.w #data208D00
-#_7E8301: STA.b $20
+|7E82FE| LDA.w #data208D00
+|7E8301| STA.b $20
 
-#_7E8303: LDA.w #data208D00>>16
-#_7E8306: LDX.w #$6400
-#_7E8309: LDY.w #$0400
-#_7E830C: JSR StoryTimeCutscene_DMAtoVRAM
+|7E8303| LDA.w #data208D00>>16
+|7E8306| LDX.w #$6400
+|7E8309| LDY.w #$0400
+|7E830C| JSR StoryTimeCutscene_DMAtoVRAM
 
-#_7E830F: LDA.w #data209000
-#_7E8312: STA.b $20
+|7E830F| LDA.w #data209000
+|7E8312| STA.b $20
 
-#_7E8314: LDA.w #data209000>>16
-#_7E8317: LDX.w #$6600
-#_7E831A: LDY.w #$0400
-#_7E831D: JSR StoryTimeCutscene_DMAtoVRAM
+|7E8314| LDA.w #data209000>>16
+|7E8317| LDX.w #$6600
+|7E831A| LDY.w #$0400
+|7E831D| JSR StoryTimeCutscene_DMAtoVRAM
 
-#_7E8320: LDX.w #$0080
-#_7E8323: LDA.w #data7E8334
-#_7E8326: LDY.w #data7E8334>>16
-#_7E8329: JSR SomeSmallTransfer_7E8960
+|7E8320| LDX.w #$0080
+|7E8323| LDA.w #data7E8334
+|7E8326| LDY.w #data7E8334>>16
+|7E8329| JSR SomeSmallTransfer_7E8960
 
-#_7E832C: LDA.w #$0006 ; SONG 06
-#_7E832F: JSL RequestSong_verylong
+|7E832C| LDA.w #$0006 ; SONG 06
+|7E832F| JSL RequestSong_verylong
 
-#_7E8333: RTS
+|7E8333| RTS
 
 ;---------------------------------------------------------------------------------------------------
 
 data7E8334:
-#_7E8334: dw $0800, $04B0, $0017, $3000
+|7E8334| dw $0800, $04B0, $0017, $3000
 
 ;===================================================================================================
 
 ROUTINE_7E833C:
-#_7E833C: LDA.w #$0010
-#_7E833F: STA.w $0512
+|7E833C| LDA.w #$0010
+|7E833F| STA.w $0512
 
-#_7E8342: LDA.w #data208400
-#_7E8345: STA.b $20
+|7E8342| LDA.w #data208400
+|7E8345| STA.b $20
 
-#_7E8347: LDA.w #data208400>>16
-#_7E834A: LDX.w #$6000
-#_7E834D: LDY.w #$0400
-#_7E8350: JSR StoryTimeCutscene_DMAtoVRAM
+|7E8347| LDA.w #data208400>>16
+|7E834A| LDX.w #$6000
+|7E834D| LDY.w #$0400
+|7E8350| JSR StoryTimeCutscene_DMAtoVRAM
 
-#_7E8353: LDA.w #data208D00
-#_7E8356: STA.b $20
+|7E8353| LDA.w #data208D00
+|7E8356| STA.b $20
 
-#_7E8358: LDA.w #data208D00>>16
-#_7E835B: LDX.w #$6400
-#_7E835E: LDY.w #$0400
-#_7E8361: JSR StoryTimeCutscene_DMAtoVRAM
+|7E8358| LDA.w #data208D00>>16
+|7E835B| LDX.w #$6400
+|7E835E| LDY.w #$0400
+|7E8361| JSR StoryTimeCutscene_DMAtoVRAM
 
-#_7E8364: LDA.w #data209000
-#_7E8367: STA.b $20
+|7E8364| LDA.w #data209000
+|7E8367| STA.b $20
 
-#_7E8369: LDA.w #data209000>>16
-#_7E836C: LDX.w #$6600
-#_7E836F: LDY.w #$0400
-#_7E8372: JSR StoryTimeCutscene_DMAtoVRAM
+|7E8369| LDA.w #data209000>>16
+|7E836C| LDX.w #$6600
+|7E836F| LDY.w #$0400
+|7E8372| JSR StoryTimeCutscene_DMAtoVRAM
 
-#_7E8375: LDA.w #$000A ; SONG 0A
-#_7E8378: JSL RequestSong_verylong
+|7E8375| LDA.w #$000A ; SONG 0A
+|7E8378| JSL RequestSong_verylong
 
-#_7E837C: RTS
+|7E837C| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E837D:
-#_7E837D: LDA.w #data208000
-#_7E8380: STA.b $20
+|7E837D| LDA.w #data208000
+|7E8380| STA.b $20
 
-#_7E8382: LDA.w #data208000>>16
-#_7E8385: LDX.w #$6000
-#_7E8388: LDY.w #$0400
-#_7E838B: JSR StoryTimeCutscene_DMAtoVRAM
+|7E8382| LDA.w #data208000>>16
+|7E8385| LDX.w #$6000
+|7E8388| LDY.w #$0400
+|7E838B| JSR StoryTimeCutscene_DMAtoVRAM
 
-#_7E838E: LDA.w #data209000
-#_7E8391: STA.b $20
+|7E838E| LDA.w #data209000
+|7E8391| STA.b $20
 
-#_7E8393: LDA.w #data209000>>16
-#_7E8396: LDX.w #$6200
-#_7E8399: LDY.w #$0C00
-#_7E839C: JSR StoryTimeCutscene_DMAtoVRAM
+|7E8393| LDA.w #data209000>>16
+|7E8396| LDX.w #$6200
+|7E8399| LDY.w #$0C00
+|7E839C| JSR StoryTimeCutscene_DMAtoVRAM
 
-#_7E839F: LDA.w #data21F100
-#_7E83A2: STA.b $20
+|7E839F| LDA.w #data21F100
+|7E83A2| STA.b $20
 
-#_7E83A4: LDA.w #data21F100>>16
-#_7E83A7: LDX.w #$6800
-#_7E83AA: LDY.w #$0400
-#_7E83AD: JSR StoryTimeCutscene_DMAtoVRAM
+|7E83A4| LDA.w #data21F100>>16
+|7E83A7| LDX.w #$6800
+|7E83AA| LDY.w #$0400
+|7E83AD| JSR StoryTimeCutscene_DMAtoVRAM
 
-#_7E83B0: LDA.w #data21B500
-#_7E83B3: STA.b $20
+|7E83B0| LDA.w #data21B500
+|7E83B3| STA.b $20
 
-#_7E83B5: LDA.w #data21B500>>16
-#_7E83B8: LDX.w #$6A00
-#_7E83BB: LDY.w #$0400
-#_7E83BE: JSR StoryTimeCutscene_DMAtoVRAM
+|7E83B5| LDA.w #data21B500>>16
+|7E83B8| LDX.w #$6A00
+|7E83BB| LDY.w #$0400
+|7E83BE| JSR StoryTimeCutscene_DMAtoVRAM
 
-#_7E83C1: LDX.w #$00C0
-#_7E83C4: LDA.w #data7E83E1
-#_7E83C7: LDY.w #data7E83E1>>16
-#_7E83CA: JSR SomeSmallTransfer_7E8960
+|7E83C1| LDX.w #$00C0
+|7E83C4| LDA.w #data7E83E1
+|7E83C7| LDY.w #data7E83E1>>16
+|7E83CA| JSR SomeSmallTransfer_7E8960
 
-#_7E83CD: LDX.w #$00E0
-#_7E83D0: LDA.w #data7E83E9
-#_7E83D3: LDY.w #data7E83E9>>16
-#_7E83D6: JSR SomeSmallTransfer_7E8960
+|7E83CD| LDX.w #$00E0
+|7E83D0| LDA.w #data7E83E9
+|7E83D3| LDY.w #data7E83E9>>16
+|7E83D6| JSR SomeSmallTransfer_7E8960
 
-#_7E83D9: LDA.w #$000A ; SONG 0A
-#_7E83DC: JSL RequestSong_verylong
+|7E83D9| LDA.w #$000A ; SONG 0A
+|7E83DC| JSL RequestSong_verylong
 
-#_7E83E0: RTS
+|7E83E0| RTS
 
 ;---------------------------------------------------------------------------------------------------
 
 data7E83E1:
-#_7E83E1: dw $08C0, $0500, $0021, $3000
+|7E83E1| dw $08C0, $0500, $0021, $3000
 
 ;---------------------------------------------------------------------------------------------------
 
 data7E83E9:
-#_7E83E9: dw $0740, $0500, $001F, $7000
+|7E83E9| dw $0740, $0500, $001F, $7000
 
 ;===================================================================================================
 
 Cutscene_RequestSong0A:
-#_7E83F1: LDA.w #$000A ; SONG 0A
-#_7E83F4: JSL RequestSong_verylong
+|7E83F1| LDA.w #$000A ; SONG 0A
+|7E83F4| JSL RequestSong_verylong
 
-#_7E83F8: RTS
+|7E83F8| RTS
 
 ;===================================================================================================
 
 Cutscene_RequestSong0A_Again:
-#_7E83F9: LDA.w #$000A ; SONG 0A
-#_7E83FC: JSL RequestSong_verylong
+|7E83F9| LDA.w #$000A ; SONG 0A
+|7E83FC| JSL RequestSong_verylong
 
-#_7E8400: RTS
+|7E8400| RTS
 
 ;===================================================================================================
 
 EXIT_7E8401:
-#_7E8401: RTS
+|7E8401| RTS
 
 ;===================================================================================================
 
 data7E8402:
-#_7E8402: dw $0000
-#_7E8404: dw $0000
-#_7E8406: dw $0000
-#_7E8408: dw $0000
-#_7E840A: dw $0000
-#_7E840C: dw $0000
-#_7E840E: dw $0000
-#_7E8410: dw $0000
+|7E8402| dw $0000
+|7E8404| dw $0000
+|7E8406| dw $0000
+|7E8408| dw $0000
+|7E840A| dw $0000
+|7E840C| dw $0000
+|7E840E| dw $0000
+|7E8410| dw $0000
 
 ;===================================================================================================
 
 data7E8412:
-#_7E8412: dw $1F00
-#_7E8414: dw $1F00
-#_7E8416: dw $1F00
-#_7E8418: dw $1F00
-#_7E841A: dw $1F00
-#_7E841C: dw $1F00
-#_7E841E: dw $1F00
-#_7E8420: dw $1F00
+|7E8412| dw $1F00
+|7E8414| dw $1F00
+|7E8416| dw $1F00
+|7E8418| dw $1F00
+|7E841A| dw $1F00
+|7E841C| dw $1F00
+|7E841E| dw $1F00
+|7E8420| dw $1F00
 
 ;===================================================================================================
 
 data7E8422:
-#_7E8422: dw $7FFF
-#_7E8424: dw $7FFF
-#_7E8426: dw $7FFF
-#_7E8428: dw $7FFF
-#_7E842A: dw $7FFF
-#_7E842C: dw $7FFF
-#_7E842E: dw $7FFF
-#_7E8430: dw $7FFF
+|7E8422| dw $7FFF
+|7E8424| dw $7FFF
+|7E8426| dw $7FFF
+|7E8428| dw $7FFF
+|7E842A| dw $7FFF
+|7E842C| dw $7FFF
+|7E842E| dw $7FFF
+|7E8430| dw $7FFF
 
 ;===================================================================================================
 
 data7E8432:
-#_7E8432: dw $0001, $0001 ; 4 sets of 1 word to offset $0001
-#_7E8436: dl data7E8402, data7E8454, data7E8402, data7E8412
+|7E8432| dw $0001, $0001 ; 4 sets of 1 word to offset $0001
+|7E8436| dl data7E8402, data7E8454, data7E8402, data7E8412
 
-#_7E8442: dw $0001, $0008 ; 4 sets of 1 word to offset $0008
-#_7E8446: dl data7E8402, data7E8454, data7E8402, data7E8412
+|7E8442| dw $0001, $0008 ; 4 sets of 1 word to offset $0008
+|7E8446| dl data7E8402, data7E8454, data7E8402, data7E8412
 
-#_7E8452: dw $0000 ; end
+|7E8452| dw $0000 ; end
 
 ;===================================================================================================
 
 data7E8454:
-#_7E8454: dw $8100
-#_7E8456: dw $8100
-#_7E8458: dw $8100
-#_7E845A: dw $8100
-#_7E845C: dw $8100
-#_7E845E: dw $8100
-#_7E8460: dw $8100
-#_7E8462: dw $8100
+|7E8454| dw $8100
+|7E8456| dw $8100
+|7E8458| dw $8100
+|7E845A| dw $8100
+|7E845C| dw $8100
+|7E845E| dw $8100
+|7E8460| dw $8100
+|7E8462| dw $8100
 
 ;===================================================================================================
 
 data7E8464:
-#_7E8464: dw $0005, $0002 ; 4 sets of 5 words to offset $0002
-#_7E8468: dl data7E8422, data7E8454, data7E8402, data7E8412
+|7E8464| dw $0005, $0002 ; 4 sets of 5 words to offset $0002
+|7E8468| dl data7E8422, data7E8454, data7E8402, data7E8412
 
-#_7E8474: dw $0000 ; end
+|7E8474| dw $0000 ; end
 
 ;===================================================================================================
 
 data7E8476:
-#_7E8476: dw $0001, $0009 ; 4 sets of 1 word to offset $0009
-#_7E847A: dl data7E8422, data7E8454, data7E8402, data7E8412
+|7E8476| dw $0001, $0009 ; 4 sets of 1 word to offset $0009
+|7E847A| dl data7E8422, data7E8454, data7E8402, data7E8412
 
-#_7E8486: dw $0001, $000B ; 4 sets of 1 word to offset $000B
-#_7E848A: dl data7E8422, data7E8454, data7E8402, data7E8412
+|7E8486| dw $0001, $000B ; 4 sets of 1 word to offset $000B
+|7E848A| dl data7E8422, data7E8454, data7E8402, data7E8412
 
-#_7E8496: dw $0000 ; end
+|7E8496| dw $0000 ; end
 
 ;===================================================================================================
 
 data7E8498:
-#_7E8498: dw $0006, $0002 ; 4 sets of 6 words to offset $0002
-#_7E849C: dl data7E8422, data7E8454, data7E8402, data7E8412
+|7E8498| dw $0006, $0002 ; 4 sets of 6 words to offset $0002
+|7E849C| dl data7E8422, data7E8454, data7E8402, data7E8412
 
-#_7E84A8: dw $0000 ; end
+|7E84A8| dw $0000 ; end
 
 ;===================================================================================================
 
 ROUTINE_7E84AA:
-#_7E84AA: INC.w $0800
+|7E84AA| INC.w $0800
 
-#_7E84AD: LDA.w $0508
-#_7E84B0: ASL A
-#_7E84B1: TAX
+|7E84AD| LDA.w $0508
+|7E84B0| ASL A
+|7E84B1| TAX
 
-#_7E84B2: JSR (.vectors,X)
+|7E84B2| JSR (.vectors,X)
 
-#_7E84B5: LDA.w $0518
-#_7E84B8: STA.w $0510
-#_7E84BB: STA.w $0514
+|7E84B5| LDA.w $0518
+|7E84B8| STA.w $0510
+|7E84BB| STA.w $0514
 
-#_7E84BE: JSR StoryTimeSprite_ExecuteAll
+|7E84BE| JSR StoryTimeSprite_ExecuteAll
 
-#_7E84C1: RTL
+|7E84C1| RTL
 
 ;---------------------------------------------------------------------------------------------------
 
 .vectors
-#_7E84C2: dw $FFFF
-#_7E84C4: dw ROUTINE_7E84F2
-#_7E84C6: dw EXIT_7E850A
-#_7E84C8: dw ROUTINE_7E850B
-#_7E84CA: dw ROUTINE_7E8545
-#_7E84CC: dw ROUTINE_7E8563
-#_7E84CE: dw EXIT_7E85A4
-#_7E84D0: dw ROUTINE_7E8584
-#_7E84D2: dw EXIT_7E85A4
-#_7E84D4: dw ROUTINE_7E85A5
-#_7E84D6: dw EXIT_7E85D4
-#_7E84D8: dw EXIT_7E85D4
-#_7E84DA: dw EXIT_7E85D4
-#_7E84DC: dw ROUTINE_7E85D6
-#_7E84DE: dw ROUTINE_7E85EC
-#_7E84E0: dw ROUTINE_7E862D
-#_7E84E2: dw ROUTINE_7E8644
-#_7E84E4: dw ROUTINE_7E86C9
-#_7E84E6: dw ROUTINE_7E873E
-#_7E84E8: dw ROUTINE_7E8776
-#_7E84EA: dw EXIT_7E8799
-#_7E84EC: dw EXIT_7E879A
-#_7E84EE: dw EXIT_7E879B
-#_7E84F0: dw EXIT_7E879C
+|7E84C2| dw $FFFF
+|7E84C4| dw ROUTINE_7E84F2
+|7E84C6| dw EXIT_7E850A
+|7E84C8| dw ROUTINE_7E850B
+|7E84CA| dw ROUTINE_7E8545
+|7E84CC| dw ROUTINE_7E8563
+|7E84CE| dw EXIT_7E85A4
+|7E84D0| dw ROUTINE_7E8584
+|7E84D2| dw EXIT_7E85A4
+|7E84D4| dw ROUTINE_7E85A5
+|7E84D6| dw EXIT_7E85D4
+|7E84D8| dw EXIT_7E85D4
+|7E84DA| dw EXIT_7E85D4
+|7E84DC| dw ROUTINE_7E85D6
+|7E84DE| dw ROUTINE_7E85EC
+|7E84E0| dw ROUTINE_7E862D
+|7E84E2| dw ROUTINE_7E8644
+|7E84E4| dw ROUTINE_7E86C9
+|7E84E6| dw ROUTINE_7E873E
+|7E84E8| dw ROUTINE_7E8776
+|7E84EA| dw EXIT_7E8799
+|7E84EC| dw EXIT_7E879A
+|7E84EE| dw EXIT_7E879B
+|7E84F0| dw EXIT_7E879C
 
 ;===================================================================================================
 
 ROUTINE_7E84F2:
-#_7E84F2: LDX.w #$0080
-#_7E84F5: LDA.w #data7E8502
-#_7E84F8: LDY.w #data7E8502>>16
-#_7E84FB: JSR SomeSmallTransfer_7E8960
+|7E84F2| LDX.w #$0080
+|7E84F5| LDA.w #data7E8502
+|7E84F8| LDY.w #data7E8502>>16
+|7E84FB| JSR SomeSmallTransfer_7E8960
 
-#_7E84FE: INC.w $0508
+|7E84FE| INC.w $0508
 
-#_7E8501: RTS
+|7E8501| RTS
 
 ;---------------------------------------------------------------------------------------------------
 
 data7E8502:
-#_7E8502: dw $0300, $0680, $0007, $7000
+|7E8502| dw $0300, $0680, $0007, $7000
 
 ;===================================================================================================
 
 EXIT_7E850A:
-#_7E850A: RTS
+|7E850A| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E850B:
-#_7E850B: LDX.w #$0003
-#_7E850E: JSL ROUTINE_00A990_ScrollsBG3Up_long
+|7E850B| LDX.w #$0003
+|7E850E| JSL ROUTINE_00A990_ScrollsBG3Up_long
 
-#_7E8512: CMP.w #$00D5
-#_7E8515: BCC .dont_advance
+|7E8512| CMP.w #$00D5
+|7E8515| BCC .dont_advance
 
-#_7E8517: INC.w $0508
+|7E8517| INC.w $0508
 
 .dont_advance
-#_7E851A: LDX.w $080A
+|7E851A| LDX.w $080A
 
-#_7E851D: JSR (.vectors,X)
+|7E851D| JSR (.vectors,X)
 
-#_7E8520: RTS
+|7E8520| RTS
 
 ;---------------------------------------------------------------------------------------------------
 
 .vectors
-#_7E8521: dw .just_windowing
-#_7E8523: dw .just_windowing
-#_7E8525: dw .just_windowing
-#_7E8527: dw .just_windowing
-#_7E8529: dw .just_windowing
-#_7E852B: dw .just_windowing
-#_7E852D: dw .just_windowing
-#_7E852F: dw .actual_stuff
-#_7E8531: dw .just_windowing
-#_7E8533: dw .just_windowing
-#_7E8535: dw .just_windowing
-#_7E8537: dw .just_windowing
-#_7E8539: dw .just_windowing
-#_7E853B: dw .just_windowing
+|7E8521| dw .just_windowing
+|7E8523| dw .just_windowing
+|7E8525| dw .just_windowing
+|7E8527| dw .just_windowing
+|7E8529| dw .just_windowing
+|7E852B| dw .just_windowing
+|7E852D| dw .just_windowing
+|7E852F| dw .actual_stuff
+|7E8531| dw .just_windowing
+|7E8533| dw .just_windowing
+|7E8535| dw .just_windowing
+|7E8537| dw .just_windowing
+|7E8539| dw .just_windowing
+|7E853B| dw .just_windowing
 
 ;===================================================================================================
 
 .just_windowing:
-#_7E853D: JSR CutsceneWindowing_7E94CF
+|7E853D| JSR CutsceneWindowing_7E94CF
 
-#_7E8540: RTS
+|7E8540| RTS
 
 ;===================================================================================================
 
 .actual_stuff:
-#_7E8541: JSR ROUTINE_7E8761
+|7E8541| JSR ROUTINE_7E8761
 
-#_7E8544: RTS
+|7E8544| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8545:
-#_7E8545: LDA.w $0520
-#_7E8548: BEQ .dont_decrement
+|7E8545| LDA.w $0520
+|7E8548| BEQ .dont_decrement
 
-#_7E854A: DEC.w $0520
-#_7E854D: BNE .exit
+|7E854A| DEC.w $0520
+|7E854D| BNE .exit
 
 .dont_decrement
-#_7E854F: STZ.w $052E
-#_7E8552: STZ.w $055E
+|7E854F| STZ.w $052E
+|7E8552| STZ.w $055E
 
-#_7E8555: INC.w $0506
+|7E8555| INC.w $0506
 
-#_7E8558: STZ.w $0508
+|7E8558| STZ.w $0508
 
 .exit
-#_7E855B: RTS
+|7E855B| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E855C:
-#_7E855C: LDA.w $05A8
-#_7E855F: STA.w $0500
+|7E855C| LDA.w $05A8
+|7E855F| STA.w $0500
 
-#_7E8562: RTS
+|7E8562| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8563:
-#_7E8563: LDA.w $0800
-#_7E8566: CMP.w #$0028
-#_7E8569: BCC .exit
+|7E8563| LDA.w $0800
+|7E8566| CMP.w #$0028
+|7E8569| BCC .exit
 
-#_7E856B: LDX.w #$0140
-#_7E856E: LDA.w #data7E857B
-#_7E8571: LDY.w #data7E857B>>16
-#_7E8574: JSR SomeSmallTransfer_7E8960
+|7E856B| LDX.w #$0140
+|7E856E| LDA.w #data7E857B
+|7E8571| LDY.w #data7E857B>>16
+|7E8574| JSR SomeSmallTransfer_7E8960
 
-#_7E8577: INC.w $0508
+|7E8577| INC.w $0508
 
 .exit
-#_7E857A: RTS
+|7E857A| RTS
 
 ;---------------------------------------------------------------------------------------------------
 
 data7E857B:
-#_7E857B: dw $0800, $0900, $000F, $3000
+|7E857B| dw $0800, $0900, $000F, $3000
 
 ;===================================================================================================
 
 EXIT_7E8583:
-#_7E8583: RTS
+|7E8583| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8584:
-#_7E8584: LDA.w $0800
-#_7E8587: CMP.w #$0028
-#_7E858A: BCC .exit
+|7E8584| LDA.w $0800
+|7E8587| CMP.w #$0028
+|7E858A| BCC .exit
 
-#_7E858C: LDX.w #$00E0
-#_7E858F: LDA.w #data7E859C
-#_7E8592: LDY.w #data7E859C>>16
-#_7E8595: JSR SomeSmallTransfer_7E8960
+|7E858C| LDX.w #$00E0
+|7E858F| LDA.w #data7E859C
+|7E8592| LDY.w #data7E859C>>16
+|7E8595| JSR SomeSmallTransfer_7E8960
 
-#_7E8598: INC.w $0508
+|7E8598| INC.w $0508
 
 .exit
-#_7E859B: RTS
+|7E859B| RTS
 
 ;---------------------------------------------------------------------------------------------------
 
 data7E859C:
-#_7E859C: dw $0800, $0900, $0019, $3000
+|7E859C| dw $0800, $0900, $0019, $3000
 
 ;===================================================================================================
 
 EXIT_7E85A4:
-#_7E85A4: RTS
+|7E85A4| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E85A5:
-#_7E85A5: LDA.w $0800
-#_7E85A8: AND.w #$0003
-#_7E85AB: BNE .exit
+|7E85A5| LDA.w $0800
+|7E85A8| AND.w #$0003
+|7E85AB| BNE .exit
 
-#_7E85AD: LDA.w $0512
-#_7E85B0: CLC
-#_7E85B1: ADC.w #$0001
-#_7E85B4: STA.w $0512
+|7E85AD| LDA.w $0512
+|7E85B0| CLC
+|7E85B1| ADC.w #$0001
+|7E85B4| STA.w $0512
 
-#_7E85B7: CMP.w #$0020
-#_7E85BA: BNE .exit
+|7E85B7| CMP.w #$0020
+|7E85BA| BNE .exit
 
-#_7E85BC: LDX.w #$00E0
-#_7E85BF: LDA.w #data7E85CC
-#_7E85C2: LDY.w #data7E85CC>>16
-#_7E85C5: JSR SomeSmallTransfer_7E8960
+|7E85BC| LDX.w #$00E0
+|7E85BF| LDA.w #data7E85CC
+|7E85C2| LDY.w #data7E85CC>>16
+|7E85C5| JSR SomeSmallTransfer_7E8960
 
-#_7E85C8: INC.w $0508
+|7E85C8| INC.w $0508
 
 .exit
-#_7E85CB: RTS
+|7E85CB| RTS
 
 ;---------------------------------------------------------------------------------------------------
 
 data7E85CC:
-#_7E85CC: dw $0780, $0900, $001D, $3000
+|7E85CC| dw $0780, $0900, $001D, $3000
 
 ;===================================================================================================
 
 EXIT_7E85D4:
-#_7E85D4: RTS
+|7E85D4| RTS
 
 ;===================================================================================================
 
 EXIT_7E85D5:
-#_7E85D5: RTS
+|7E85D5| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E85D6:
-#_7E85D6: LDA.w #$FFFF
-#_7E85D9: STA.w $0804
+|7E85D6| LDA.w #$FFFF
+|7E85D9| STA.w $0804
 
-#_7E85DC: PHX
+|7E85DC| PHX
 
-#_7E85DD: LDA.w #Message_7EA0EA
-#_7E85E0: LDX.w #Message_7EA0EA>>16
-#_7E85E3: JSL SetMessagePointer_long
+|7E85DD| LDA.w #Message_7EA0EA
+|7E85E0| LDX.w #Message_7EA0EA>>16
+|7E85E3| JSL SetMessagePointer_long
 
-#_7E85E7: PLX
+|7E85E7| PLX
 
-#_7E85E8: INC.w $0508
+|7E85E8| INC.w $0508
 
-#_7E85EB: RTS
+|7E85EB| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E85EC:
-#_7E85EC: LDA.w $0800
-#_7E85EF: AND.w #$000F
-#_7E85F2: BNE CODE_7E861D
+|7E85EC| LDA.w $0800
+|7E85EF| AND.w #$000F
+|7E85F2| BNE CODE_7E861D
 
-#_7E85F4: LDA.w $0804
-#_7E85F7: BMI CODE_7E860C
+|7E85F4| LDA.w $0804
+|7E85F7| BMI CODE_7E860C
 
-#_7E85F9: DEC.w $0512
-#_7E85FC: LDA.w $0512
-#_7E85FF: CMP.w #$0021
-#_7E8602: BCS CODE_7E861D
+|7E85F9| DEC.w $0512
+|7E85FC| LDA.w $0512
+|7E85FF| CMP.w #$0021
+|7E8602| BCS CODE_7E861D
 
-#_7E8604: LDA.w #$FFFF
-#_7E8607: STA.w $0804
-#_7E860A: BRA CODE_7E861D
+|7E8604| LDA.w #$FFFF
+|7E8607| STA.w $0804
+|7E860A| BRA CODE_7E861D
 
 CODE_7E860C:
-#_7E860C: INC.w $0512
-#_7E860F: LDA.w $0512
-#_7E8612: CMP.w #$0024
-#_7E8615: BCC CODE_7E861D
+|7E860C| INC.w $0512
+|7E860F| LDA.w $0512
+|7E8612| CMP.w #$0024
+|7E8615| BCC CODE_7E861D
 
-#_7E8617: LDA.w #$0001
-#_7E861A: STA.w $0804
+|7E8617| LDA.w #$0001
+|7E861A| STA.w $0804
 
 CODE_7E861D:
-#_7E861D: JSR CutsceneHandleDialogBounce
+|7E861D| JSR CutsceneHandleDialogBounce
 
-#_7E8620: LDA.l $7E2550
-#_7E8624: BNE .exit
+|7E8620| LDA.l $7E2550
+|7E8624| BNE .exit
 
-#_7E8626: LDA.w #$0003
-#_7E8629: STA.w $0508
+|7E8626| LDA.w #$0003
+|7E8629| STA.w $0508
 
 .exit
-#_7E862C: RTS
+|7E862C| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E862D:
-#_7E862D: STZ.w $0816
-#_7E8630: STZ.w $0818
-#_7E8633: STZ.w $081A
+|7E862D| STZ.w $0816
+|7E8630| STZ.w $0818
+|7E8633| STZ.w $081A
 
-#_7E8636: LDA.w #Message_7EA2EA
-#_7E8639: LDX.w #Message_7EA2EA>>16
-#_7E863C: JSL SetMessagePointer_long
+|7E8636| LDA.w #Message_7EA2EA
+|7E8639| LDX.w #Message_7EA2EA>>16
+|7E863C| JSL SetMessagePointer_long
 
-#_7E8640: INC.w $0508
+|7E8640| INC.w $0508
 
-#_7E8643: RTS
+|7E8643| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8644:
-#_7E8644: LDA.w $0816
-#_7E8647: ASL A
-#_7E8648: TAX
+|7E8644| LDA.w $0816
+|7E8647| ASL A
+|7E8648| TAX
 
-#_7E8649: JMP (.vectors,X)
+|7E8649| JMP (.vectors,X)
 
 ;---------------------------------------------------------------------------------------------------
 
 .vectors
-#_7E864C: dw ROUTINE_7E8650
-#_7E864E: dw ROUTINE_7E8660
+|7E864C| dw ROUTINE_7E8650
+|7E864E| dw ROUTINE_7E8660
 
 ;===================================================================================================
 
 ROUTINE_7E8650:
-#_7E8650: JSR CutsceneHandleDialogBounce
+|7E8650| JSR CutsceneHandleDialogBounce
 
-#_7E8653: LDA.l $7E2550
-#_7E8657: BNE .exit
+|7E8653| LDA.l $7E2550
+|7E8657| BNE .exit
 
-#_7E8659: STZ.w $0536
+|7E8659| STZ.w $0536
 
-#_7E865C: INC.w $0816
+|7E865C| INC.w $0816
 
 .exit
-#_7E865F: RTS
+|7E865F| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8660:
-#_7E8660: JMP ROUTINE_7E850B
+|7E8660| JMP ROUTINE_7E850B
 
-#_7E8663: RTS
+|7E8663| RTS
 
 ;===================================================================================================
 
 data7E8664:
-#_7E8664: dl $7F8000
-#_7E8667: dw $0020, $03FF, $03E0
-#_7E866D: dw $0020, $03E0, $7FE0
-#_7E8673: dw $0020, $7FE0, $7E00
-#_7E8679: dw $0020, $7E00, $7C00
-#_7E867F: dw $0020, $7C00, $7C1F
-#_7E8685: dw $0020, $7C1F, $001F
-#_7E868B: dw $0020, $001F, $021F
-#_7E8691: dw $0020, $021F, $03FF
-#_7E8697: dw $0020, $03FF, $03E0
-#_7E869D: dw $0020, $03E0, $7FE0
-#_7E86A3: dw $0020, $7FE0, $7E00
-#_7E86A9: dw $0020, $7E00, $7C00
-#_7E86AF: dw $0020, $7C00, $7C1F
-#_7E86B5: dw $0020, $7C1F, $001F
-#_7E86BB: dw $0020, $001F, $021F
-#_7E86C1: dw $0020, $021F, $03FF
-#_7E86C7: dw $0000
+|7E8664| dl $7F8000
+|7E8667| dw $0020, $03FF, $03E0
+|7E866D| dw $0020, $03E0, $7FE0
+|7E8673| dw $0020, $7FE0, $7E00
+|7E8679| dw $0020, $7E00, $7C00
+|7E867F| dw $0020, $7C00, $7C1F
+|7E8685| dw $0020, $7C1F, $001F
+|7E868B| dw $0020, $001F, $021F
+|7E8691| dw $0020, $021F, $03FF
+|7E8697| dw $0020, $03FF, $03E0
+|7E869D| dw $0020, $03E0, $7FE0
+|7E86A3| dw $0020, $7FE0, $7E00
+|7E86A9| dw $0020, $7E00, $7C00
+|7E86AF| dw $0020, $7C00, $7C1F
+|7E86B5| dw $0020, $7C1F, $001F
+|7E86BB| dw $0020, $001F, $021F
+|7E86C1| dw $0020, $021F, $03FF
+|7E86C7| dw $0000
 
 ;===================================================================================================
 
 ROUTINE_7E86C9:
-#_7E86C9: LDA.w #data7E8664
-#_7E86CC: LDX.w #data7E8664>>16
-#_7E86CF: JSL ROUTINE_00F2AD_long
+|7E86C9| LDA.w #data7E8664
+|7E86CC| LDX.w #data7E8664>>16
+|7E86CF| JSL ROUTINE_00F2AD_long
 
 ;---------------------------------------------------------------------------------------------------
 
-#_7E86D3: LDX.w #$0000
-#_7E86D6: LDY.w #$0000
+|7E86D3| LDX.w #$0000
+|7E86D6| LDY.w #$0000
 
 .next_copy
-#_7E86D9: LDA.w #$7676
-#_7E86DC: STA.l $7FA000,X
+|7E86D9| LDA.w #$7676
+|7E86DC| STA.l $7FA000,X
 
-#_7E86E0: STX.b $20
+|7E86E0| STX.b $20
 
-#_7E86E2: TYX
+|7E86E2| TYX
 
-#_7E86E3: LDA.l $7F8000,X
+|7E86E3| LDA.l $7F8000,X
 
-#_7E86E7: LDX.b $20
+|7E86E7| LDX.b $20
 
-#_7E86E9: STA.l $7FA002,X
+|7E86E9| STA.l $7FA002,X
 
-#_7E86ED: INY
-#_7E86EE: INY
+|7E86ED| INY
+|7E86EE| INY
 
-#_7E86EF: INX
-#_7E86F0: INX
-#_7E86F1: INX
-#_7E86F2: INX
+|7E86EF| INX
+|7E86F0| INX
+|7E86F1| INX
+|7E86F2| INX
 
-#_7E86F3: CPY.w #$0400
-#_7E86F6: BCC .next_copy
+|7E86F3| CPY.w #$0400
+|7E86F6| BCC .next_copy
 
 ;---------------------------------------------------------------------------------------------------
 
-#_7E86F8: LDX.w #$0000
+|7E86F8| LDX.w #$0000
 
 .next_fill
-#_7E86FB: LDA.l data7E8736,X
-#_7E86FF: STA.l $7FE000,X
+|7E86FB| LDA.l data7E8736,X
+|7E86FF| STA.l $7FE000,X
 
-#_7E8703: INX
-#_7E8704: INX
-#_7E8705: CPX.w #$001E
-#_7E8708: BCC .next_fill
+|7E8703| INX
+|7E8704| INX
+|7E8705| CPX.w #$001E
+|7E8708| BCC .next_fill
 
 ;---------------------------------------------------------------------------------------------------
 
-#_7E870A: PHB
+|7E870A| PHB
 
-#_7E870B: PEA.w $0000
-#_7E870E: PLB
-#_7E870F: PLB
+|7E870B| PEA.w $0000
+|7E870E| PLB
+|7E870F| PLB
 
-#_7E8710: SEP #$20
+|7E8710| SEP #$20
 
-#_7E8712: LDA.b #$43
-#_7E8714: STA.w DMAP3
+|7E8712| LDA.b #$43
+|7E8714| STA.w DMAP3
 
-#_7E8717: LDA.b #CGADD
-#_7E8719: STA.w BBAD3
+|7E8717| LDA.b #CGADD
+|7E8719| STA.w BBAD3
 
-#_7E871C: LDX.w #$E000
-#_7E871F: STX.w DMA3ADDR
+|7E871C| LDX.w #$E000
+|7E871F| STX.w DMA3ADDR
 
-#_7E8722: LDA.b #$7F
-#_7E8724: STA.w DMA3ADDRB
-#_7E8727: STA.w HDMAI3B
+|7E8722| LDA.b #$7F
+|7E8724| STA.w DMA3ADDRB
+|7E8727| STA.w HDMAI3B
 
-#_7E872A: LDA.b #$08
-#_7E872C: STA.w $0536
+|7E872A| LDA.b #$08
+|7E872C| STA.w $0536
 
-#_7E872F: REP #$20
+|7E872F| REP #$20
 
-#_7E8731: PLB
+|7E8731| PLB
 
-#_7E8732: INC.w $0508
+|7E8732| INC.w $0508
 
-#_7E8735: RTS
+|7E8735| RTS
 
 ;===================================================================================================
 
 data7E8736:
-#_7E8736: db $FF, $00
+|7E8736| db $FF, $00
 
 ;===================================================================================================
 
 ROUTINE_7E873E_E4_00:
-#_7E8738: LDY.w #$00E4
-#_7E873B: LDX.w #$0000
+|7E8738| LDY.w #$00E4
+|7E873B| LDX.w #$0000
 
 ;===================================================================================================
 
 ROUTINE_7E873E:
-#_7E873E: JSR ROUTINE_7E8761
+|7E873E| JSR ROUTINE_7E8761
 
-#_7E8741: LDA.w #$0120
-#_7E8744: STA.w $0512
-#_7E8747: STA.w $0516
+|7E8741| LDA.w #$0120
+|7E8744| STA.w $0512
+|7E8747| STA.w $0516
 
-#_7E874A: LDX.w #$0004
-#_7E874D: JSL ROUTINE_00A990_ScrollsBG3Down_long
+|7E874A| LDX.w #$0004
+|7E874D| JSL ROUTINE_00A990_ScrollsBG3Down_long
 
-#_7E8751: BNE .exit
+|7E8751| BNE .exit
 
-#_7E8753: LDA.w #Message_7EA37B
-#_7E8756: LDX.w #Message_7EA37B>>16
-#_7E8759: JSL SetMessagePointer_long
+|7E8753| LDA.w #Message_7EA37B
+|7E8756| LDX.w #Message_7EA37B>>16
+|7E8759| JSL SetMessagePointer_long
 
-#_7E875D: INC.w $0508
+|7E875D| INC.w $0508
 
 .exit
-#_7E8760: RTS
+|7E8760| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8761:
-#_7E8761: LDA.l $7FE001
-#_7E8765: CLC
-#_7E8766: ADC.w #$0018
-#_7E8769: CMP.w #$A3FE
-#_7E876C: BCC .no_overflow
+|7E8761| LDA.l $7FE001
+|7E8765| CLC
+|7E8766| ADC.w #$0018
+|7E8769| CMP.w #$A3FE
+|7E876C| BCC .no_overflow
 
-#_7E876E: LDA.w #$A000
+|7E876E| LDA.w #$A000
 
 .no_overflow
-#_7E8771: STA.l $7FE001
+|7E8771| STA.l $7FE001
 
-#_7E8775: RTS
+|7E8775| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8776:
-#_7E8776: JSR ROUTINE_7E8761
-#_7E8779: JSR CutsceneHandleDialogBounce
+|7E8776| JSR ROUTINE_7E8761
+|7E8779| JSR CutsceneHandleDialogBounce
 
-#_7E877C: LDA.l $7E2550
-#_7E8780: BNE .exit
+|7E877C| LDA.l $7E2550
+|7E8780| BNE .exit
 
-#_7E8782: LDA.w #$0003
-#_7E8785: STA.w $0508
+|7E8782| LDA.w #$0003
+|7E8785| STA.w $0508
 
 .exit
-#_7E8788: RTS
+|7E8788| RTS
 
 ;===================================================================================================
 
-#_7E8789: dw $03FF, $03E0, $7FE0, $7E00
-#_7E8791: dw $7C00, $7C1F, $001F, $021F
+|7E8789| dw $03FF, $03E0, $7FE0, $7E00
+|7E8791| dw $7C00, $7C1F, $001F, $021F
 
 ;===================================================================================================
 
 EXIT_7E8799:
-#_7E8799: RTS
+|7E8799| RTS
 
 ;===================================================================================================
 
 EXIT_7E879A:
-#_7E879A: RTS
+|7E879A| RTS
 
 ;===================================================================================================
 
 EXIT_7E879B:
-#_7E879B: RTS
+|7E879B| RTS
 
 ;===================================================================================================
 
 EXIT_7E879C:
-#_7E879C: RTS
+|7E879C| RTS
 
 ;===================================================================================================
 
 EXIT_7E879D:
-#_7E879D: RTS
+|7E879D| RTS
 
 ;===================================================================================================
 
 CutsceneHandleDialogBounce:
-#_7E879E: PHX
+|7E879E| PHX
 
-#_7E879F: JSL HandleDialog_long
+|7E879F| JSL HandleDialog_long
 
-#_7E87A3: PLX
+|7E87A3| PLX
 
-#_7E87A4: RTS
+|7E87A4| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E87A5:
-#_7E87A5: SEC
+|7E87A5| SEC
 
-#_7E87A6: LDA.w $080C,X
-#_7E87A9: JSR .shift_right_4
+|7E87A6| LDA.w $080C,X
+|7E87A9| JSR .shift_right_4
 
-#_7E87AC: SEC
-#_7E87AD: SBC.w $0518
-#_7E87B0: JSR .shift_left_4
-#_7E87B3: STA.b $20
+|7E87AC| SEC
+|7E87AD| SBC.w $0518
+|7E87B0| JSR .shift_left_4
+|7E87B3| STA.b $20
 
-#_7E87B5: LDA.w $080E,X
-#_7E87B8: STA.b $22
+|7E87B5| LDA.w $080E,X
+|7E87B8| STA.b $22
 
-#_7E87BA: LDA.w $080A,X
-#_7E87BD: STA.b $24
+|7E87BA| LDA.w $080A,X
+|7E87BD| STA.b $24
 
-#_7E87BF: RTS
+|7E87BF| RTS
 
 ;---------------------------------------------------------------------------------------------------
 
 .shift_left_4
-#_7E87C0: ASL A
-#_7E87C1: ASL A
-#_7E87C2: ASL A
-#_7E87C3: ASL A
+|7E87C0| ASL A
+|7E87C1| ASL A
+|7E87C2| ASL A
+|7E87C3| ASL A
 
-#_7E87C4: RTS
+|7E87C4| RTS
 
 ;---------------------------------------------------------------------------------------------------
 
 .shift_right_4
-#_7E87C5: LSR A
-#_7E87C6: LSR A
-#_7E87C7: LSR A
-#_7E87C8: LSR A
+|7E87C5| LSR A
+|7E87C6| LSR A
+|7E87C7| LSR A
+|7E87C8| LSR A
 
-#_7E87C9: RTS
+|7E87C9| RTS
 
 ;===================================================================================================
 
 data7E87CA:
-#_7E87CA: dw $0005, $02B1
-#_7E87CE: dw $0005, $02B3
-#_7E87D2: dw $0005, $02B5
-#_7E87D6: dw $0005, $02B7
-#_7E87DA: dw $0005, $02B5
-#_7E87DE: dw $0005, $02B3
-#_7E87E2: dw $0000
+|7E87CA| dw $0005, $02B1
+|7E87CE| dw $0005, $02B3
+|7E87D2| dw $0005, $02B5
+|7E87D6| dw $0005, $02B7
+|7E87DA| dw $0005, $02B5
+|7E87DE| dw $0005, $02B3
+|7E87E2| dw $0000
 
 ;===================================================================================================
 
 data7E87E4:
-#_7E87E4: dw $000A, $02AE
-#_7E87E8: dw $0000
+|7E87E4| dw $000A, $02AE
+|7E87E8| dw $0000
 
 ;===================================================================================================
 
 data7E87EA:
-#_7E87EA: dw $0040, $02B8
-#_7E87EE: dw $00FA, $02AF
-#_7E87F2: dw $000A, $02AE
-#_7E87F6: dw $FFFF, $02AE
+|7E87EA| dw $0040, $02B8
+|7E87EE| dw $00FA, $02AF
+|7E87F2| dw $000A, $02AE
+|7E87F6| dw $FFFF, $02AE
 
 ;===================================================================================================
 
 data7E87FA:
-#_7E87FA: dw $000E, $02BA
-#_7E87FE: dw $0005, $02B1
-#_7E8802: dw $0005, $02B3
-#_7E8806: dw $0005, $02B5
-#_7E880A: dw $0005, $02B7
-#_7E880E: dw $0005, $02B5
-#_7E8812: dw $0005, $02B3
-#_7E8816: dw $000A, $02BB
-#_7E881A: dw $0005, $02B1
-#_7E881E: dw $0005, $02B3
-#_7E8822: dw $0005, $02B5
-#_7E8826: dw $0005, $02B7
-#_7E882A: dw $0005, $02B5
-#_7E882E: dw $0005, $02B3
-#_7E8832: dw $0000
+|7E87FA| dw $000E, $02BA
+|7E87FE| dw $0005, $02B1
+|7E8802| dw $0005, $02B3
+|7E8806| dw $0005, $02B5
+|7E880A| dw $0005, $02B7
+|7E880E| dw $0005, $02B5
+|7E8812| dw $0005, $02B3
+|7E8816| dw $000A, $02BB
+|7E881A| dw $0005, $02B1
+|7E881E| dw $0005, $02B3
+|7E8822| dw $0005, $02B5
+|7E8826| dw $0005, $02B7
+|7E882A| dw $0005, $02B5
+|7E882E| dw $0005, $02B3
+|7E8832| dw $0000
 
 ;===================================================================================================
 
 data7E8834:
-#_7E8834: dw $0008, $0226
-#_7E8838: dw $0008, $0228
-#_7E883C: dw $0000
+|7E8834| dw $0008, $0226
+|7E8838| dw $0008, $0228
+|7E883C| dw $0000
 
 ;===================================================================================================
 
 data7E883E:
-#_7E883E: dw $0028, $021A
-#_7E8842: dw $000E, $021C
-#_7E8846: dw $012C, $021A
-#_7E884A: dw $000E, $021C
-#_7E884E: dw $0028, $021A
-#_7E8852: dw $000E, $021C
-#_7E8856: dw $02B2, $021A
-#_7E885A: dw $000E, $021C
-#_7E885E: dw $0014, $021A
-#_7E8862: dw $000E, $021C
-#_7E8866: dw $0014, $021A
-#_7E886A: dw $000E, $021C
-#_7E886E: dw $0014, $021A
-#_7E8872: dw $0000
+|7E883E| dw $0028, $021A
+|7E8842| dw $000E, $021C
+|7E8846| dw $012C, $021A
+|7E884A| dw $000E, $021C
+|7E884E| dw $0028, $021A
+|7E8852| dw $000E, $021C
+|7E8856| dw $02B2, $021A
+|7E885A| dw $000E, $021C
+|7E885E| dw $0014, $021A
+|7E8862| dw $000E, $021C
+|7E8866| dw $0014, $021A
+|7E886A| dw $000E, $021C
+|7E886E| dw $0014, $021A
+|7E8872| dw $0000
 
 ;===================================================================================================
 
 data7E8874:
-#_7E8874: dw $004B, $0222
-#_7E8878: dw $0008, $0224
-#_7E887C: dw $0028, $0222
-#_7E8880: dw $0008, $0224
-#_7E8884: dw $000A, $0222
-#_7E8888: dw $0008, $0224
-#_7E888C: dw $0000
+|7E8874| dw $004B, $0222
+|7E8878| dw $0008, $0224
+|7E887C| dw $0028, $0222
+|7E8880| dw $0008, $0224
+|7E8884| dw $000A, $0222
+|7E8888| dw $0008, $0224
+|7E888C| dw $0000
 
 ;===================================================================================================
 
 data7E888E:
-#_7E888E: dw $0008, $021E
-#_7E8892: dw $0008, $0220
-#_7E8896: dw $0000
+|7E888E| dw $0008, $021E
+|7E8892| dw $0008, $0220
+|7E8896| dw $0000
 
 ;===================================================================================================
 
 ROUTINE_7E8898:
-#_7E8898: LDX.w #$00C0
+|7E8898| LDX.w #$00C0
 
-#_7E889B: LDA.w #$0001
-#_7E889E: STA.w $0810,X
+|7E889B| LDA.w #$0001
+|7E889E| STA.w $0810,X
 
-#_7E88A1: LDA.w #data7E891C
-#_7E88A4: STA.w $0812,X
+|7E88A1| LDA.w #data7E891C
+|7E88A4| STA.w $0812,X
 
-#_7E88A7: LDA.w #data7E891C>>16
-#_7E88AA: STA.w $0814,X
+|7E88A7| LDA.w #data7E891C>>16
+|7E88AA| STA.w $0814,X
 
-#_7E88AD: RTS
+|7E88AD| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E88AE:
-#_7E88AE: LDX.w #$00C0
+|7E88AE| LDX.w #$00C0
 
-#_7E88B1: LDA.w #$0001
-#_7E88B4: STA.w $0810,X
+|7E88B1| LDA.w #$0001
+|7E88B4| STA.w $0810,X
 
-#_7E88B7: LDA.w #data7E8926
-#_7E88BA: STA.w $0812,X
+|7E88B7| LDA.w #data7E8926
+|7E88BA| STA.w $0812,X
 
-#_7E88BD: LDA.w #data7E8926>>16
-#_7E88C0: STA.w $0814,X
+|7E88BD| LDA.w #data7E8926>>16
+|7E88C0| STA.w $0814,X
 
-#_7E88C3: RTS
+|7E88C3| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E88C4:
-#_7E88C4: LDX.w #$00A0
+|7E88C4| LDX.w #$00A0
 
-#_7E88C7: LDA.w #$0001
-#_7E88CA: STA.w $0810,X
+|7E88C7| LDA.w #$0001
+|7E88CA| STA.w $0810,X
 
-#_7E88CD: LDA.w #data7E8930
-#_7E88D0: STA.w $0812,X
+|7E88CD| LDA.w #data7E8930
+|7E88D0| STA.w $0812,X
 
-#_7E88D3: LDA.w #data7E8930>>16
-#_7E88D6: STA.w $0814,X
+|7E88D3| LDA.w #data7E8930>>16
+|7E88D6| STA.w $0814,X
 
-#_7E88D9: RTS
+|7E88D9| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E88DA:
-#_7E88DA: LDX.w #$00E0
+|7E88DA| LDX.w #$00E0
 
-#_7E88DD: LDA.w #$0001
-#_7E88E0: STA.w $0810,X
+|7E88DD| LDA.w #$0001
+|7E88E0| STA.w $0810,X
 
-#_7E88E3: JSR ROUTINE_7E87A5
+|7E88E3| JSR ROUTINE_7E87A5
 
-#_7E88E6: LDA.w #data7E8936
-#_7E88E9: STA.w $0812,X
+|7E88E6| LDA.w #data7E8936
+|7E88E9| STA.w $0812,X
 
-#_7E88EC: LDA.w #data7E8936>>16
-#_7E88EF: STA.w $0814,X
+|7E88EC| LDA.w #data7E8936>>16
+|7E88EF| STA.w $0814,X
 
-#_7E88F2: RTS
+|7E88F2| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E88F3:
-#_7E88F3: LDX.w #$0140
+|7E88F3| LDX.w #$0140
 
-#_7E88F6: LDA.w #data7E893C
-#_7E88F9: STA.w $0812,X
+|7E88F6| LDA.w #data7E893C
+|7E88F9| STA.w $0812,X
 
-#_7E88FC: LDA.w #data7E893C>>16
-#_7E88FF: STA.w $0814,X
+|7E88FC| LDA.w #data7E893C>>16
+|7E88FF| STA.w $0814,X
 
-#_7E8902: RTS
+|7E8902| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8903:
-#_7E8903: LDX.w #$0140
+|7E8903| LDX.w #$0140
 
-#_7E8906: LDA.w #$0001
-#_7E8909: STA.w $0810,X
+|7E8906| LDA.w #$0001
+|7E8909| STA.w $0810,X
 
-#_7E890C: JSR ROUTINE_7E87A5
+|7E890C| JSR ROUTINE_7E87A5
 
-#_7E890F: LDA.w #data7E8956
-#_7E8912: STA.w $0812,X
+|7E890F| LDA.w #data7E8956
+|7E8912| STA.w $0812,X
 
-#_7E8915: LDA.w #data7E8956>>16
-#_7E8918: STA.w $0814,X
+|7E8915| LDA.w #data7E8956>>16
+|7E8918| STA.w $0814,X
 
-#_7E891B: RTS
+|7E891B| RTS
 
 ;===================================================================================================
 
 data7E891C:
-#_7E891C: dw $0078, $0216
-#_7E8920: dw $000A, $0218
-#_7E8924: dw $0000
+|7E891C| dw $0078, $0216
+|7E8920| dw $000A, $0218
+|7E8924| dw $0000
 
 ;===================================================================================================
 
 data7E8926:
-#_7E8926: dw $0078, $0212
-#_7E892A: dw $000A, $0214
-#_7E892E: dw $0000
+|7E8926| dw $0078, $0212
+|7E892A| dw $000A, $0214
+|7E892E| dw $0000
 
 ;===================================================================================================
 
 data7E8930:
-#_7E8930: dw $000A, $022E
-#_7E8934: dw $0000
+|7E8930| dw $000A, $022E
+|7E8934| dw $0000
 
 ;===================================================================================================
 
 data7E8936:
-#_7E8936: dw $000A, $0204
-#_7E893A: dw $0000
+|7E8936| dw $000A, $0204
+|7E893A| dw $0000
 
 ;===================================================================================================
 
 data7E893C:
-#_7E893C: dw $0005, $02B2
-#_7E8940: dw $0005, $02B6
-#_7E8944: dw $0005, $02B7
-#_7E8948: dw $0005, $02B3
-#_7E894C: dw $0005, $02B7
-#_7E8950: dw $0005, $02B6
-#_7E8954: dw $0000
+|7E893C| dw $0005, $02B2
+|7E8940| dw $0005, $02B6
+|7E8944| dw $0005, $02B7
+|7E8948| dw $0005, $02B3
+|7E894C| dw $0005, $02B7
+|7E8950| dw $0005, $02B6
+|7E8954| dw $0000
 
 ;===================================================================================================
 
 data7E8956:
-#_7E8956: dw $0064, $02BC
-#_7E895A: dw $0000
+|7E8956| dw $0064, $02BC
+|7E895A| dw $0000
 
 ;===================================================================================================
 
 ROUTINE_7E895C:
-#_7E895C: STZ.w $0810,X
+|7E895C| STZ.w $0810,X
 
-#_7E895F: RTS
+|7E895F| RTS
 
 ;===================================================================================================
 
 SomeSmallTransfer_7E8960:
-#_7E8960: STA.b $34
-#_7E8962: STY.b $36
+|7E8960| STA.b $34
+|7E8962| STY.b $36
 
-#_7E8964: JMP .transfer
+|7E8964| JMP .transfer
 
 ;===================================================================================================
 
 #SomeSmallTransfer_7E8960_search:
-#_7E8967: STA.b $34
-#_7E8969: STY.b $36
+|7E8967| STA.b $34
+|7E8969| STY.b $36
 
-#_7E896B: LDX.w #$0140
+|7E896B| LDX.w #$0140
 
 .next
-#_7E896E: LDA.w $0810,X
-#_7E8971: BEQ .transfer
+|7E896E| LDA.w $0810,X
+|7E8971| BEQ .transfer
 
-#_7E8973: TXA
-#_7E8974: SEC
-#_7E8975: SBC.w #$0020
-#_7E8978: BEQ .crash
+|7E8973| TXA
+|7E8974| SEC
+|7E8975| SBC.w #$0020
+|7E8978| BEQ .crash
 
-#_7E897A: TAX
+|7E897A| TAX
 
-#_7E897B: BRA .next
+|7E897B| BRA .next
 
 ;---------------------------------------------------------------------------------------------------
 
 .transfer
-#_7E897D: STZ.w $0800,X
-#_7E8980: STZ.w $0802,X
-#_7E8983: STZ.w $0804,X
-#_7E8986: STZ.w $0806,X
-#_7E8989: STZ.w $0808,X
+|7E897D| STZ.w $0800,X
+|7E8980| STZ.w $0802,X
+|7E8983| STZ.w $0804,X
+|7E8986| STZ.w $0806,X
+|7E8989| STZ.w $0808,X
 
-#_7E898C: LDA.w #$3000
-#_7E898F: STA.w $080A,X
+|7E898C| LDA.w #$3000
+|7E898F| STA.w $080A,X
 
-#_7E8992: LDA.b [$34]
-#_7E8994: STA.w $080C,X
+|7E8992| LDA.b [$34]
+|7E8994| STA.w $080C,X
 
-#_7E8997: LDY.w #$0002
-#_7E899A: LDA.b [$34],Y
-#_7E899C: STA.w $080E,X
+|7E8997| LDY.w #$0002
+|7E899A| LDA.b [$34],Y
+|7E899C| STA.w $080E,X
 
-#_7E899F: LDA.w #$0001
-#_7E89A2: STA.w $0810,X
+|7E899F| LDA.w #$0001
+|7E89A2| STA.w $0810,X
 
-#_7E89A5: STZ.w $0812,X
-#_7E89A8: STZ.w $0814,X
+|7E89A5| STZ.w $0812,X
+|7E89A8| STZ.w $0814,X
 
-#_7E89AB: LDY.w #$0004
-#_7E89AE: LDA.b [$34],Y
-#_7E89B0: STA.w $0816,X
+|7E89AB| LDY.w #$0004
+|7E89AE| LDA.b [$34],Y
+|7E89B0| STA.w $0816,X
 
-#_7E89B3: INY
-#_7E89B4: INY
+|7E89B3| INY
+|7E89B4| INY
 
-#_7E89B5: LDA.b [$34],Y
-#_7E89B7: STA.w $080A,X
+|7E89B5| LDA.b [$34],Y
+|7E89B7| STA.w $080A,X
 
-#_7E89BA: STZ.w $0818,X
-#_7E89BD: STZ.w $081A,X
+|7E89BA| STZ.w $0818,X
+|7E89BD| STZ.w $081A,X
 
-#_7E89C0: RTS
+|7E89C0| RTS
 
 ;---------------------------------------------------------------------------------------------------
 
 .crash
-#_7E89C1: LDA.w #$FFFF
+|7E89C1| LDA.w #$FFFF
 
-#_7E89C4: db $00 ; BRK
+|7E89C4| db $00 ; BRK
 
-#_7E89C5: RTS
+|7E89C5| RTS
 
 ;===================================================================================================
 
 StoryTimeSprite_ExecuteAll:
-#_7E89C6: LDX.w #$0140
+|7E89C6| LDX.w #$0140
 
 .next
-#_7E89C9: PHX
+|7E89C9| PHX
 
-#_7E89CA: LDA.w $0810,X
-#_7E89CD: BEQ .skip
-#_7E89CF: BMI .skip
+|7E89CA| LDA.w $0810,X
+|7E89CD| BEQ .skip
+|7E89CF| BMI .skip
 
-#_7E89D1: JSR StoryTimeSprite_Execute
+|7E89D1| JSR StoryTimeSprite_Execute
 
-#_7E89D4: PLX
-#_7E89D5: PHX
+|7E89D4| PLX
+|7E89D5| PHX
 
-#_7E89D6: LDA.w $0812,X
-#_7E89D9: LDY.w $0814,X
+|7E89D6| LDA.w $0812,X
+|7E89D9| LDY.w $0814,X
 
-#_7E89DC: JSR ROUTINE_7E89E8
+|7E89DC| JSR ROUTINE_7E89E8
 
 .skip
-#_7E89DF: PLA
-#_7E89E0: SEC
-#_7E89E1: SBC.w #$0020
-#_7E89E4: TAX
-#_7E89E5: BNE .next
+|7E89DF| PLA
+|7E89E0| SEC
+|7E89E1| SBC.w #$0020
+|7E89E4| TAX
+|7E89E5| BNE .next
 
-#_7E89E7: RTS
+|7E89E7| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E89E8:
-#_7E89E8: STA.b $30
-#_7E89EA: STY.b $32
-#_7E89EC: STX.b $34
+|7E89E8| STA.b $30
+|7E89EA| STY.b $32
+|7E89EC| STX.b $34
 
-#_7E89EE: JSR ROUTINE_7E87A5
+|7E89EE| JSR ROUTINE_7E87A5
 
-#_7E89F1: LDA.b $30
-#_7E89F3: CMP.w $0802,X
-#_7E89F6: BNE CODE_7E8A03
+|7E89F1| LDA.b $30
+|7E89F3| CMP.w $0802,X
+|7E89F6| BNE CODE_7E8A03
 
-#_7E89F8: LDA.w $0800,X
-#_7E89FB: BEQ CODE_7E8A10
+|7E89F8| LDA.w $0800,X
+|7E89FB| BEQ CODE_7E8A10
 
-#_7E89FD: DEC.w $0800,X
+|7E89FD| DEC.w $0800,X
 
-#_7E8A00: JMP CODE_7E8A39
+|7E8A00| JMP CODE_7E8A39
 
 ;---------------------------------------------------------------------------------------------------
 
 CODE_7E8A03:
-#_7E8A03: LDA.b $30
-#_7E8A05: STA.w $0802,X
+|7E8A03| LDA.b $30
+|7E8A05| STA.w $0802,X
 
-#_7E8A08: LDA.b $32
-#_7E8A0A: STA.w $0804,X
+|7E8A08| LDA.b $32
+|7E8A0A| STA.w $0804,X
 
-#_7E8A0D: STZ.w $0806,X
+|7E8A0D| STZ.w $0806,X
 
 CODE_7E8A10:
-#_7E8A10: LDY.w $0806,X
+|7E8A10| LDY.w $0806,X
 
-#_7E8A13: LDA.b [$30],Y
-#_7E8A15: BEQ CODE_7E8A22
-#_7E8A17: BPL CODE_7E8A28
+|7E8A13| LDA.b [$30],Y
+|7E8A15| BEQ CODE_7E8A22
+|7E8A17| BPL CODE_7E8A28
 
-#_7E8A19: LDA.w #$0001
-#_7E8A1C: STA.w $0800,X
+|7E8A19| LDA.w #$0001
+|7E8A1C| STA.w $0800,X
 
-#_7E8A1F: JMP CODE_7E8A39
+|7E8A1F| JMP CODE_7E8A39
 
 CODE_7E8A22:
-#_7E8A22: STZ.w $0806,X
+|7E8A22| STZ.w $0806,X
 
-#_7E8A25: JMP CODE_7E8A39
+|7E8A25| JMP CODE_7E8A39
 
 CODE_7E8A28:
-#_7E8A28: DEC A
-#_7E8A29: STA.w $0800,X
+|7E8A28| DEC A
+|7E8A29| STA.w $0800,X
 
-#_7E8A2C: INY
-#_7E8A2D: INY
+|7E8A2C| INY
+|7E8A2D| INY
 
-#_7E8A2E: LDA.b [$30],Y
-#_7E8A30: STA.w $0808,X
+|7E8A2E| LDA.b [$30],Y
+|7E8A30| STA.w $0808,X
 
-#_7E8A33: INY
-#_7E8A34: INY
+|7E8A33| INY
+|7E8A34| INY
 
-#_7E8A35: TYA
-#_7E8A36: STA.w $0806,X
+|7E8A35| TYA
+|7E8A36| STA.w $0806,X
 
 ;---------------------------------------------------------------------------------------------------
 
 CODE_7E8A39:
-#_7E8A39: LDA.w $0808,X
-#_7E8A3C: AND.w #$0001
-#_7E8A3F: BEQ CODE_7E8A46
+|7E8A39| LDA.w $0808,X
+|7E8A3C| AND.w #$0001
+|7E8A3F| BEQ CODE_7E8A46
 
-#_7E8A41: LDA.w #$7000
-#_7E8A44: STA.b $24
+|7E8A41| LDA.w #$7000
+|7E8A44| STA.b $24
 
 CODE_7E8A46:
-#_7E8A46: LDA.w $0810,X
-#_7E8A49: CMP.w #$0002
-#_7E8A4C: BEQ .exit
+|7E8A46| LDA.w $0810,X
+|7E8A49| CMP.w #$0002
+|7E8A4C| BEQ .exit
 
-#_7E8A4E: LDA.w $0808,X
-#_7E8A51: JSL ROUTINE_028220_long
+|7E8A4E| LDA.w $0808,X
+|7E8A51| JSL ROUTINE_028220_long
 
 .exit
-#_7E8A55: RTS
+|7E8A55| RTS
 
 ;===================================================================================================
 
 StoryTimeSpriteMoveRight16:
-#_7E8A56: LDA.w $080C,X
-#_7E8A59: CLC
-#_7E8A5A: ADC.w #$0010
-#_7E8A5D: STA.w $080C,X
+|7E8A56| LDA.w $080C,X
+|7E8A59| CLC
+|7E8A5A| ADC.w #$0010
+|7E8A5D| STA.w $080C,X
 
-#_7E8A60: RTS
+|7E8A60| RTS
 
 ;===================================================================================================
 
 StoryTimeSpriteMoveLeft16:
-#_7E8A61: LDA.w $080C,X
-#_7E8A64: SEC
-#_7E8A65: SBC.w #$0010
-#_7E8A68: STA.w $080C,X
+|7E8A61| LDA.w $080C,X
+|7E8A64| SEC
+|7E8A65| SBC.w #$0010
+|7E8A68| STA.w $080C,X
 
-#_7E8A6B: RTS
+|7E8A6B| RTS
 
 ;===================================================================================================
 
 StoryTimeSpriteMoveDown16:
-#_7E8A6C: LDA.w $080E,X
-#_7E8A6F: CLC
-#_7E8A70: ADC.w #$0010
-#_7E8A73: STA.w $080E,X
+|7E8A6C| LDA.w $080E,X
+|7E8A6F| CLC
+|7E8A70| ADC.w #$0010
+|7E8A73| STA.w $080E,X
 
-#_7E8A76: RTS
+|7E8A76| RTS
 
 ;===================================================================================================
 
 StoryTimeSpriteMoveUp16:
-#_7E8A77: LDA.w $080E,X
-#_7E8A7A: SEC
-#_7E8A7B: SBC.w #$0010
-#_7E8A7E: STA.w $080E,X
+|7E8A77| LDA.w $080E,X
+|7E8A7A| SEC
+|7E8A7B| SBC.w #$0010
+|7E8A7E| STA.w $080E,X
 
-#_7E8A81: RTS
+|7E8A81| RTS
 
 ;===================================================================================================
 
 StoryTimeSpriteMoveRightA:
-#_7E8A82: CLC
-#_7E8A83: ADC.w $080C,X
-#_7E8A86: STA.w $080C,X
+|7E8A82| CLC
+|7E8A83| ADC.w $080C,X
+|7E8A86| STA.w $080C,X
 
-#_7E8A89: RTS
+|7E8A89| RTS
 
 ;===================================================================================================
 
 StoryTimeSpriteMoveLeftA:
-#_7E8A8A: SEC
-#_7E8A8B: STA.b $20
+|7E8A8A| SEC
+|7E8A8B| STA.b $20
 
-#_7E8A8D: LDA.w $080C,X
-#_7E8A90: SEC
-#_7E8A91: SBC.b $20
-#_7E8A93: STA.w $080C,X
+|7E8A8D| LDA.w $080C,X
+|7E8A90| SEC
+|7E8A91| SBC.b $20
+|7E8A93| STA.w $080C,X
 
-#_7E8A96: RTS
+|7E8A96| RTS
 
 ;===================================================================================================
 
 StoryTimeSpriteMoveDownA:
-#_7E8A97: CLC
-#_7E8A98: ADC.w $080E,X
-#_7E8A9B: STA.w $080E,X
+|7E8A97| CLC
+|7E8A98| ADC.w $080E,X
+|7E8A9B| STA.w $080E,X
 
-#_7E8A9E: RTS
+|7E8A9E| RTS
 
 ;===================================================================================================
 
 StoryTimeSpriteMoveUpA:
-#_7E8A9F: STA.b $20
+|7E8A9F| STA.b $20
 
-#_7E8AA1: LDA.w $080E,X
-#_7E8AA4: SEC
-#_7E8AA5: SBC.b $20
-#_7E8AA7: STA.w $080E,X
+|7E8AA1| LDA.w $080E,X
+|7E8AA4| SEC
+|7E8AA5| SBC.b $20
+|7E8AA7| STA.w $080E,X
 
-#_7E8AAA: RTS
+|7E8AAA| RTS
 
 ;===================================================================================================
 
 StoryTimeSprite_Execute:
-#_7E8AAB: TXY
+|7E8AAB| TXY
 
-#_7E8AAC: LDA.w $0816,X
-#_7E8AAF: ASL A
-#_7E8AB0: TAX
+|7E8AAC| LDA.w $0816,X
+|7E8AAF| ASL A
+|7E8AB0| TAX
 
-#_7E8AB1: JSR (.vectors,X)
+|7E8AB1| JSR (.vectors,X)
 
-#_7E8AB4: RTS
+|7E8AB4| RTS
 
 ;---------------------------------------------------------------------------------------------------
 
 .vectors
-#_7E8AB5: dw EXIT_7E8B15
-#_7E8AB7: dw ROUTINE_7E8B16
-#_7E8AB9: dw ROUTINE_7E8B1A
-#_7E8ABB: dw ROUTINE_7E8B71
-#_7E8ABD: dw ROUTINE_7E8B75
-#_7E8ABF: dw ROUTINE_7E8C14
-#_7E8AC1: dw ROUTINE_7E8C18
-#_7E8AC3: dw ROUTINE_7E8CB6
-#_7E8AC5: dw ROUTINE_7E8CC6
-#_7E8AC7: dw ROUTINE_7E8E46
-#_7E8AC9: dw ROUTINE_7E8E57
-#_7E8ACB: dw ROUTINE_7E8E93
-#_7E8ACD: dw ROUTINE_7E8EA4
-#_7E8ACF: dw ROUTINE_7E8ECA
-#_7E8AD1: dw ROUTINE_7E8EDB
-#_7E8AD3: dw ROUTINE_7E8F14
-#_7E8AD5: dw ROUTINE_7E8F25
-#_7E8AD7: dw ROUTINE_7E90A3
-#_7E8AD9: dw ROUTINE_7E90B4
-#_7E8ADB: dw ROUTINE_7E90ED
-#_7E8ADD: dw ROUTINE_7E90FE
-#_7E8ADF: dw ROUTINE_7E91A9
-#_7E8AE1: dw ROUTINE_7E91BA
-#_7E8AE3: dw ROUTINE_7E91F8
-#_7E8AE5: dw ROUTINE_7E9209
-#_7E8AE7: dw ROUTINE_7E923E
-#_7E8AE9: dw ROUTINE_7E924F
-#_7E8AEB: dw ROUTINE_7E9352
-#_7E8AED: dw ROUTINE_7E936C
-#_7E8AEF: dw ROUTINE_7E93CC
-#_7E8AF1: dw ROUTINE_7E93DD
-#_7E8AF3: dw ROUTINE_7E942F
-#_7E8AF5: dw ROUTINE_7E9446
-#_7E8AF7: dw ROUTINE_7E94AD
-#_7E8AF9: dw ROUTINE_7E94BE
-#_7E8AFB: dw $0000
-#_7E8AFD: dw $0000
-#_7E8AFF: dw $0000
-#_7E8A01: dw $0000
-#_7E8A03: dw $0000
-#_7E8A05: dw $0000
-#_7E8A07: dw $0000
-#_7E8A09: dw $0000
-#_7E8A0B: dw $0000
-#_7E8A0D: dw $0000
-#_7E8B0F: dw EXIT_7E8B15
-#_7E8B11: dw EXIT_7E8B15
-#_7E8B13: dw EXIT_7E8B15
+|7E8AB5| dw EXIT_7E8B15
+|7E8AB7| dw ROUTINE_7E8B16
+|7E8AB9| dw ROUTINE_7E8B1A
+|7E8ABB| dw ROUTINE_7E8B71
+|7E8ABD| dw ROUTINE_7E8B75
+|7E8ABF| dw ROUTINE_7E8C14
+|7E8AC1| dw ROUTINE_7E8C18
+|7E8AC3| dw ROUTINE_7E8CB6
+|7E8AC5| dw ROUTINE_7E8CC6
+|7E8AC7| dw ROUTINE_7E8E46
+|7E8AC9| dw ROUTINE_7E8E57
+|7E8ACB| dw ROUTINE_7E8E93
+|7E8ACD| dw ROUTINE_7E8EA4
+|7E8ACF| dw ROUTINE_7E8ECA
+|7E8AD1| dw ROUTINE_7E8EDB
+|7E8AD3| dw ROUTINE_7E8F14
+|7E8AD5| dw ROUTINE_7E8F25
+|7E8AD7| dw ROUTINE_7E90A3
+|7E8AD9| dw ROUTINE_7E90B4
+|7E8ADB| dw ROUTINE_7E90ED
+|7E8ADD| dw ROUTINE_7E90FE
+|7E8ADF| dw ROUTINE_7E91A9
+|7E8AE1| dw ROUTINE_7E91BA
+|7E8AE3| dw ROUTINE_7E91F8
+|7E8AE5| dw ROUTINE_7E9209
+|7E8AE7| dw ROUTINE_7E923E
+|7E8AE9| dw ROUTINE_7E924F
+|7E8AEB| dw ROUTINE_7E9352
+|7E8AED| dw ROUTINE_7E936C
+|7E8AEF| dw ROUTINE_7E93CC
+|7E8AF1| dw ROUTINE_7E93DD
+|7E8AF3| dw ROUTINE_7E942F
+|7E8AF5| dw ROUTINE_7E9446
+|7E8AF7| dw ROUTINE_7E94AD
+|7E8AF9| dw ROUTINE_7E94BE
+|7E8AFB| dw $0000
+|7E8AFD| dw $0000
+|7E8AFF| dw $0000
+|7E8A01| dw $0000
+|7E8A03| dw $0000
+|7E8A05| dw $0000
+|7E8A07| dw $0000
+|7E8A09| dw $0000
+|7E8A0B| dw $0000
+|7E8A0D| dw $0000
+|7E8B0F| dw EXIT_7E8B15
+|7E8B11| dw EXIT_7E8B15
+|7E8B13| dw EXIT_7E8B15
 
 ;===================================================================================================
 
 EXIT_7E8B15:
-#_7E8B15: RTS
+|7E8B15| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8B16:
-#_7E8B16: TYX
+|7E8B16| TYX
 
-#_7E8B17: INC.w $0816,X
+|7E8B17| INC.w $0816,X
 
 ;===================================================================================================
 
 ROUTINE_7E8B1A:
-#_7E8B1A: TYX
+|7E8B1A| TYX
 
-#_7E8B1B: LDA.w $0818,X
-#_7E8B1E: ASL A
-#_7E8B1F: TAX
+|7E8B1B| LDA.w $0818,X
+|7E8B1E| ASL A
+|7E8B1F| TAX
 
-#_7E8B20: JSR (.vectors,X)
+|7E8B20| JSR (.vectors,X)
 
-#_7E8B23: RTS
+|7E8B23| RTS
 
 ;---------------------------------------------------------------------------------------------------
 
 .vectors
-#_7E8B24: dw ROUTINE_7E8B2C
-#_7E8B26: dw ROUTINE_7E8B4B
-#_7E8B28: dw ROUTINE_7E8B58
-#_7E8B2A: dw ROUTINE_7E8B6C
+|7E8B24| dw ROUTINE_7E8B2C
+|7E8B26| dw ROUTINE_7E8B4B
+|7E8B28| dw ROUTINE_7E8B58
+|7E8B2A| dw ROUTINE_7E8B6C
 
 ;===================================================================================================
 
 ROUTINE_7E8B2C:
-#_7E8B2C: TYX
+|7E8B2C| TYX
 
-#_7E8B2D: LDA.w #data7E883E
-#_7E8B30: STA.w $0812,X
+|7E8B2D| LDA.w #data7E883E
+|7E8B30| STA.w $0812,X
 
-#_7E8B33: LDA.w #data7E883E>>16
-#_7E8B36: STA.w $0814,X
+|7E8B33| LDA.w #data7E883E>>16
+|7E8B36| STA.w $0814,X
 
-#_7E8B39: LDA.w $0800
-#_7E8B3C: CMP.w #$0406
-#_7E8B3F: BCC .exit
+|7E8B39| LDA.w $0800
+|7E8B3C| CMP.w #$0406
+|7E8B3F| BCC .exit
 
-#_7E8B41: LDA.w #$7000
-#_7E8B44: STA.w $080A,X
+|7E8B41| LDA.w #$7000
+|7E8B44| STA.w $080A,X
 
-#_7E8B47: INC.w $0818,X
+|7E8B47| INC.w $0818,X
 
 .exit
-#_7E8B4A: RTS
+|7E8B4A| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8B4B:
-#_7E8B4B: TYX
+|7E8B4B| TYX
 
-#_7E8B4C: LDA.w $0800
-#_7E8B4F: CMP.w #$0491
-#_7E8B52: BCC .exit
+|7E8B4C| LDA.w $0800
+|7E8B4F| CMP.w #$0491
+|7E8B52| BCC .exit
 
-#_7E8B54: INC.w $0818,X
+|7E8B54| INC.w $0818,X
 
 .exit
-#_7E8B57: RTS
+|7E8B57| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8B58:
-#_7E8B58: TYX
+|7E8B58| TYX
 
-#_7E8B59: LDA.w $080C,X
-#_7E8B5C: CLC
-#_7E8B5D: ADC.w #$000D
-#_7E8B60: STA.w $080C,X
+|7E8B59| LDA.w $080C,X
+|7E8B5C| CLC
+|7E8B5D| ADC.w #$000D
+|7E8B60| STA.w $080C,X
 
-#_7E8B63: CMP.w #$0D00
-#_7E8B66: BCC .exit
+|7E8B63| CMP.w #$0D00
+|7E8B66| BCC .exit
 
-#_7E8B68: INC.w $0818,X
+|7E8B68| INC.w $0818,X
 
 .exit
-#_7E8B6B: RTS
+|7E8B6B| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8B6C:
-#_7E8B6C: TYX
+|7E8B6C| TYX
 
-#_7E8B6D: STZ.w $0810,X
+|7E8B6D| STZ.w $0810,X
 
-#_7E8B70: RTS
+|7E8B70| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8B71:
-#_7E8B71: TYX
+|7E8B71| TYX
 
-#_7E8B72: INC.w $0816,X
+|7E8B72| INC.w $0816,X
 
 ;===================================================================================================
 
 ROUTINE_7E8B75:
-#_7E8B75: TYX
+|7E8B75| TYX
 
-#_7E8B76: LDA.w $0818,X
-#_7E8B79: ASL A
-#_7E8B7A: TAX
+|7E8B76| LDA.w $0818,X
+|7E8B79| ASL A
+|7E8B7A| TAX
 
-#_7E8B7B: JSR (.vectors,X)
+|7E8B7B| JSR (.vectors,X)
 
-#_7E8B7E: RTS
+|7E8B7E| RTS
 
 ;---------------------------------------------------------------------------------------------------
 
 .vectors
-#_7E8B7F: dw ROUTINE_7E8B89
-#_7E8B81: dw ROUTINE_7E8BA8
-#_7E8B83: dw ROUTINE_7E8BE2
-#_7E8B85: dw ROUTINE_7E8BFB
-#_7E8B87: dw ROUTINE_7E8C0F
+|7E8B7F| dw ROUTINE_7E8B89
+|7E8B81| dw ROUTINE_7E8BA8
+|7E8B83| dw ROUTINE_7E8BE2
+|7E8B85| dw ROUTINE_7E8BFB
+|7E8B87| dw ROUTINE_7E8C0F
 
 ;===================================================================================================
 
 ROUTINE_7E8B89:
-#_7E8B89: TYX
+|7E8B89| TYX
 
-#_7E8B8A: LDA.w #data7E8874
-#_7E8B8D: STA.w $0812,X
+|7E8B8A| LDA.w #data7E8874
+|7E8B8D| STA.w $0812,X
 
-#_7E8B90: LDA.w #data7E8874>>16
-#_7E8B93: STA.w $0814,X
+|7E8B90| LDA.w #data7E8874>>16
+|7E8B93| STA.w $0814,X
 
-#_7E8B96: LDA.w $0804
-#_7E8B99: CMP.w #$0001
-#_7E8B9C: BNE .exit
+|7E8B96| LDA.w $0804
+|7E8B99| CMP.w #$0001
+|7E8B9C| BNE .exit
 
-#_7E8B9E: LDA.w #$3000
-#_7E8BA1: STA.w $080A,X
+|7E8B9E| LDA.w #$3000
+|7E8BA1| STA.w $080A,X
 
-#_7E8BA4: INC.w $0818,X
+|7E8BA4| INC.w $0818,X
 
 .exit
-#_7E8BA7: RTS
+|7E8BA7| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8BA8:
-#_7E8BA8: TYX
+|7E8BA8| TYX
 
-#_7E8BA9: LDA.w $0800
-#_7E8BAC: CMP.w #$02BC
-#_7E8BAF: BCC .exit
+|7E8BA9| LDA.w $0800
+|7E8BAC| CMP.w #$02BC
+|7E8BAF| BCC .exit
 
-#_7E8BB1: LDA.w #data7E888E
-#_7E8BB4: STA.w $0812,X
+|7E8BB1| LDA.w #data7E888E
+|7E8BB4| STA.w $0812,X
 
-#_7E8BB7: LDA.w #data7E888E>>16
-#_7E8BBA: STA.w $0814,X
+|7E8BB7| LDA.w #data7E888E>>16
+|7E8BBA| STA.w $0814,X
 
-#_7E8BBD: LDA.w $080C,X
-#_7E8BC0: SEC
-#_7E8BC1: SBC.w #$0010
-#_7E8BC4: STA.w $080C,X
+|7E8BBD| LDA.w $080C,X
+|7E8BC0| SEC
+|7E8BC1| SBC.w #$0010
+|7E8BC4| STA.w $080C,X
 
-#_7E8BC7: CMP.w #$04D0
-#_7E8BCA: BCS .exit
+|7E8BC7| CMP.w #$04D0
+|7E8BCA| BCS .exit
 
-#_7E8BCC: LDA.w #data7E8874
-#_7E8BCF: STA.w $0812,X
+|7E8BCC| LDA.w #data7E8874
+|7E8BCF| STA.w $0812,X
 
-#_7E8BD2: LDA.w #data7E8874>>16
-#_7E8BD5: STA.w $0814,X
+|7E8BD2| LDA.w #data7E8874>>16
+|7E8BD5| STA.w $0814,X
 
-#_7E8BD8: LDA.w #$7000
-#_7E8BDB: STA.w $080A,X
+|7E8BD8| LDA.w #$7000
+|7E8BDB| STA.w $080A,X
 
-#_7E8BDE: INC.w $0818,X
+|7E8BDE| INC.w $0818,X
 
 .exit
-#_7E8BE1: RTS
+|7E8BE1| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8BE2:
-#_7E8BE2: TYX
+|7E8BE2| TYX
 
-#_7E8BE3: LDA.w $0800
-#_7E8BE6: CMP.w #$0400
-#_7E8BE9: BCC .exit
+|7E8BE3| LDA.w $0800
+|7E8BE6| CMP.w #$0400
+|7E8BE9| BCC .exit
 
-#_7E8BEB: LDA.w #data7E888E
-#_7E8BEE: STA.w $0812,X
+|7E8BEB| LDA.w #data7E888E
+|7E8BEE| STA.w $0812,X
 
-#_7E8BF1: LDA.w #data7E888E>>16
-#_7E8BF4: STA.w $0814,X
+|7E8BF1| LDA.w #data7E888E>>16
+|7E8BF4| STA.w $0814,X
 
-#_7E8BF7: INC.w $0818,X
+|7E8BF7| INC.w $0818,X
 
 .exit
-#_7E8BFA: RTS
+|7E8BFA| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8BFB:
-#_7E8BFB: TYX
+|7E8BFB| TYX
 
-#_7E8BFC: LDA.w $080C,X
-#_7E8BFF: CLC
-#_7E8C00: ADC.w #$0010
-#_7E8C03: STA.w $080C,X
+|7E8BFC| LDA.w $080C,X
+|7E8BFF| CLC
+|7E8C00| ADC.w #$0010
+|7E8C03| STA.w $080C,X
 
-#_7E8C06: CMP.w #$0D00
-#_7E8C09: BCC .exit
+|7E8C06| CMP.w #$0D00
+|7E8C09| BCC .exit
 
-#_7E8C0B: INC.w $0818,X
+|7E8C0B| INC.w $0818,X
 
 .exit
-#_7E8C0E: RTS
+|7E8C0E| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8C0F:
-#_7E8C0F: TYX
+|7E8C0F| TYX
 
-#_7E8C10: STZ.w $0810,X
+|7E8C10| STZ.w $0810,X
 
-#_7E8C13: RTS
+|7E8C13| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8C14:
-#_7E8C14: TYX
+|7E8C14| TYX
 
-#_7E8C15: INC.w $0816,X
+|7E8C15| INC.w $0816,X
 
 ;===================================================================================================
 
 ROUTINE_7E8C18:
-#_7E8C18: TYX
+|7E8C18| TYX
 
-#_7E8C19: LDA.w $0818,X
-#_7E8C1C: ASL A
-#_7E8C1D: TAX
+|7E8C19| LDA.w $0818,X
+|7E8C1C| ASL A
+|7E8C1D| TAX
 
-#_7E8C1E: JSR (.vectors,X)
+|7E8C1E| JSR (.vectors,X)
 
-#_7E8C21: RTS
+|7E8C21| RTS
 
 ;---------------------------------------------------------------------------------------------------
 
 .vectors
-#_7E8C22: dw ROUTINE_7E8C30
-#_7E8C24: dw ROUTINE_7E8C55
-#_7E8C26: dw ROUTINE_7E8C69
-#_7E8C28: dw ROUTINE_7E8C76
-#_7E8C2A: dw ROUTINE_7E8C90
-#_7E8C2C: dw ROUTINE_7E8C9D
-#_7E8C2E: dw ROUTINE_7E8CB1
+|7E8C22| dw ROUTINE_7E8C30
+|7E8C24| dw ROUTINE_7E8C55
+|7E8C26| dw ROUTINE_7E8C69
+|7E8C28| dw ROUTINE_7E8C76
+|7E8C2A| dw ROUTINE_7E8C90
+|7E8C2C| dw ROUTINE_7E8C9D
+|7E8C2E| dw ROUTINE_7E8CB1
 
 ;===================================================================================================
 
 ROUTINE_7E8C30:
-#_7E8C30: TYX
+|7E8C30| TYX
 
-#_7E8C31: LDA.w #data7E8834
-#_7E8C34: STA.w $0812,X
+|7E8C31| LDA.w #data7E8834
+|7E8C34| STA.w $0812,X
 
-#_7E8C37: LDA.w #data7E8834>>16
-#_7E8C3A: STA.w $0814,X
+|7E8C37| LDA.w #data7E8834>>16
+|7E8C3A| STA.w $0814,X
 
-#_7E8C3D: LDA.w $0804
-#_7E8C40: CMP.w #$0001
-#_7E8C43: BNE .exit
+|7E8C3D| LDA.w $0804
+|7E8C40| CMP.w #$0001
+|7E8C43| BNE .exit
 
-#_7E8C45: LDA.w #$3000
-#_7E8C48: STA.w $080A,X
+|7E8C45| LDA.w #$3000
+|7E8C48| STA.w $080A,X
 
-#_7E8C4B: LDA.w #$001E
-#_7E8C4E: STA.w $081C,X
+|7E8C4B| LDA.w #$001E
+|7E8C4E| STA.w $081C,X
 
-#_7E8C51: INC.w $0818,X
+|7E8C51| INC.w $0818,X
 
 .exit
-#_7E8C54: RTS
+|7E8C54| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8C55:
-#_7E8C55: TYX
+|7E8C55| TYX
 
-#_7E8C56: LDA.w $080C,X
-#_7E8C59: SEC
-#_7E8C5A: SBC.w #$000A
-#_7E8C5D: STA.w $080C,X
+|7E8C56| LDA.w $080C,X
+|7E8C59| SEC
+|7E8C5A| SBC.w #$000A
+|7E8C5D| STA.w $080C,X
 
-#_7E8C60: DEC.w $081C,X
-#_7E8C63: BNE .exit
+|7E8C60| DEC.w $081C,X
+|7E8C63| BNE .exit
 
-#_7E8C65: INC.w $0818,X
+|7E8C65| INC.w $0818,X
 
 .exit
-#_7E8C68: RTS
+|7E8C68| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8C69:
-#_7E8C69: TYX
+|7E8C69| TYX
 
-#_7E8C6A: LDA.w $0800
-#_7E8C6D: CMP.w #$02D0
-#_7E8C70: BCC .exit
+|7E8C6A| LDA.w $0800
+|7E8C6D| CMP.w #$02D0
+|7E8C70| BCC .exit
 
-#_7E8C72: INC.w $0818,X
+|7E8C72| INC.w $0818,X
 
 .exit
-#_7E8C75: RTS
+|7E8C75| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8C76:
-#_7E8C76: TYX
+|7E8C76| TYX
 
-#_7E8C77: LDA.w $080C,X
-#_7E8C7A: SEC
-#_7E8C7B: SBC.w #$000E
-#_7E8C7E: STA.w $080C,X
+|7E8C77| LDA.w $080C,X
+|7E8C7A| SEC
+|7E8C7B| SBC.w #$000E
+|7E8C7E| STA.w $080C,X
 
-#_7E8C81: CMP.w #$0530
-#_7E8C84: BCS .exit
+|7E8C81| CMP.w #$0530
+|7E8C84| BCS .exit
 
-#_7E8C86: LDA.w #$7000
-#_7E8C89: STA.w $080A,X
+|7E8C86| LDA.w #$7000
+|7E8C89| STA.w $080A,X
 
-#_7E8C8C: INC.w $0818,X
+|7E8C8C| INC.w $0818,X
 
 .exit
-#_7E8C8F: RTS
+|7E8C8F| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8C90:
-#_7E8C90: TYX
+|7E8C90| TYX
 
-#_7E8C91: LDA.w $0800
-#_7E8C94: CMP.w #$0400
-#_7E8C97: BCC .exit
+|7E8C91| LDA.w $0800
+|7E8C94| CMP.w #$0400
+|7E8C97| BCC .exit
 
-#_7E8C99: INC.w $0818,X
+|7E8C99| INC.w $0818,X
 
 .exit
-#_7E8C9C: RTS
+|7E8C9C| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8C9D:
-#_7E8C9D: TYX
+|7E8C9D| TYX
 
-#_7E8C9E: LDA.w $080C,X
-#_7E8CA1: CLC
-#_7E8CA2: ADC.w #$0012
-#_7E8CA5: STA.w $080C,X
+|7E8C9E| LDA.w $080C,X
+|7E8CA1| CLC
+|7E8CA2| ADC.w #$0012
+|7E8CA5| STA.w $080C,X
 
-#_7E8CA8: CMP.w #$0D7C
-#_7E8CAB: BCC .exit
+|7E8CA8| CMP.w #$0D7C
+|7E8CAB| BCC .exit
 
-#_7E8CAD: INC.w $0818,X
+|7E8CAD| INC.w $0818,X
 
 .exit
-#_7E8CB0: RTS
+|7E8CB0| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8CB1:
-#_7E8CB1: TYX
+|7E8CB1| TYX
 
-#_7E8CB2: STZ.w $0810,X
+|7E8CB2| STZ.w $0810,X
 
-#_7E8CB5: RTS
+|7E8CB5| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8CB6:
-#_7E8CB6: TYX
+|7E8CB6| TYX
 
-#_7E8CB7: LDA.w #data7E87CA
-#_7E8CBA: STA.w $0812,X
+|7E8CB7| LDA.w #data7E87CA
+|7E8CBA| STA.w $0812,X
 
-#_7E8CBD: LDA.w #data7E87CA>>16
-#_7E8CC0: STA.w $0814,X
+|7E8CBD| LDA.w #data7E87CA>>16
+|7E8CC0| STA.w $0814,X
 
-#_7E8CC3: INC.w $0816,X
+|7E8CC3| INC.w $0816,X
 
 ;===================================================================================================
 
 ROUTINE_7E8CC6:
-#_7E8CC6: TYX
+|7E8CC6| TYX
 
-#_7E8CC7: LDA.w $0818,X
-#_7E8CCA: ASL A
-#_7E8CCB: TAX
+|7E8CC7| LDA.w $0818,X
+|7E8CCA| ASL A
+|7E8CCB| TAX
 
-#_7E8CCC: JSR (.vectors,X)
+|7E8CCC| JSR (.vectors,X)
 
-#_7E8CCF: RTS
+|7E8CCF| RTS
 
 ;---------------------------------------------------------------------------------------------------
 
 .vectors
-#_7E8CD0: dw ROUTINE_7E8CE8
-#_7E8CD2: dw ROUTINE_7E8D0B
-#_7E8CD4: dw ROUTINE_7E8D27
-#_7E8CD6: dw ROUTINE_7E8D56
-#_7E8CD8: dw ROUTINE_7E8D73
-#_7E8CDA: dw ROUTINE_7E8D9F
-#_7E8CDC: dw ROUTINE_7E8DB3
-#_7E8CDE: dw ROUTINE_7E8DCF
-#_7E8CE0: dw ROUTINE_7E8DDD
-#_7E8CE2: dw ROUTINE_7E8DFC
-#_7E8CE4: dw ROUTINE_7E8E15
-#_7E8CE6: dw ROUTINE_7E8E32
+|7E8CD0| dw ROUTINE_7E8CE8
+|7E8CD2| dw ROUTINE_7E8D0B
+|7E8CD4| dw ROUTINE_7E8D27
+|7E8CD6| dw ROUTINE_7E8D56
+|7E8CD8| dw ROUTINE_7E8D73
+|7E8CDA| dw ROUTINE_7E8D9F
+|7E8CDC| dw ROUTINE_7E8DB3
+|7E8CDE| dw ROUTINE_7E8DCF
+|7E8CE0| dw ROUTINE_7E8DDD
+|7E8CE2| dw ROUTINE_7E8DFC
+|7E8CE4| dw ROUTINE_7E8E15
+|7E8CE6| dw ROUTINE_7E8E32
 
 ;===================================================================================================
 
 ROUTINE_7E8CE8:
-#_7E8CE8: TYX
+|7E8CE8| TYX
 
-#_7E8CE9: LDA.w $080C,X
-#_7E8CEC: CLC
-#_7E8CED: ADC.w #$0010
-#_7E8CF0: STA.w $080C,X
+|7E8CE9| LDA.w $080C,X
+|7E8CEC| CLC
+|7E8CED| ADC.w #$0010
+|7E8CF0| STA.w $080C,X
 
-#_7E8CF3: CMP.w #$0500
-#_7E8CF6: BCC .exit
+|7E8CF3| CMP.w #$0500
+|7E8CF6| BCC .exit
 
-#_7E8CF8: LDA.w #data7E87E4
-#_7E8CFB: STA.w $0812,X
+|7E8CF8| LDA.w #data7E87E4
+|7E8CFB| STA.w $0812,X
 
-#_7E8CFE: LDA.w #data7E87E4>>16
-#_7E8D01: STA.w $0814,X
+|7E8CFE| LDA.w #data7E87E4>>16
+|7E8D01| STA.w $0814,X
 
-#_7E8D04: STZ.w $0806
+|7E8D04| STZ.w $0806
 
-#_7E8D07: INC.w $0818,X
+|7E8D07| INC.w $0818,X
 
 .exit
-#_7E8D0A: RTS
+|7E8D0A| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8D0B:
-#_7E8D0B: TYX
+|7E8D0B| TYX
 
-#_7E8D0C: INC.w $0806
+|7E8D0C| INC.w $0806
 
-#_7E8D0F: LDA.w $0806
-#_7E8D12: CMP.w #$003C
-#_7E8D15: BCC .exit
+|7E8D0F| LDA.w $0806
+|7E8D12| CMP.w #$003C
+|7E8D15| BCC .exit
 
-#_7E8D17: LDA.w #data7E87CA
-#_7E8D1A: STA.w $0812,X
+|7E8D17| LDA.w #data7E87CA
+|7E8D1A| STA.w $0812,X
 
-#_7E8D1D: LDA.w #data7E87CA>>16
-#_7E8D20: STA.w $0814,X
+|7E8D1D| LDA.w #data7E87CA>>16
+|7E8D20| STA.w $0814,X
 
-#_7E8D23: INC.w $0818,X
+|7E8D23| INC.w $0818,X
 
 .exit
-#_7E8D26: RTS
+|7E8D26| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8D27:
-#_7E8D27: TYX
+|7E8D27| TYX
 
-#_7E8D28: LDA.w $080C,X
-#_7E8D2B: CLC
-#_7E8D2C: ADC.w #$0010
-#_7E8D2F: STA.w $080C,X
+|7E8D28| LDA.w $080C,X
+|7E8D2B| CLC
+|7E8D2C| ADC.w #$0010
+|7E8D2F| STA.w $080C,X
 
-#_7E8D32: CMP.w #$0700
-#_7E8D35: BCC .exit
+|7E8D32| CMP.w #$0700
+|7E8D35| BCC .exit
 
-#_7E8D37: LDA.w #data7E87E4
-#_7E8D3A: STA.w $0812,X
+|7E8D37| LDA.w #data7E87E4
+|7E8D3A| STA.w $0812,X
 
-#_7E8D3D: LDA.w #data7E87E4>>16
-#_7E8D40: STA.w $0814,X
+|7E8D3D| LDA.w #data7E87E4>>16
+|7E8D40| STA.w $0814,X
 
-#_7E8D43: PHX
+|7E8D43| PHX
 
-#_7E8D44: LDA.w #Message_7E95B9
-#_7E8D47: LDX.w #Message_7E95B9>>16
-#_7E8D4A: JSL SetMessagePointer_long
+|7E8D44| LDA.w #Message_7E95B9
+|7E8D47| LDX.w #Message_7E95B9>>16
+|7E8D4A| JSL SetMessagePointer_long
 
-#_7E8D4E: STZ.w $0804
+|7E8D4E| STZ.w $0804
 
-#_7E8D51: PLX
+|7E8D51| PLX
 
-#_7E8D52: INC.w $0818,X
+|7E8D52| INC.w $0818,X
 
 .exit
-#_7E8D55: RTS
+|7E8D55| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8D56:
-#_7E8D56: TYX
+|7E8D56| TYX
 
-#_7E8D57: JSR CutsceneHandleDialogBounce
+|7E8D57| JSR CutsceneHandleDialogBounce
 
-#_7E8D5A: LDA.l $7E2550
-#_7E8D5E: BNE .exit
+|7E8D5A| LDA.l $7E2550
+|7E8D5E| BNE .exit
 
-#_7E8D60: PHX
+|7E8D60| PHX
 
-#_7E8D61: INC.w $0804
-#_7E8D64: INC.w $0818,X
+|7E8D61| INC.w $0804
+|7E8D64| INC.w $0818,X
 
-#_7E8D67: LDA.w #Message_7E95EA
-#_7E8D6A: LDX.w #Message_7E95EA>>16
-#_7E8D6D: JSL SetMessagePointer_long
+|7E8D67| LDA.w #Message_7E95EA
+|7E8D6A| LDX.w #Message_7E95EA>>16
+|7E8D6D| JSL SetMessagePointer_long
 
-#_7E8D71: PLX
+|7E8D71| PLX
 
 .exit
-#_7E8D72: RTS
+|7E8D72| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8D73:
-#_7E8D73: TYX
+|7E8D73| TYX
 
-#_7E8D74: JSR CutsceneHandleDialogBounce
+|7E8D74| JSR CutsceneHandleDialogBounce
 
-#_7E8D77: LDA.l $7E2550
-#_7E8D7B: BNE .exit
+|7E8D77| LDA.l $7E2550
+|7E8D7B| BNE .exit
 
-#_7E8D7D: INC.w $0818,X
+|7E8D7D| INC.w $0818,X
 
-#_7E8D80: PHX
+|7E8D80| PHX
 
-#_7E8D81: LDA.w #Message_7E9644
-#_7E8D84: LDX.w #Message_7E9644>>16
-#_7E8D87: JSL SetMessagePointer_long
+|7E8D81| LDA.w #Message_7E9644
+|7E8D84| LDX.w #Message_7E9644>>16
+|7E8D87| JSL SetMessagePointer_long
 
-#_7E8D8B: PLX
+|7E8D8B| PLX
 
-#_7E8D8C: LDA.w #data7E87EA
-#_7E8D8F: STA.w $0812,X
+|7E8D8C| LDA.w #data7E87EA
+|7E8D8F| STA.w $0812,X
 
-#_7E8D92: LDA.w #data7E87EA>>16
-#_7E8D95: STA.w $0814,X
+|7E8D92| LDA.w #data7E87EA>>16
+|7E8D95| STA.w $0814,X
 
-#_7E8D98: LDA.w #$3000
-#_7E8D9B: STA.w $080A,X
+|7E8D98| LDA.w #$3000
+|7E8D9B| STA.w $080A,X
 
 .exit
-#_7E8D9E: RTS
+|7E8D9E| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8D9F:
-#_7E8D9F: TYX
+|7E8D9F| TYX
 
-#_7E8DA0: JSR CutsceneHandleDialogBounce
+|7E8DA0| JSR CutsceneHandleDialogBounce
 
-#_7E8DA3: LDA.l $7E2550
-#_7E8DA7: BNE .exit
+|7E8DA3| LDA.l $7E2550
+|7E8DA7| BNE .exit
 
-#_7E8DA9: INC.w $0818,X
+|7E8DA9| INC.w $0818,X
 
-#_7E8DAC: LDA.w #$001E
-#_7E8DAF: STA.w $081C,X
+|7E8DAC| LDA.w #$001E
+|7E8DAF| STA.w $081C,X
 
 .exit
-#_7E8DB2: RTS
+|7E8DB2| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8DB3:
-#_7E8DB3: TYX
+|7E8DB3| TYX
 
-#_7E8DB4: DEC.w $081C,X
-#_7E8DB7: BNE .exit
+|7E8DB4| DEC.w $081C,X
+|7E8DB7| BNE .exit
 
-#_7E8DB9: PHX
+|7E8DB9| PHX
 
-#_7E8DBA: LDA.w #Message_7E96B3
-#_7E8DBD: LDX.w #Message_7E96B3>>16
-#_7E8DC0: JSL SetMessagePointer_long
+|7E8DBA| LDA.w #Message_7E96B3
+|7E8DBD| LDX.w #Message_7E96B3>>16
+|7E8DC0| JSL SetMessagePointer_long
 
-#_7E8DC4: PLX
+|7E8DC4| PLX
 
-#_7E8DC5: LDA.w #$3000
-#_7E8DC8: STA.w $080A,X
+|7E8DC5| LDA.w #$3000
+|7E8DC8| STA.w $080A,X
 
-#_7E8DCB: INC.w $0818,X
+|7E8DCB| INC.w $0818,X
 
 .exit
-#_7E8DCE: RTS
+|7E8DCE| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8DCF:
-#_7E8DCF: TYX
+|7E8DCF| TYX
 
-#_7E8DD0: JSR CutsceneHandleDialogBounce
+|7E8DD0| JSR CutsceneHandleDialogBounce
 
-#_7E8DD3: LDA.l $7E2550
-#_7E8DD7: BNE .exit
+|7E8DD3| LDA.l $7E2550
+|7E8DD7| BNE .exit
 
-#_7E8DD9: INC.w $0818,X
+|7E8DD9| INC.w $0818,X
 
 .exit
-#_7E8DDC: RTS
+|7E8DDC| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8DDD:
-#_7E8DDD: TYX
+|7E8DDD| TYX
 
-#_7E8DDE: LDA.w $0800
-#_7E8DE1: CMP.w #$0400
-#_7E8DE4: BCC .exit
+|7E8DDE| LDA.w $0800
+|7E8DE1| CMP.w #$0400
+|7E8DE4| BCC .exit
 
-#_7E8DE6: PHX
+|7E8DE6| PHX
 
-#_7E8DE7: LDA.w #Message_7E96DC
-#_7E8DEA: LDX.w #Message_7E96DC>>16
-#_7E8DED: JSL SetMessagePointer_long
+|7E8DE7| LDA.w #Message_7E96DC
+|7E8DEA| LDX.w #Message_7E96DC>>16
+|7E8DED| JSL SetMessagePointer_long
 
-#_7E8DF1: PLX
+|7E8DF1| PLX
 
-#_7E8DF2: LDA.w #$000D
-#_7E8DF5: STA.w $081C,X
+|7E8DF2| LDA.w #$000D
+|7E8DF5| STA.w $081C,X
 
-#_7E8DF8: INC.w $0818,X
+|7E8DF8| INC.w $0818,X
 
 .exit
-#_7E8DFB: RTS
+|7E8DFB| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8DFC:
-#_7E8DFC: TYX
+|7E8DFC| TYX
 
-#_7E8DFD: JSR CutsceneHandleDialogBounce
+|7E8DFD| JSR CutsceneHandleDialogBounce
 
-#_7E8E00: DEC.w $081C,X
-#_7E8E03: BNE .exit
+|7E8E00| DEC.w $081C,X
+|7E8E03| BNE .exit
 
-#_7E8E05: LDA.w #data7E87FA
-#_7E8E08: STA.w $0812,X
+|7E8E05| LDA.w #data7E87FA
+|7E8E08| STA.w $0812,X
 
-#_7E8E0B: LDA.w #data7E87FA>>16
-#_7E8E0E: STA.w $0814,X
+|7E8E0B| LDA.w #data7E87FA>>16
+|7E8E0E| STA.w $0814,X
 
-#_7E8E11: INC.w $0818,X
+|7E8E11| INC.w $0818,X
 
 .exit
-#_7E8E14: RTS
+|7E8E14| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8E15:
-#_7E8E15: TYX
+|7E8E15| TYX
 
-#_7E8E16: JSR CutsceneHandleDialogBounce
+|7E8E16| JSR CutsceneHandleDialogBounce
 
-#_7E8E19: LDA.w $080C,X
-#_7E8E1C: CLC
-#_7E8E1D: ADC.w #$0010
-#_7E8E20: STA.w $080C,X
+|7E8E19| LDA.w $080C,X
+|7E8E1C| CLC
+|7E8E1D| ADC.w #$0010
+|7E8E20| STA.w $080C,X
 
-#_7E8E23: CMP.w #$0D00
-#_7E8E26: BCC .exit
+|7E8E23| CMP.w #$0D00
+|7E8E26| BCC .exit
 
-#_7E8E28: LDA.w #$1200
-#_7E8E2B: STA.w $080C,X
+|7E8E28| LDA.w #$1200
+|7E8E2B| STA.w $080C,X
 
-#_7E8E2E: INC.w $0818,X
+|7E8E2E| INC.w $0818,X
 
 .exit
-#_7E8E31: RTS
+|7E8E31| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8E32:
-#_7E8E32: TYX
+|7E8E32| TYX
 
-#_7E8E33: JSR CutsceneHandleDialogBounce
+|7E8E33| JSR CutsceneHandleDialogBounce
 
-#_7E8E36: LDA.l $7E2550
-#_7E8E3A: BNE .exit
+|7E8E36| LDA.l $7E2550
+|7E8E3A| BNE .exit
 
-#_7E8E3C: STZ.w $0810,X
+|7E8E3C| STZ.w $0810,X
 
-#_7E8E3F: LDA.w #$0003
-#_7E8E42: STA.w $0508
+|7E8E3F| LDA.w #$0003
+|7E8E42| STA.w $0508
 
 .exit
-#_7E8E45: RTS
+|7E8E45| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8E46:
-#_7E8E46: TYX
+|7E8E46| TYX
 
-#_7E8E47: LDA.w #data7E8930
-#_7E8E4A: STA.w $0812,X
+|7E8E47| LDA.w #data7E8930
+|7E8E4A| STA.w $0812,X
 
-#_7E8E4D: LDA.w #data7E8930>>16
-#_7E8E50: STA.w $0814,X
+|7E8E4D| LDA.w #data7E8930>>16
+|7E8E50| STA.w $0814,X
 
-#_7E8E53: INC.w $0816,X
+|7E8E53| INC.w $0816,X
 
-#_7E8E56: RTS
+|7E8E56| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8E57:
-#_7E8E57: TYX
+|7E8E57| TYX
 
-#_7E8E58: LDA.w $0818,X
-#_7E8E5B: ASL A
-#_7E8E5C: TAX
+|7E8E58| LDA.w $0818,X
+|7E8E5B| ASL A
+|7E8E5C| TAX
 
-#_7E8E5D: JSR (.vectors,X)
+|7E8E5D| JSR (.vectors,X)
 
-#_7E8E60: RTS
+|7E8E60| RTS
 
 ;---------------------------------------------------------------------------------------------------
 
 .vectors
-#_7E8E61: dw ROUTINE_7E8E67
-#_7E8E63: dw ROUTINE_7E8E7E
-#_7E8E65: dw ROUTINE_7E8E8E
+|7E8E61| dw ROUTINE_7E8E67
+|7E8E63| dw ROUTINE_7E8E7E
+|7E8E65| dw ROUTINE_7E8E8E
 
 ;===================================================================================================
 
 ROUTINE_7E8E67:
-#_7E8E67: TYX
+|7E8E67| TYX
 
-#_7E8E68: LDA.w $0804
-#_7E8E6B: CMP.w #$0003
-#_7E8E6E: BNE .exit
+|7E8E68| LDA.w $0804
+|7E8E6B| CMP.w #$0003
+|7E8E6E| BNE .exit
 
-#_7E8E70: LDA.w $080E,X
-#_7E8E73: CLC
-#_7E8E74: SBC.w #$0200
-#_7E8E77: STA.w $081C,X
+|7E8E70| LDA.w $080E,X
+|7E8E73| CLC
+|7E8E74| SBC.w #$0200
+|7E8E77| STA.w $081C,X
 
-#_7E8E7A: INC.w $0818,X
+|7E8E7A| INC.w $0818,X
 
 .exit
-#_7E8E7D: RTS
+|7E8E7D| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8E7E:
-#_7E8E7E: TYX
+|7E8E7E| TYX
 
-#_7E8E7F: LDA.w #$0004
-#_7E8E82: JSR StoryTimeSpriteMoveUpA
+|7E8E7F| LDA.w #$0004
+|7E8E82| JSR StoryTimeSpriteMoveUpA
 
-#_7E8E85: CMP.w $081C,X
-#_7E8E88: BCS .exit
+|7E8E85| CMP.w $081C,X
+|7E8E88| BCS .exit
 
-#_7E8E8A: INC.w $0818,X
+|7E8E8A| INC.w $0818,X
 
 .exit
-#_7E8E8D: RTS
+|7E8E8D| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8E8E:
-#_7E8E8E: TYX
+|7E8E8E| TYX
 
-#_7E8E8F: STZ.w $0810,X
+|7E8E8F| STZ.w $0810,X
 
-#_7E8E92: RTS
+|7E8E92| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8E93:
-#_7E8E93: TYX
+|7E8E93| TYX
 
-#_7E8E94: LDA.w #data7E891C
-#_7E8E97: STA.w $0812,X
+|7E8E94| LDA.w #data7E891C
+|7E8E97| STA.w $0812,X
 
-#_7E8E9A: LDA.w #data7E891C>>16
-#_7E8E9D: STA.w $0814,X
+|7E8E9A| LDA.w #data7E891C>>16
+|7E8E9D| STA.w $0814,X
 
-#_7E8EA0: INC.w $0816,X
+|7E8EA0| INC.w $0816,X
 
-#_7E8EA3: RTS
+|7E8EA3| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8EA4:
-#_7E8EA4: TYX
+|7E8EA4| TYX
 
-#_7E8EA5: LDA.w $0818,X
-#_7E8EA8: ASL A
-#_7E8EA9: TAX
+|7E8EA5| LDA.w $0818,X
+|7E8EA8| ASL A
+|7E8EA9| TAX
 
-#_7E8EAA: JSR (.vectors,X)
+|7E8EAA| JSR (.vectors,X)
 
-#_7E8EAD: RTS
+|7E8EAD| RTS
 
 ;---------------------------------------------------------------------------------------------------
 
 .vectors
-#_7E8EAE: dw ROUTINE_7E8EB4
-#_7E8EB0: dw ROUTINE_7E8ECA
-#_7E8EB2: dw ROUTINE_7E8ECA
+|7E8EAE| dw ROUTINE_7E8EB4
+|7E8EB0| dw ROUTINE_7E8ECA
+|7E8EB2| dw ROUTINE_7E8ECA
 
 ;===================================================================================================
 
 ROUTINE_7E8EB4:
-#_7E8EB4: TYX
+|7E8EB4| TYX
 
-#_7E8EB5: LDA.w $0800
-#_7E8EB8: CMP.w #$01F4
-#_7E8EBB: BCC .exit
+|7E8EB5| LDA.w $0800
+|7E8EB8| CMP.w #$01F4
+|7E8EBB| BCC .exit
 
-#_7E8EBD: LDA.w #data7E8926
-#_7E8EC0: STA.w $0812,X
+|7E8EBD| LDA.w #data7E8926
+|7E8EC0| STA.w $0812,X
 
-#_7E8EC3: LDA.w #data7E8926>>16
-#_7E8EC6: STA.w $0814,X
+|7E8EC3| LDA.w #data7E8926>>16
+|7E8EC6| STA.w $0814,X
 
 .exit
-#_7E8EC9: RTS
+|7E8EC9| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8ECA:
-#_7E8ECA: TYX
+|7E8ECA| TYX
 
-#_7E8ECB: LDA.w #data7E8936
-#_7E8ECE: STA.w $0812,X
+|7E8ECB| LDA.w #data7E8936
+|7E8ECE| STA.w $0812,X
 
-#_7E8ED1: LDA.w #data7E8936>>16
-#_7E8ED4: STA.w $0814,X
+|7E8ED1| LDA.w #data7E8936>>16
+|7E8ED4| STA.w $0814,X
 
-#_7E8ED7: INC.w $0816,X
+|7E8ED7| INC.w $0816,X
 
-#_7E8EDA: RTS
+|7E8EDA| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8EDB:
-#_7E8EDB: TYX
+|7E8EDB| TYX
 
-#_7E8EDC: LDA.w $0818,X
-#_7E8EDF: ASL A
-#_7E8EE0: TAX
+|7E8EDC| LDA.w $0818,X
+|7E8EDF| ASL A
+|7E8EE0| TAX
 
-#_7E8EE1: JSR (.vectors,X)
+|7E8EE1| JSR (.vectors,X)
 
-#_7E8EE4: RTS
+|7E8EE4| RTS
 
 ;---------------------------------------------------------------------------------------------------
 
 .vectors
-#_7E8EE5: dw ROUTINE_7E8EEB
-#_7E8EE7: dw ROUTINE_7E8F02
-#_7E8EE9: dw ROUTINE_7E8F12
+|7E8EE5| dw ROUTINE_7E8EEB
+|7E8EE7| dw ROUTINE_7E8F02
+|7E8EE9| dw ROUTINE_7E8F12
 
 ;===================================================================================================
 
 ROUTINE_7E8EEB:
-#_7E8EEB: TYX
+|7E8EEB| TYX
 
-#_7E8EEC: LDA.w $0804
-#_7E8EEF: CMP.w #$0003
-#_7E8EF2: BNE .exit
+|7E8EEC| LDA.w $0804
+|7E8EEF| CMP.w #$0003
+|7E8EF2| BNE .exit
 
-#_7E8EF4: LDA.w $080E,X
-#_7E8EF7: CLC
-#_7E8EF8: ADC.w #$0100
-#_7E8EFB: STA.w $081C,X
+|7E8EF4| LDA.w $080E,X
+|7E8EF7| CLC
+|7E8EF8| ADC.w #$0100
+|7E8EFB| STA.w $081C,X
 
-#_7E8EFE: INC.w $0818,X
+|7E8EFE| INC.w $0818,X
 
 .exit
-#_7E8F01: RTS
+|7E8F01| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8F02:
-#_7E8F02: TYX
+|7E8F02| TYX
 
-#_7E8F03: LDA.w #$0010
-#_7E8F06: JSR StoryTimeSpriteMoveDownA
+|7E8F03| LDA.w #$0010
+|7E8F06| JSR StoryTimeSpriteMoveDownA
 
-#_7E8F09: CMP.w $081C,X
-#_7E8F0C: BCC .exit
+|7E8F09| CMP.w $081C,X
+|7E8F0C| BCC .exit
 
-#_7E8F0E: INC.w $0818,X
+|7E8F0E| INC.w $0818,X
 
 .exit
-#_7E8F11: RTS
+|7E8F11| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8F12:
-#_7E8F12: TYX
+|7E8F12| TYX
 
-#_7E8F13: RTS
+|7E8F13| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8F14:
-#_7E8F14: TYX
+|7E8F14| TYX
 
-#_7E8F15: LDA.w #data7E893C
-#_7E8F18: STA.w $0812,X
+|7E8F15| LDA.w #data7E893C
+|7E8F18| STA.w $0812,X
 
-#_7E8F1B: LDA.w #data7E893C>>16
-#_7E8F1E: STA.w $0814,X
+|7E8F1B| LDA.w #data7E893C>>16
+|7E8F1E| STA.w $0814,X
 
-#_7E8F21: INC.w $0816,X
+|7E8F21| INC.w $0816,X
 
-#_7E8F24: RTS
+|7E8F24| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8F25:
-#_7E8F25: TYX
+|7E8F25| TYX
 
-#_7E8F26: LDA.w $0818,X
-#_7E8F29: ASL A
-#_7E8F2A: TAX
+|7E8F26| LDA.w $0818,X
+|7E8F29| ASL A
+|7E8F2A| TAX
 
-#_7E8F2B: JSR (.vectors,X)
+|7E8F2B| JSR (.vectors,X)
 
-#_7E8F2E: RTS
+|7E8F2E| RTS
 
 ;---------------------------------------------------------------------------------------------------
 
 .vectors
-#_7E8F2F: dw ROUTINE_7E8F41
-#_7E8F31: dw ROUTINE_7E8F6D
-#_7E8F33: dw ROUTINE_7E8F87
-#_7E8F35: dw ROUTINE_7E8FAC
-#_7E8F37: dw ROUTINE_7E8FC2
-#_7E8F39: dw ROUTINE_7E9029
-#_7E8F3B: dw ROUTINE_7E9046
-#_7E8F3D: dw ROUTINE_7E9054
-#_7E8F3F: dw ROUTINE_7E905F
+|7E8F2F| dw ROUTINE_7E8F41
+|7E8F31| dw ROUTINE_7E8F6D
+|7E8F33| dw ROUTINE_7E8F87
+|7E8F35| dw ROUTINE_7E8FAC
+|7E8F37| dw ROUTINE_7E8FC2
+|7E8F39| dw ROUTINE_7E9029
+|7E8F3B| dw ROUTINE_7E9046
+|7E8F3D| dw ROUTINE_7E9054
+|7E8F3F| dw ROUTINE_7E905F
 
 ;===================================================================================================
 
 ROUTINE_7E8F41:
-#_7E8F41: TYX
+|7E8F41| TYX
 
-#_7E8F42: LDA.w $080E,X
-#_7E8F45: SEC
-#_7E8F46: SBC.w #$000F
-#_7E8F49: STA.w $080E,X
+|7E8F42| LDA.w $080E,X
+|7E8F45| SEC
+|7E8F46| SBC.w #$000F
+|7E8F49| STA.w $080E,X
 
-#_7E8F4C: CMP.w #$0700
-#_7E8F4F: BCS .exit
+|7E8F4C| CMP.w #$0700
+|7E8F4F| BCS .exit
 
-#_7E8F51: PHX
+|7E8F51| PHX
 
-#_7E8F52: LDA.w #Message_7E9740
-#_7E8F55: LDX.w #Message_7E9740>>16
-#_7E8F58: JSL SetMessagePointer_long
+|7E8F52| LDA.w #Message_7E9740
+|7E8F55| LDX.w #Message_7E9740>>16
+|7E8F58| JSL SetMessagePointer_long
 
-#_7E8F5C: PLX
+|7E8F5C| PLX
 
-#_7E8F5D: LDA.w #data7E8956
-#_7E8F60: STA.w $0812,X
+|7E8F5D| LDA.w #data7E8956
+|7E8F60| STA.w $0812,X
 
-#_7E8F63: LDA.w #data7E8956>>16
-#_7E8F66: STA.w $0814,X
+|7E8F63| LDA.w #data7E8956>>16
+|7E8F66| STA.w $0814,X
 
-#_7E8F69: INC.w $0818,X
+|7E8F69| INC.w $0818,X
 
 .exit
-#_7E8F6C: RTS
+|7E8F6C| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8F6D:
-#_7E8F6D: TYX
+|7E8F6D| TYX
 
-#_7E8F6E: JSR CutsceneHandleDialogBounce
+|7E8F6E| JSR CutsceneHandleDialogBounce
 
-#_7E8F71: LDA.l $7E2550
-#_7E8F75: BNE .exit
+|7E8F71| LDA.l $7E2550
+|7E8F75| BNE .exit
 
-#_7E8F77: LDA.w #data7E893C
-#_7E8F7A: STA.w $0812,X
+|7E8F77| LDA.w #data7E893C
+|7E8F7A| STA.w $0812,X
 
-#_7E8F7D: LDA.w #data7E893C>>16
-#_7E8F80: STA.w $0814,X
+|7E8F7D| LDA.w #data7E893C>>16
+|7E8F80| STA.w $0814,X
 
-#_7E8F83: INC.w $0818,X
+|7E8F83| INC.w $0818,X
 
 .exit
-#_7E8F86: RTS
+|7E8F86| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8F87:
-#_7E8F87: TYX
+|7E8F87| TYX
 
-#_7E8F88: LDA.w $080E,X
-#_7E8F8B: SBC.w #$000F
-#_7E8F8E: STA.w $080E,X
+|7E8F88| LDA.w $080E,X
+|7E8F8B| SBC.w #$000F
+|7E8F8E| STA.w $080E,X
 
-#_7E8F91: CMP.w #$0580
-#_7E8F94: BCS .exit
+|7E8F91| CMP.w #$0580
+|7E8F94| BCS .exit
 
-#_7E8F96: LDA.w #data7E8956
-#_7E8F99: STA.w $0812,X
+|7E8F96| LDA.w #data7E8956
+|7E8F99| STA.w $0812,X
 
-#_7E8F9C: LDA.w #data7E8956>>16
-#_7E8F9F: STA.w $0814,X
+|7E8F9C| LDA.w #data7E8956>>16
+|7E8F9F| STA.w $0814,X
 
-#_7E8FA2: LDA.w #$001E
-#_7E8FA5: STA.w $081C,X
+|7E8FA2| LDA.w #$001E
+|7E8FA5| STA.w $081C,X
 
-#_7E8FA8: INC.w $0818,X
+|7E8FA8| INC.w $0818,X
 
 .exit
-#_7E8FAB: RTS
+|7E8FAB| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8FAC:
-#_7E8FAC: TYX
+|7E8FAC| TYX
 
-#_7E8FAD: DEC.w $081C,X
-#_7E8FB0: BNE .exit
+|7E8FAD| DEC.w $081C,X
+|7E8FB0| BNE .exit
 
-#_7E8FB2: LDA.w #data7E893C
-#_7E8FB5: STA.w $0812,X
+|7E8FB2| LDA.w #data7E893C
+|7E8FB5| STA.w $0812,X
 
-#_7E8FB8: LDA.w #data7E893C>>16
-#_7E8FBB: STA.w $0814,X
+|7E8FB8| LDA.w #data7E893C>>16
+|7E8FBB| STA.w $0814,X
 
-#_7E8FBE: INC.w $0818,X
+|7E8FBE| INC.w $0818,X
 
 .exit
-#_7E8FC1: RTS
+|7E8FC1| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E8FC2:
-#_7E8FC2: TYX
+|7E8FC2| TYX
 
-#_7E8FC3: LDA.w $080E,X
-#_7E8FC6: ADC.w #$000E
-#_7E8FC9: STA.w $080E,X
+|7E8FC3| LDA.w $080E,X
+|7E8FC6| ADC.w #$000E
+|7E8FC9| STA.w $080E,X
 
-#_7E8FCC: CMP.w #$0700
-#_7E8FCF: BCC .exit
+|7E8FCC| CMP.w #$0700
+|7E8FCF| BCC .exit
 
-#_7E8FD1: PHX
+|7E8FD1| PHX
 
-#_7E8FD2: LDX.w #$0080
-#_7E8FD5: LDA.w #data7E9011
-#_7E8FD8: LDY.w #data7E9011>>16
-#_7E8FDB: JSR SomeSmallTransfer_7E8960
+|7E8FD2| LDX.w #$0080
+|7E8FD5| LDA.w #data7E9011
+|7E8FD8| LDY.w #data7E9011>>16
+|7E8FDB| JSR SomeSmallTransfer_7E8960
 
-#_7E8FDE: LDX.w #$00A0
-#_7E8FE1: LDA.w #data7E9019
-#_7E8FE4: LDY.w #data7E9019>>16
-#_7E8FE7: JSR SomeSmallTransfer_7E8960
+|7E8FDE| LDX.w #$00A0
+|7E8FE1| LDA.w #data7E9019
+|7E8FE4| LDY.w #data7E9019>>16
+|7E8FE7| JSR SomeSmallTransfer_7E8960
 
-#_7E8FEA: LDX.w #$00E0
-#_7E8FED: LDA.w #data7E9021
-#_7E8FF0: LDY.w #data7E9021>>16
-#_7E8FF3: JSR SomeSmallTransfer_7E8960
+|7E8FEA| LDX.w #$00E0
+|7E8FED| LDA.w #data7E9021
+|7E8FF0| LDY.w #data7E9021>>16
+|7E8FF3| JSR SomeSmallTransfer_7E8960
 
-#_7E8FF6: LDA.w #Message_7E97AA
-#_7E8FF9: LDX.w #Message_7E97AA>>16
-#_7E8FFC: JSL SetMessagePointer_long
+|7E8FF6| LDA.w #Message_7E97AA
+|7E8FF9| LDX.w #Message_7E97AA>>16
+|7E8FFC| JSL SetMessagePointer_long
 
-#_7E9000: PLX
+|7E9000| PLX
 
-#_7E9001: LDA.w #data7E8956
-#_7E9004: STA.w $0812,X
+|7E9001| LDA.w #data7E8956
+|7E9004| STA.w $0812,X
 
-#_7E9007: LDA.w #data7E8956>>16
-#_7E900A: STA.w $0814,X
+|7E9007| LDA.w #data7E8956>>16
+|7E900A| STA.w $0814,X
 
-#_7E900D: INC.w $0818,X
+|7E900D| INC.w $0818,X
 
 .exit
-#_7E9010: RTS
+|7E9010| RTS
 
 ;---------------------------------------------------------------------------------------------------
 
 data7E9011:
-#_7E9011: dw $0D00, $0700, $0011, $3000
+|7E9011| dw $0D00, $0700, $0011, $3000
 
 ;---------------------------------------------------------------------------------------------------
 
 data7E9019:
-#_7E9019: dw $0340, $0580, $0013, $3000
+|7E9019| dw $0340, $0580, $0013, $3000
 
 ;---------------------------------------------------------------------------------------------------
 
 data7E9021:
-#_7E9021: dw $0C80, $01C0, $0015, $3000
+|7E9021| dw $0C80, $01C0, $0015, $3000
 
 ;===================================================================================================
 
 ROUTINE_7E9029:
-#_7E9029: TYX
+|7E9029| TYX
 
-#_7E902A: JSR CutsceneHandleDialogBounce
+|7E902A| JSR CutsceneHandleDialogBounce
 
-#_7E902D: LDA.l $7E2550
-#_7E9031: BNE .exit
+|7E902D| LDA.l $7E2550
+|7E9031| BNE .exit
 
-#_7E9033: INC.w $0804
+|7E9033| INC.w $0804
 
-#_7E9036: PHX
+|7E9036| PHX
 
-#_7E9037: LDA.w #Message_7E99A6
-#_7E903A: LDX.w #Message_7E99A6>>16
-#_7E903D: JSL SetMessagePointer_long
+|7E9037| LDA.w #Message_7E99A6
+|7E903A| LDX.w #Message_7E99A6>>16
+|7E903D| JSL SetMessagePointer_long
 
-#_7E9041: PLX
+|7E9041| PLX
 
-#_7E9042: INC.w $0818,X
+|7E9042| INC.w $0818,X
 
 .exit
-#_7E9045: RTS
+|7E9045| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E9046:
-#_7E9046: TYX
+|7E9046| TYX
 
-#_7E9047: JSR CutsceneHandleDialogBounce
+|7E9047| JSR CutsceneHandleDialogBounce
 
-#_7E904A: LDA.l $7E2550
-#_7E904E: BNE .exit
+|7E904A| LDA.l $7E2550
+|7E904E| BNE .exit
 
-#_7E9050: INC.w $0818,X
+|7E9050| INC.w $0818,X
 
 .exit
-#_7E9053: RTS
+|7E9053| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E9054:
-#_7E9054: TYX
+|7E9054| TYX
 
-#_7E9055: LDA.w #$0003
-#_7E9058: STA.w $0508
+|7E9055| LDA.w #$0003
+|7E9058| STA.w $0508
 
-#_7E905B: INC.w $0818,X
+|7E905B| INC.w $0818,X
 
-#_7E905E: RTS
+|7E905E| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E905F:
-#_7E905F: TYX
+|7E905F| TYX
 
-#_7E9060: RTS
+|7E9060| RTS
 
 ;===================================================================================================
 
 data7E9061:
-#_7E9061: dw $0008, $021A
-#_7E9065: dw $0008, $021C
-#_7E9069: dw $0000
+|7E9061| dw $0008, $021A
+|7E9065| dw $0008, $021C
+|7E9069| dw $0000
 
 ;===================================================================================================
 
 data7E906B:
-#_7E906B: dw $0190, $021A
-#_7E906F: dw $000A, $021C
-#_7E9073: dw $0000
+|7E906B| dw $0190, $021A
+|7E906F| dw $000A, $021C
+|7E9073| dw $0000
 
 ;===================================================================================================
 
 data7E9075:
-#_7E9075: dw $0008, $021F
-#_7E9079: dw $0008, $0221
-#_7E907D: dw $0000
+|7E9075| dw $0008, $021F
+|7E9079| dw $0008, $0221
+|7E907D| dw $0000
 
 ;===================================================================================================
 
 data7E907F:
-#_7E907F: dw $00AF, $0223
-#_7E9083: dw $0008, $0225
-#_7E9087: dw $0000
+|7E907F| dw $00AF, $0223
+|7E9083| dw $0008, $0225
+|7E9087| dw $0000
 
 ;===================================================================================================
 
 data7E9089:
-#_7E9089: dw $0050, $0221
-#_7E908D: dw $0000
+|7E9089| dw $0050, $0221
+|7E908D| dw $0000
 
 ;===================================================================================================
 
 data7E908F:
-#_7E908F: dw $0005, $0226
-#_7E9093: dw $0005, $0228
-#_7E9097: dw $0000
+|7E908F| dw $0005, $0226
+|7E9093| dw $0005, $0228
+|7E9097| dw $0000
 
 ;===================================================================================================
 
 data7E9099:
-#_7E9099: dw $000A, $0226
-#_7E909D: dw $000A, $0228
-#_7E90A1: dw $0000
+|7E9099| dw $000A, $0226
+|7E909D| dw $000A, $0228
+|7E90A1| dw $0000
 
 ;===================================================================================================
 
 ROUTINE_7E90A3:
-#_7E90A3: TYX
+|7E90A3| TYX
 
-#_7E90A4: LDA.w #data7E9061
-#_7E90A7: STA.w $0812,X
+|7E90A4| LDA.w #data7E9061
+|7E90A7| STA.w $0812,X
 
-#_7E90AA: LDA.w #data7E9061>>16
-#_7E90AD: STA.w $0814,X
+|7E90AA| LDA.w #data7E9061>>16
+|7E90AD| STA.w $0814,X
 
-#_7E90B0: INC.w $0816,X
+|7E90B0| INC.w $0816,X
 
-#_7E90B3: RTS
+|7E90B3| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E90B4:
-#_7E90B4: TYX
+|7E90B4| TYX
 
-#_7E90B5: LDA.w $0818,X
-#_7E90B8: ASL A
-#_7E90B9: TAX
+|7E90B5| LDA.w $0818,X
+|7E90B8| ASL A
+|7E90B9| TAX
 
-#_7E90BA: JSR (.vectors,X)
+|7E90BA| JSR (.vectors,X)
 
-#_7E90BD: RTS
+|7E90BD| RTS
 
 ;---------------------------------------------------------------------------------------------------
 
 .vectors
-#_7E90BE: dw ROUTINE_7E90C6
-#_7E90C0: dw ROUTINE_7E90E8
-#_7E90C2: dw ROUTINE_7E90EA
-#_7E90C4: dw ROUTINE_7E90EB
+|7E90BE| dw ROUTINE_7E90C6
+|7E90C0| dw ROUTINE_7E90E8
+|7E90C2| dw ROUTINE_7E90EA
+|7E90C4| dw ROUTINE_7E90EB
 
 ;===================================================================================================
 
 ROUTINE_7E90C6:
-#_7E90C6: TYX
+|7E90C6| TYX
 
-#_7E90C7: LDA.w #$0008
-#_7E90CA: JSR StoryTimeSpriteMoveUpA
+|7E90C7| LDA.w #$0008
+|7E90CA| JSR StoryTimeSpriteMoveUpA
 
-#_7E90CD: LDA.w #$000E
-#_7E90D0: JSR StoryTimeSpriteMoveLeftA
+|7E90CD| LDA.w #$000E
+|7E90D0| JSR StoryTimeSpriteMoveLeftA
 
-#_7E90D3: CMP.w #$0980
-#_7E90D6: BCS .exit
+|7E90D3| CMP.w #$0980
+|7E90D6| BCS .exit
 
-#_7E90D8: LDA.w #data7E906B
-#_7E90DB: STA.w $0812,X
+|7E90D8| LDA.w #data7E906B
+|7E90DB| STA.w $0812,X
 
-#_7E90DE: LDA.w #data7E906B>>16
-#_7E90E1: STA.w $0814,X
+|7E90DE| LDA.w #data7E906B>>16
+|7E90E1| STA.w $0814,X
 
-#_7E90E4: INC.w $0818,X
+|7E90E4| INC.w $0818,X
 
 .exit
-#_7E90E7: RTS
+|7E90E7| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E90E8:
-#_7E90E8: TYX
+|7E90E8| TYX
 
-#_7E90E9: RTS
+|7E90E9| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E90EA:
-#_7E90EA: TYX
+|7E90EA| TYX
 
 ;===================================================================================================
 
 ROUTINE_7E90EB:
-#_7E90EB: TYX
+|7E90EB| TYX
 
-#_7E90EC: RTS
+|7E90EC| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E90ED:
-#_7E90ED: TYX
+|7E90ED| TYX
 
-#_7E90EE: LDA.w #data7E9075
-#_7E90F1: STA.w $0812,X
+|7E90EE| LDA.w #data7E9075
+|7E90F1| STA.w $0812,X
 
-#_7E90F4: LDA.w #data7E9075>>16
-#_7E90F7: STA.w $0814,X
+|7E90F4| LDA.w #data7E9075>>16
+|7E90F7| STA.w $0814,X
 
-#_7E90FA: INC.w $0816,X
+|7E90FA| INC.w $0816,X
 
-#_7E90FD: RTS
+|7E90FD| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E90FE:
-#_7E90FE: TYX
+|7E90FE| TYX
 
-#_7E90FF: LDA.w $0818,X
-#_7E9102: ASL A
-#_7E9103: TAX
+|7E90FF| LDA.w $0818,X
+|7E9102| ASL A
+|7E9103| TAX
 
-#_7E9104: JSR (.vectors,X)
+|7E9104| JSR (.vectors,X)
 
-#_7E9107: RTS
+|7E9107| RTS
 
 ;---------------------------------------------------------------------------------------------------
 
 .vectors
-#_7E9108: dw ROUTINE_7E9114
-#_7E910A: dw ROUTINE_7E9136
-#_7E910C: dw ROUTINE_7E9146
-#_7E910E: dw ROUTINE_7E9169
-#_7E9110: dw ROUTINE_7E9182
-#_7E9112: dw ROUTINE_7E91A7
+|7E9108| dw ROUTINE_7E9114
+|7E910A| dw ROUTINE_7E9136
+|7E910C| dw ROUTINE_7E9146
+|7E910E| dw ROUTINE_7E9169
+|7E9110| dw ROUTINE_7E9182
+|7E9112| dw ROUTINE_7E91A7
 
 ;===================================================================================================
 
 ROUTINE_7E9114:
-#_7E9114: TYX
+|7E9114| TYX
 
-#_7E9115: LDA.w #$0004
-#_7E9118: JSR StoryTimeSpriteMoveUpA
+|7E9115| LDA.w #$0004
+|7E9118| JSR StoryTimeSpriteMoveUpA
 
-#_7E911B: LDA.w #$000F
-#_7E911E: JSR StoryTimeSpriteMoveRightA
+|7E911B| LDA.w #$000F
+|7E911E| JSR StoryTimeSpriteMoveRightA
 
-#_7E9121: CMP.w #$0600
-#_7E9124: BCC .exit
+|7E9121| CMP.w #$0600
+|7E9124| BCC .exit
 
-#_7E9126: LDA.w #data7E907F
-#_7E9129: STA.w $0812,X
+|7E9126| LDA.w #data7E907F
+|7E9129| STA.w $0812,X
 
-#_7E912C: LDA.w #data7E907F>>16
-#_7E912F: STA.w $0814,X
+|7E912C| LDA.w #data7E907F>>16
+|7E912F| STA.w $0814,X
 
-#_7E9132: INC.w $0818,X
+|7E9132| INC.w $0818,X
 
 .exit
-#_7E9135: RTS
+|7E9135| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E9136:
-#_7E9136: TYX
+|7E9136| TYX
 
-#_7E9137: LDA.w $0804
-#_7E913A: BEQ .exit
+|7E9137| LDA.w $0804
+|7E913A| BEQ .exit
 
-#_7E913C: LDA.w #$0064
-#_7E913F: STA.w $081E,X
+|7E913C| LDA.w #$0064
+|7E913F| STA.w $081E,X
 
-#_7E9142: INC.w $0818,X
+|7E9142| INC.w $0818,X
 
 .exit
-#_7E9145: RTS
+|7E9145| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E9146:
-#_7E9146: TYX
+|7E9146| TYX
 
-#_7E9147: DEC.w $081E,X
-#_7E914A: BNE EXIT_7E9168
+|7E9147| DEC.w $081E,X
+|7E914A| BNE EXIT_7E9168
 
-#_7E914C: LDA.w #data7E9089
-#_7E914F: STA.w $0812,X
+|7E914C| LDA.w #data7E9089
+|7E914F| STA.w $0812,X
 
-#_7E9152: LDA.w #data7E9089>>16
-#_7E9155: STA.w $0814,X
+|7E9152| LDA.w #data7E9089>>16
+|7E9155| STA.w $0814,X
 
-#_7E9158: LDA.w $080E,X
-#_7E915B: STA.w $081C,X
+|7E9158| LDA.w $080E,X
+|7E915B| STA.w $081C,X
 
-#_7E915E: SEC
-#_7E915F: SBC.w #$0100
-#_7E9162: STA.w $081E,X
+|7E915E| SEC
+|7E915F| SBC.w #$0100
+|7E9162| STA.w $081E,X
 
-#_7E9165: INC.w $0818,X
+|7E9165| INC.w $0818,X
 
 ;---------------------------------------------------------------------------------------------------
 
 #EXIT_7E9168:
-#_7E9168: RTS
+|7E9168| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E9169:
-#_7E9169: TYX
+|7E9169| TYX
 
-#_7E916A: LDA.w #$0006
-#_7E916D: JSR StoryTimeSpriteMoveRightA
+|7E916A| LDA.w #$0006
+|7E916D| JSR StoryTimeSpriteMoveRightA
 
-#_7E9170: LDA.w #$0018
-#_7E9173: JSR StoryTimeSpriteMoveUpA
+|7E9170| LDA.w #$0018
+|7E9173| JSR StoryTimeSpriteMoveUpA
 
-#_7E9176: CMP.w $081E,X
-#_7E9179: BCS EXIT_7E9168
+|7E9176| CMP.w $081E,X
+|7E9179| BCS EXIT_7E9168
 
-#_7E917B: INC.w $0804
+|7E917B| INC.w $0804
 
-#_7E917E: INC.w $0818,X
+|7E917E| INC.w $0818,X
 
 ;---------------------------------------------------------------------------------------------------
 
 #EXIT_7E9181:
-#_7E9181: RTS
+|7E9181| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E9182:
-#_7E9182: TYX
+|7E9182| TYX
 
-#_7E9183: LDA.w #$0002
-#_7E9186: JSR StoryTimeSpriteMoveRightA
+|7E9183| LDA.w #$0002
+|7E9186| JSR StoryTimeSpriteMoveRightA
 
-#_7E9189: LDA.w #$0018
-#_7E918C: JSR StoryTimeSpriteMoveDownA
+|7E9189| LDA.w #$0018
+|7E918C| JSR StoryTimeSpriteMoveDownA
 
-#_7E918F: CMP.w $081C,X
-#_7E9192: BCC EXIT_7E9181
+|7E918F| CMP.w $081C,X
+|7E9192| BCC EXIT_7E9181
 
-#_7E9194: LDA.w #data7E907F
-#_7E9197: STA.w $0812,X
+|7E9194| LDA.w #data7E907F
+|7E9197| STA.w $0812,X
 
-#_7E919A: LDA.w #data7E907F>>16
-#_7E919D: STA.w $0814,X
+|7E919A| LDA.w #data7E907F>>16
+|7E919D| STA.w $0814,X
 
-#_7E91A0: INC.w $0804
+|7E91A0| INC.w $0804
 
-#_7E91A3: INC.w $0818,X
+|7E91A3| INC.w $0818,X
 
-#_7E91A6: RTS
+|7E91A6| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E91A7:
-#_7E91A7: TYX
+|7E91A7| TYX
 
-#_7E91A8: RTS
+|7E91A8| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E91A9:
-#_7E91A9: TYX
+|7E91A9| TYX
 
-#_7E91AA: LDA.w #data7E908F
-#_7E91AD: STA.w $0812,X
+|7E91AA| LDA.w #data7E908F
+|7E91AD| STA.w $0812,X
 
-#_7E91B0: LDA.w #data7E908F>>16
-#_7E91B3: STA.w $0814,X
+|7E91B0| LDA.w #data7E908F>>16
+|7E91B3| STA.w $0814,X
 
-#_7E91B6: INC.w $0816,X
+|7E91B6| INC.w $0816,X
 
-#_7E91B9: RTS
+|7E91B9| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E91BA:
-#_7E91BA: TYX
+|7E91BA| TYX
 
-#_7E91BB: LDA.w $0818,X
-#_7E91BE: ASL A
-#_7E91BF: TAX
+|7E91BB| LDA.w $0818,X
+|7E91BE| ASL A
+|7E91BF| TAX
 
-#_7E91C0: JSR (.vectors,X)
+|7E91C0| JSR (.vectors,X)
 
-#_7E91C3: RTS
+|7E91C3| RTS
 
 ;---------------------------------------------------------------------------------------------------
 
 .vectors
-#_7E91C4: dw ROUTINE_7E91CA
-#_7E91C6: dw ROUTINE_7E91EC
-#_7E91C8: dw data7E91EE
+|7E91C4| dw ROUTINE_7E91CA
+|7E91C6| dw ROUTINE_7E91EC
+|7E91C8| dw data7E91EE
 
 ;===================================================================================================
 
 ROUTINE_7E91CA:
-#_7E91CA: TYX
+|7E91CA| TYX
 
-#_7E91CB: LDA.w #$0006
-#_7E91CE: JSR StoryTimeSpriteMoveDownA
+|7E91CB| LDA.w #$0006
+|7E91CE| JSR StoryTimeSpriteMoveDownA
 
-#_7E91D1: LDA.w #$0008
-#_7E91D4: JSR StoryTimeSpriteMoveLeftA
+|7E91D1| LDA.w #$0008
+|7E91D4| JSR StoryTimeSpriteMoveLeftA
 
-#_7E91D7: CMP.w #$0980
-#_7E91DA: BCS .exit
+|7E91D7| CMP.w #$0980
+|7E91DA| BCS .exit
 
-#_7E91DC: LDA.w #data7E9099
-#_7E91DF: STA.w $0812,X
+|7E91DC| LDA.w #data7E9099
+|7E91DF| STA.w $0812,X
 
-#_7E91E2: LDA.w #data7E9099>>16
-#_7E91E5: STA.w $0814,X
+|7E91E2| LDA.w #data7E9099>>16
+|7E91E5| STA.w $0814,X
 
-#_7E91E8: INC.w $0818,X
+|7E91E8| INC.w $0818,X
 
 .exit
-#_7E91EB: RTS
+|7E91EB| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E91EC:
-#_7E91EC: TYX
+|7E91EC| TYX
 
-#_7E91ED: RTS
+|7E91ED| RTS
 
 ;===================================================================================================
 
 data7E91EE:
-#_7E91EE: dw $005A, $020E
-#_7E91F2: dw $0014, $0210
-#_7E91F6: dw $0000
+|7E91EE| dw $005A, $020E
+|7E91F2| dw $0014, $0210
+|7E91F6| dw $0000
 
 ;===================================================================================================
 
 ROUTINE_7E91F8:
-#_7E91F8: TYX
+|7E91F8| TYX
 
-#_7E91F9: LDA.w #data7E91EE
-#_7E91FC: STA.w $0812,X
+|7E91F9| LDA.w #data7E91EE
+|7E91FC| STA.w $0812,X
 
-#_7E91FF: LDA.w #data7E91EE>>16
-#_7E9202: STA.w $0814,X
+|7E91FF| LDA.w #data7E91EE>>16
+|7E9202| STA.w $0814,X
 
-#_7E9205: INC.w $0816,X
+|7E9205| INC.w $0816,X
 
-#_7E9208: RTS
+|7E9208| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E9209:
-#_7E9209: TYX
+|7E9209| TYX
 
-#_7E920A: LDA.w $0818,X
-#_7E920D: ASL A
-#_7E920E: TAX
+|7E920A| LDA.w $0818,X
+|7E920D| ASL A
+|7E920E| TAX
 
-#_7E920F: JSR (.vectors,X)
+|7E920F| JSR (.vectors,X)
 
-#_7E9212: RTS
+|7E9212| RTS
 
 ;---------------------------------------------------------------------------------------------------
 
 .vectors
-#_7E9213: dw ROUTINE_7E921B
-#_7E9215: dw ROUTINE_7E9228
-#_7E9217: dw ROUTINE_7E9238
-#_7E9219: dw EXIT_7E923D
+|7E9213| dw ROUTINE_7E921B
+|7E9215| dw ROUTINE_7E9228
+|7E9217| dw ROUTINE_7E9238
+|7E9219| dw EXIT_7E923D
 
 ;===================================================================================================
 
 ROUTINE_7E921B:
-#_7E921B: TYX
+|7E921B| TYX
 
-#_7E921C: LDA.w $0804
-#_7E921F: CMP.w #$0002
-#_7E9222: BNE .exit
+|7E921C| LDA.w $0804
+|7E921F| CMP.w #$0002
+|7E9222| BNE .exit
 
-#_7E9224: INC.w $0818,X
+|7E9224| INC.w $0818,X
 
 .exit
-#_7E9227: RTS
+|7E9227| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E9228:
-#_7E9228: TYX
+|7E9228| TYX
 
-#_7E9229: LDA.w #$000B
-#_7E922C: JSR StoryTimeSpriteMoveUpA
+|7E9229| LDA.w #$000B
+|7E922C| JSR StoryTimeSpriteMoveUpA
 
-#_7E922F: CMP.w #$0100
-#_7E9232: BCS .exit
+|7E922F| CMP.w #$0100
+|7E9232| BCS .exit
 
-#_7E9234: INC.w $0818,X
+|7E9234| INC.w $0818,X
 
 .exit
-#_7E9237: RTS
+|7E9237| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E9238:
-#_7E9238: TYX
+|7E9238| TYX
 
-#_7E9239: STZ.w $0810,X
+|7E9239| STZ.w $0810,X
 
-#_7E923C: RTS
+|7E923C| RTS
 
 ;===================================================================================================
 
 EXIT_7E923D:
-#_7E923D: RTS
+|7E923D| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E923E:
-#_7E923E: TYX
+|7E923E| TYX
 
-#_7E923F: LDA.w #data7E893C
-#_7E9242: STA.w $0812,X
+|7E923F| LDA.w #data7E893C
+|7E9242| STA.w $0812,X
 
-#_7E9245: LDA.w #data7E893C>>16
-#_7E9248: STA.w $0814,X
+|7E9245| LDA.w #data7E893C>>16
+|7E9248| STA.w $0814,X
 
-#_7E924B: INC.w $0816,X
+|7E924B| INC.w $0816,X
 
-#_7E924E: RTS
+|7E924E| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E924F:
-#_7E924F: TYX
+|7E924F| TYX
 
-#_7E9250: LDA.w $0818,X
-#_7E9253: ASL A
-#_7E9254: TAX
+|7E9250| LDA.w $0818,X
+|7E9253| ASL A
+|7E9254| TAX
 
-#_7E9255: JSR (.vectors,X)
+|7E9255| JSR (.vectors,X)
 
-#_7E9258: RTS
+|7E9258| RTS
 
 ;---------------------------------------------------------------------------------------------------
 
 .vectors
-#_7E9259: dw ROUTINE_7E9267
-#_7E925B: dw ROUTINE_7E928F
-#_7E925D: dw ROUTINE_7E92BD
-#_7E925F: dw ROUTINE_7E92D7
-#_7E9261: dw ROUTINE_7E92FF
-#_7E9263: dw ROUTINE_7E931F
-#_7E9265: dw ROUTINE_7E9333
+|7E9259| dw ROUTINE_7E9267
+|7E925B| dw ROUTINE_7E928F
+|7E925D| dw ROUTINE_7E92BD
+|7E925F| dw ROUTINE_7E92D7
+|7E9261| dw ROUTINE_7E92FF
+|7E9263| dw ROUTINE_7E931F
+|7E9265| dw ROUTINE_7E9333
 
 ;===================================================================================================
 
 ROUTINE_7E9267:
-#_7E9267: TYX
+|7E9267| TYX
 
-#_7E9268: LDA.w #$000A
-#_7E926B: JSR StoryTimeSpriteMoveUpA
+|7E9268| LDA.w #$000A
+|7E926B| JSR StoryTimeSpriteMoveUpA
 
-#_7E926E: CMP.w #$0700
-#_7E9271: BCS .exit
+|7E926E| CMP.w #$0700
+|7E9271| BCS .exit
 
-#_7E9273: PHX
+|7E9273| PHX
 
-#_7E9274: LDA.w #Message_7E9A19
-#_7E9277: LDX.w #Message_7E9A19>>16
-#_7E927A: JSL SetMessagePointer_long
+|7E9274| LDA.w #Message_7E9A19
+|7E9277| LDX.w #Message_7E9A19>>16
+|7E927A| JSL SetMessagePointer_long
 
-#_7E927E: PLX
+|7E927E| PLX
 
-#_7E927F: LDA.w #data7E8956
-#_7E9282: STA.w $0812,X
+|7E927F| LDA.w #data7E8956
+|7E9282| STA.w $0812,X
 
-#_7E9285: LDA.w #data7E8956>>16
-#_7E9288: STA.w $0814,X
+|7E9285| LDA.w #data7E8956>>16
+|7E9288| STA.w $0814,X
 
-#_7E928B: INC.w $0818,X
+|7E928B| INC.w $0818,X
 
 .exit
-#_7E928E: RTS
+|7E928E| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E928F:
-#_7E928F: TYX
+|7E928F| TYX
 
-#_7E9290: JSR CutsceneHandleDialogBounce
+|7E9290| JSR CutsceneHandleDialogBounce
 
-#_7E9293: LDA.l $7E2550
-#_7E9297: BNE .exit
+|7E9293| LDA.l $7E2550
+|7E9297| BNE .exit
 
-#_7E9299: PHX
+|7E9299| PHX
 
-#_7E929A: LDA.w #Message_7E9AE4
-#_7E929D: LDX.w #Message_7E9AE4>>16
-#_7E92A0: JSL SetMessagePointer_long
+|7E929A| LDA.w #Message_7E9AE4
+|7E929D| LDX.w #Message_7E9AE4>>16
+|7E92A0| JSL SetMessagePointer_long
 
-#_7E92A4: LDX.w #$0120
-#_7E92A7: LDA.w #data7E92B5
-#_7E92AA: LDY.w #data7E92B5>>16
-#_7E92AD: JSR SomeSmallTransfer_7E8960
+|7E92A4| LDX.w #$0120
+|7E92A7| LDA.w #data7E92B5
+|7E92AA| LDY.w #data7E92B5>>16
+|7E92AD| JSR SomeSmallTransfer_7E8960
 
-#_7E92B0: PLX
+|7E92B0| PLX
 
-#_7E92B1: INC.w $0818,X
+|7E92B1| INC.w $0818,X
 
 .exit
-#_7E92B4: RTS
+|7E92B4| RTS
 
 ;---------------------------------------------------------------------------------------------------
 
 data7E92B5:
-#_7E92B5: dw $0700, $0180, $001B, $3000
+|7E92B5| dw $0700, $0180, $001B, $3000
 
 ;===================================================================================================
 
 ROUTINE_7E92BD:
-#_7E92BD: TYX
+|7E92BD| TYX
 
-#_7E92BE: JSR CutsceneHandleDialogBounce
+|7E92BE| JSR CutsceneHandleDialogBounce
 
-#_7E92C1: LDA.l $7E2550
-#_7E92C5: BNE .exit
+|7E92C1| LDA.l $7E2550
+|7E92C5| BNE .exit
 
-#_7E92C7: LDA.w #data7E893C
-#_7E92CA: STA.w $0812,X
+|7E92C7| LDA.w #data7E893C
+|7E92CA| STA.w $0812,X
 
-#_7E92CD: LDA.w #data7E893C>>16
-#_7E92D0: STA.w $0814,X
+|7E92CD| LDA.w #data7E893C>>16
+|7E92D0| STA.w $0814,X
 
-#_7E92D3: INC.w $0818,X
+|7E92D3| INC.w $0818,X
 
 .exit
-#_7E92D6: RTS
+|7E92D6| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E92D7:
-#_7E92D7: TYX
+|7E92D7| TYX
 
-#_7E92D8: LDA.w #$000E
-#_7E92DB: JSR StoryTimeSpriteMoveUpA
+|7E92D8| LDA.w #$000E
+|7E92DB| JSR StoryTimeSpriteMoveUpA
 
-#_7E92DE: CMP.w #$0690
-#_7E92E1: BCS .exit
+|7E92DE| CMP.w #$0690
+|7E92E1| BCS .exit
 
-#_7E92E3: PHX
+|7E92E3| PHX
 
-#_7E92E4: LDA.w #Message_7E9B35
-#_7E92E7: LDX.w #Message_7E9B35>>16
-#_7E92EA: JSL SetMessagePointer_long
+|7E92E4| LDA.w #Message_7E9B35
+|7E92E7| LDX.w #Message_7E9B35>>16
+|7E92EA| JSL SetMessagePointer_long
 
-#_7E92EE: PLX
+|7E92EE| PLX
 
-#_7E92EF: LDA.w #data7E8956
-#_7E92F2: STA.w $0812,X
+|7E92EF| LDA.w #data7E8956
+|7E92F2| STA.w $0812,X
 
-#_7E92F5: LDA.w #data7E8956>>16
-#_7E92F8: STA.w $0814,X
+|7E92F5| LDA.w #data7E8956>>16
+|7E92F8| STA.w $0814,X
 
-#_7E92FB: INC.w $0818,X
+|7E92FB| INC.w $0818,X
 
 .exit
-#_7E92FE: RTS
+|7E92FE| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E92FF:
-#_7E92FF: TYX
+|7E92FF| TYX
 
-#_7E9300: JSR CutsceneHandleDialogBounce
+|7E9300| JSR CutsceneHandleDialogBounce
 
-#_7E9303: LDA.l $7E2550
-#_7E9307: BNE .exit
+|7E9303| LDA.l $7E2550
+|7E9307| BNE .exit
 
-#_7E9309: PHX
+|7E9309| PHX
 
-#_7E930A: LDA.w #Message_7E9BA4
-#_7E930D: LDX.w #Message_7E9BA4>>16
-#_7E9310: JSL SetMessagePointer_long
+|7E930A| LDA.w #Message_7E9BA4
+|7E930D| LDX.w #Message_7E9BA4>>16
+|7E9310| JSL SetMessagePointer_long
 
-#_7E9314: PLX
+|7E9314| PLX
 
-#_7E9315: LDA.w #$0001
-#_7E9318: STA.w $0804
+|7E9315| LDA.w #$0001
+|7E9318| STA.w $0804
 
-#_7E931B: INC.w $0818,X
+|7E931B| INC.w $0818,X
 
 .exit
-#_7E931E: RTS
+|7E931E| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E931F:
-#_7E931F: TYX
+|7E931F| TYX
 
-#_7E9320: JSR CutsceneHandleDialogBounce
+|7E9320| JSR CutsceneHandleDialogBounce
 
-#_7E9323: LDA.l $7E2550
-#_7E9327: BNE .exit
+|7E9323| LDA.l $7E2550
+|7E9327| BNE .exit
 
-#_7E9329: LDA.w #$0078
-#_7E932C: STA.w $081C,X
+|7E9329| LDA.w #$0078
+|7E932C| STA.w $081C,X
 
-#_7E932F: INC.w $0818,X
+|7E932F| INC.w $0818,X
 
 .exit
-#_7E9332: RTS
+|7E9332| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E9333:
-#_7E9333: TYX
+|7E9333| TYX
 
-#_7E9334: DEC.w $081C,X
-#_7E9337: BNE .exit
+|7E9334| DEC.w $081C,X
+|7E9337| BNE .exit
 
-#_7E9339: LDA.w #$0003
-#_7E933C: STA.w $0508
+|7E9339| LDA.w #$0003
+|7E933C| STA.w $0508
 
 .exit
-#_7E933F: RTS
+|7E933F| RTS
 
 ;===================================================================================================
 
 data7E9340:
-#_7E9340: dw $0001, $0208
-#_7E9344: dw $0000
+|7E9340| dw $0001, $0208
+|7E9344| dw $0000
 
 ;===================================================================================================
 
 data7E9346:
-#_7E9346: dw $0001, $0206
-#_7E934A: dw $0000
+|7E9346| dw $0001, $0206
+|7E934A| dw $0000
 
 ;===================================================================================================
 
 data7E934C:
-#_7E934C: dw $0001, $020C
-#_7E9350: dw $0000
+|7E934C| dw $0001, $020C
+|7E9350| dw $0000
 
 ;===================================================================================================
 
 ROUTINE_7E9352:
-#_7E9352: TYX
+|7E9352| TYX
 
-#_7E9353: LDA.w #data7E9340
-#_7E9356: STA.w $0812,X
+|7E9353| LDA.w #data7E9340
+|7E9356| STA.w $0812,X
 
-#_7E9359: LDA.w #data7E9340>>16
-#_7E935C: STA.w $0814,X
+|7E9359| LDA.w #data7E9340>>16
+|7E935C| STA.w $0814,X
 
-#_7E935F: PHX
+|7E935F| PHX
 
-#_7E9360: LDA.w #$0012 ; SONG 12
-#_7E9363: JSL RequestSong_verylong
+|7E9360| LDA.w #$0012 ; SONG 12
+|7E9363| JSL RequestSong_verylong
 
-#_7E9367: PLX
+|7E9367| PLX
 
-#_7E9368: INC.w $0816,X
+|7E9368| INC.w $0816,X
 
-#_7E936B: RTS
+|7E936B| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E936C:
-#_7E936C: TYX
+|7E936C| TYX
 
-#_7E936D: LDA.w $0818,X
-#_7E9370: ASL A
-#_7E9371: TAX
+|7E936D| LDA.w $0818,X
+|7E9370| ASL A
+|7E9371| TAX
 
-#_7E9372: JSR (.vectors,X)
+|7E9372| JSR (.vectors,X)
 
-#_7E9375: RTS
+|7E9375| RTS
 
 ;---------------------------------------------------------------------------------------------------
 
 .vectors
-#_7E9376: dw ROUTINE_7E9380
-#_7E9378: dw ROUTINE_7E939C
-#_7E937A: dw ROUTINE_7E93B5
-#_7E937C: dw ROUTINE_7E93C5
-#_7E937E: dw ROUTINE_7E93CA
+|7E9376| dw ROUTINE_7E9380
+|7E9378| dw ROUTINE_7E939C
+|7E937A| dw ROUTINE_7E93B5
+|7E937C| dw ROUTINE_7E93C5
+|7E937E| dw ROUTINE_7E93CA
 
 ;===================================================================================================
 
 ROUTINE_7E9380:
-#_7E9380: TYX
+|7E9380| TYX
 
-#_7E9381: LDA.w #$0010
-#_7E9384: JSR StoryTimeSpriteMoveDownA
+|7E9381| LDA.w #$0010
+|7E9384| JSR StoryTimeSpriteMoveDownA
 
-#_7E9387: CMP.w #$04B0
-#_7E938A: BCC .exit
+|7E9387| CMP.w #$04B0
+|7E938A| BCC .exit
 
-#_7E938C: LDA.w #data7E9346
-#_7E938F: STA.w $0812,X
+|7E938C| LDA.w #data7E9346
+|7E938F| STA.w $0812,X
 
-#_7E9392: LDA.w #data7E9346>>16
-#_7E9395: STA.w $0814,X
+|7E9392| LDA.w #data7E9346>>16
+|7E9395| STA.w $0814,X
 
-#_7E9398: INC.w $0818,X
+|7E9398| INC.w $0818,X
 
 .exit
-#_7E939B: RTS
+|7E939B| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E939C:
-#_7E939C: TYX
+|7E939C| TYX
 
-#_7E939D: LDA.w $0804
-#_7E93A0: BEQ .exit
+|7E939D| LDA.w $0804
+|7E93A0| BEQ .exit
 
-#_7E93A2: LDA.w #data7E934C
-#_7E93A5: STA.w $0812,X
+|7E93A2| LDA.w #data7E934C
+|7E93A5| STA.w $0812,X
 
-#_7E93A8: LDA.w #data7E934C>>16
-#_7E93AB: STA.w $0814,X
+|7E93A8| LDA.w #data7E934C>>16
+|7E93AB| STA.w $0814,X
 
-#_7E93AE: INC.w $0804
+|7E93AE| INC.w $0804
 
-#_7E93B1: INC.w $0818,X
+|7E93B1| INC.w $0818,X
 
 .exit
-#_7E93B4: RTS
+|7E93B4| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E93B5:
-#_7E93B5: TYX
+|7E93B5| TYX
 
-#_7E93B6: LDA.w #$000B
-#_7E93B9: JSR StoryTimeSpriteMoveUpA
+|7E93B6| LDA.w #$000B
+|7E93B9| JSR StoryTimeSpriteMoveUpA
 
-#_7E93BC: CMP.w #$0100
-#_7E93BF: BCS .exit
+|7E93BC| CMP.w #$0100
+|7E93BF| BCS .exit
 
-#_7E93C1: INC.w $0818,X
+|7E93C1| INC.w $0818,X
 
 .exit
-#_7E93C4: RTS
+|7E93C4| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E93C5:
-#_7E93C5: TYX
+|7E93C5| TYX
 
-#_7E93C6: STZ.w $0810,X
+|7E93C6| STZ.w $0810,X
 
-#_7E93C9: RTS
+|7E93C9| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E93CA:
-#_7E93CA: TYX
+|7E93CA| TYX
 
-#_7E93CB: RTS
+|7E93CB| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E93CC:
-#_7E93CC: TYX
+|7E93CC| TYX
 
-#_7E93CD: LDA.w #data7E893C
-#_7E93D0: STA.w $0812,X
+|7E93CD| LDA.w #data7E893C
+|7E93D0| STA.w $0812,X
 
-#_7E93D3: LDA.w #data7E893C>>16
-#_7E93D6: STA.w $0814,X
+|7E93D3| LDA.w #data7E893C>>16
+|7E93D6| STA.w $0814,X
 
-#_7E93D9: INC.w $0816,X
+|7E93D9| INC.w $0816,X
 
-#_7E93DC: RTS
+|7E93DC| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E93DD:
-#_7E93DD: TYX
+|7E93DD| TYX
 
-#_7E93DE: LDA.w $0818,X
-#_7E93E1: ASL A
-#_7E93E2: TAX
+|7E93DE| LDA.w $0818,X
+|7E93E1| ASL A
+|7E93E2| TAX
 
-#_7E93E3: JSR (.vectors,X)
+|7E93E3| JSR (.vectors,X)
 
-#_7E93E6: RTS
+|7E93E6| RTS
 
 ;---------------------------------------------------------------------------------------------------
 
 .vectors
-#_7E93E7: dw ROUTINE_7E93EF
-#_7E93E9: dw ROUTINE_7E9417
-#_7E93EB: dw ROUTINE_7E942B
-#_7E93ED: dw ROUTINE_7E942D
+|7E93E7| dw ROUTINE_7E93EF
+|7E93E9| dw ROUTINE_7E9417
+|7E93EB| dw ROUTINE_7E942B
+|7E93ED| dw ROUTINE_7E942D
 
 ;===================================================================================================
 
 ROUTINE_7E93EF:
-#_7E93EF: TYX
+|7E93EF| TYX
 
-#_7E93F0: LDA.w #$000A
-#_7E93F3: JSR StoryTimeSpriteMoveUpA
+|7E93F0| LDA.w #$000A
+|7E93F3| JSR StoryTimeSpriteMoveUpA
 
-#_7E93F6: CMP.w #$0710
-#_7E93F9: BCS .exit
+|7E93F6| CMP.w #$0710
+|7E93F9| BCS .exit
 
-#_7E93FB: PHX
+|7E93FB| PHX
 
-#_7E93FC: LDA.w #Message_7E9BD4
-#_7E93FF: LDX.w #Message_7E9BD4>>16
-#_7E9402: JSL SetMessagePointer_long
+|7E93FC| LDA.w #Message_7E9BD4
+|7E93FF| LDX.w #Message_7E9BD4>>16
+|7E9402| JSL SetMessagePointer_long
 
-#_7E9406: PLX
+|7E9406| PLX
 
-#_7E9407: LDA.w #data7E8956
-#_7E940A: STA.w $0812,X
+|7E9407| LDA.w #data7E8956
+|7E940A| STA.w $0812,X
 
-#_7E940D: LDA.w #data7E8956>>16
-#_7E9410: STA.w $0814,X
+|7E940D| LDA.w #data7E8956>>16
+|7E9410| STA.w $0814,X
 
-#_7E9413: INC.w $0818,X
+|7E9413| INC.w $0818,X
 
 .exit
-#_7E9416: RTS
+|7E9416| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E9417:
-#_7E9417: TYX
+|7E9417| TYX
 
-#_7E9418: JSR CutsceneHandleDialogBounce
+|7E9418| JSR CutsceneHandleDialogBounce
 
-#_7E941B: LDA.l $7E2550
-#_7E941F: BNE .exit
+|7E941B| LDA.l $7E2550
+|7E941F| BNE .exit
 
-#_7E9421: LDA.w #$0003
-#_7E9424: STA.w $0508
+|7E9421| LDA.w #$0003
+|7E9424| STA.w $0508
 
-#_7E9427: INC.w $0818,X
+|7E9427| INC.w $0818,X
 
 .exit
-#_7E942A: RTS
+|7E942A| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E942B:
-#_7E942B: TYX
+|7E942B| TYX
 
-#_7E942C: RTS
+|7E942C| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E942D:
-#_7E942D: TYX
+|7E942D| TYX
 
-#_7E942E: RTS
+|7E942E| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E942F:
-#_7E942F: TYX
+|7E942F| TYX
 
-#_7E9430: LDA.w #data7E9440
-#_7E9433: STA.w $0812,X
+|7E9430| LDA.w #data7E9440
+|7E9433| STA.w $0812,X
 
-#_7E9436: LDA.w #data7E9440>>16
-#_7E9439: STA.w $0814,X
+|7E9436| LDA.w #data7E9440>>16
+|7E9439| STA.w $0814,X
 
-#_7E943C: INC.w $0816,X
+|7E943C| INC.w $0816,X
 
-#_7E943F: RTS
+|7E943F| RTS
 
 ;---------------------------------------------------------------------------------------------------
 
 data7E9440:
-#_7E9440: dw $0014, $02BC
-#_7E9444: dw $0000
+|7E9440| dw $0014, $02BC
+|7E9444| dw $0000
 
 ;===================================================================================================
 
 ROUTINE_7E9446:
-#_7E9446: TYX
+|7E9446| TYX
 
-#_7E9447: LDA.w $0818,X
-#_7E944A: ASL A
-#_7E944B: TAX
+|7E9447| LDA.w $0818,X
+|7E944A| ASL A
+|7E944B| TAX
 
-#_7E944C: JSR (.vectors,X)
+|7E944C| JSR (.vectors,X)
 
-#_7E944F: RTS
+|7E944F| RTS
 
 ;---------------------------------------------------------------------------------------------------
 
 .vectors
-#_7E9450: dw ROUTINE_7E9458
-#_7E9452: dw ROUTINE_7E9471
-#_7E9454: dw ROUTINE_7E9497
-#_7E9456: dw ROUTINE_7E94AB
+|7E9450| dw ROUTINE_7E9458
+|7E9452| dw ROUTINE_7E9471
+|7E9454| dw ROUTINE_7E9497
+|7E9456| dw ROUTINE_7E94AB
 
 ;===================================================================================================
 
 ROUTINE_7E9458:
-#_7E9458: TYX
+|7E9458| TYX
 
-#_7E9459: LDA.w $0800
-#_7E945C: CMP.w #$0028
-#_7E945F: BCC .exit
+|7E9459| LDA.w $0800
+|7E945C| CMP.w #$0028
+|7E945F| BCC .exit
 
-#_7E9461: PHX
+|7E9461| PHX
 
-#_7E9462: LDA.w #Message_7E9DBD
-#_7E9465: LDX.w #Message_7E9DBD>>16
-#_7E9468: JSL SetMessagePointer_long
+|7E9462| LDA.w #Message_7E9DBD
+|7E9465| LDX.w #Message_7E9DBD>>16
+|7E9468| JSL SetMessagePointer_long
 
-#_7E946C: PLX
+|7E946C| PLX
 
-#_7E946D: INC.w $0818,X
+|7E946D| INC.w $0818,X
 
 .exit
-#_7E9470: RTS
+|7E9470| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E9471:
-#_7E9471: TYX
+|7E9471| TYX
 
-#_7E9472: JSR CutsceneHandleDialogBounce
+|7E9472| JSR CutsceneHandleDialogBounce
 
-#_7E9475: LDA.l $7E2550
-#_7E9479: BNE .exit
+|7E9475| LDA.l $7E2550
+|7E9479| BNE .exit
 
-#_7E947B: PHX
+|7E947B| PHX
 
-#_7E947C: LDA.w #Message_7E9EC2
-#_7E947F: LDX.w #Message_7E9EC2>>16
-#_7E9482: JSL SetMessagePointer_long
+|7E947C| LDA.w #Message_7E9EC2
+|7E947F| LDX.w #Message_7E9EC2>>16
+|7E9482| JSL SetMessagePointer_long
 
-#_7E9486: PLX
+|7E9486| PLX
 
-#_7E9487: LDA.w #data7E87E4
-#_7E948A: STA.w $0812,X
+|7E9487| LDA.w #data7E87E4
+|7E948A| STA.w $0812,X
 
-#_7E948D: LDA.w #data7E87E4>>16
-#_7E9490: STA.w $0814,X
+|7E948D| LDA.w #data7E87E4>>16
+|7E9490| STA.w $0814,X
 
-#_7E9493: INC.w $0818,X
+|7E9493| INC.w $0818,X
 
 .exit
-#_7E9496: RTS
+|7E9496| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E9497:
-#_7E9497: TYX
+|7E9497| TYX
 
-#_7E9498: JSR CutsceneHandleDialogBounce
+|7E9498| JSR CutsceneHandleDialogBounce
 
-#_7E949B: LDA.l $7E2550
-#_7E949F: BNE .exit
+|7E949B| LDA.l $7E2550
+|7E949F| BNE .exit
 
-#_7E94A1: INC.w $0818,X
+|7E94A1| INC.w $0818,X
 
-#_7E94A4: LDA.w #$0003
-#_7E94A7: STA.w $0508
+|7E94A4| LDA.w #$0003
+|7E94A7| STA.w $0508
 
 .exit
-#_7E94AA: RTS
+|7E94AA| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E94AB:
-#_7E94AB: TYX
+|7E94AB| TYX
 
-#_7E94AC: RTS
+|7E94AC| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E94AD:
-#_7E94AD: TYX
+|7E94AD| TYX
 
-#_7E94AE: LDA.w #data7E8926
-#_7E94B1: STA.w $0812,X
+|7E94AE| LDA.w #data7E8926
+|7E94B1| STA.w $0812,X
 
-#_7E94B4: LDA.w #data7E8926>>16
-#_7E94B7: STA.w $0814,X
+|7E94B4| LDA.w #data7E8926>>16
+|7E94B7| STA.w $0814,X
 
-#_7E94BA: INC.w $0818,X
+|7E94BA| INC.w $0818,X
 
-#_7E94BD: RTS
+|7E94BD| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E94BE:
-#_7E94BE: TYX
+|7E94BE| TYX
 
-#_7E94BF: RTS
+|7E94BF| RTS
 
 ;===================================================================================================
 
 StoryTimeCutscene_ClearSpriteMemory:
-#_7E94C0: LDX.w #$0140
+|7E94C0| LDX.w #$0140
 
 .next
-#_7E94C3: STZ.w $0810,X
+|7E94C3| STZ.w $0810,X
 
-#_7E94C6: TXA
-#_7E94C7: SEC
-#_7E94C8: SBC.w #$0020
-#_7E94CB: TAX
+|7E94C6| TXA
+|7E94C7| SEC
+|7E94C8| SBC.w #$0020
+|7E94CB| TAX
 
-#_7E94CC: BNE .next
+|7E94CC| BNE .next
 
-#_7E94CE: RTS
+|7E94CE| RTS
 
 ;===================================================================================================
 
 CutsceneWindowing_7E94CF:
-#_7E94CF: LDA.w #$0020
-#_7E94D2: STA.w $18F0
+|7E94CF| LDA.w #$0020
+|7E94D2| STA.w $18F0
 
-#_7E94D5: LDA.w #$001F
-#_7E94D8: STA.w $18F2
+|7E94D5| LDA.w #$001F
+|7E94D8| STA.w $18F2
 
-#_7E94DB: LDA.w #$00BE
-#_7E94DE: STA.w $18F4
+|7E94DB| LDA.w #$00BE
+|7E94DE| STA.w $18F4
 
-#_7E94E1: LDA.w #$007E
-#_7E94E4: STA.w $18F6
+|7E94E1| LDA.w #$007E
+|7E94E4| STA.w $18F6
 
-#_7E94E7: LDA.w #$0020
-#_7E94EA: STA.w $18F8
+|7E94E7| LDA.w #$0020
+|7E94EA| STA.w $18F8
 
-#_7E94ED: LDA.w #$0001
-#_7E94F0: STA.w $18FA
+|7E94ED| LDA.w #$0001
+|7E94F0| STA.w $18FA
 
-#_7E94F3: LDA.w #$00FA
-#_7E94F6: STA.w $18FC
+|7E94F3| LDA.w #$00FA
+|7E94F6| STA.w $18FC
 
-#_7E94F9: LDA.w #$00C8
-#_7E94FC: STA.w $18FE
+|7E94F9| LDA.w #$00C8
+|7E94FC| STA.w $18FE
 
-#_7E94FF: SEP #$20
+|7E94FF| SEP #$20
 
-#_7E9501: LDA.b #$AA
-#_7E9503: STA.w W12SEL
-#_7E9506: STZ.w W34SEL
+|7E9501| LDA.b #$AA
+|7E9503| STA.w W12SEL
+|7E9506| STZ.w W34SEL
 
-#_7E9509: LDA.b #$0A
-#_7E950B: STA.w WOBJSEL
+|7E9509| LDA.b #$0A
+|7E950B| STA.w WOBJSEL
 
-#_7E950E: LDA.b #$AA
-#_7E9510: STA.w WBGLOG
+|7E950E| LDA.b #$AA
+|7E9510| STA.w WBGLOG
 
-#_7E9513: LDA.b #$0A
-#_7E9515: STA.w WOBJLOG
+|7E9513| LDA.b #$0A
+|7E9515| STA.w WOBJLOG
 
-#_7E9518: LDA.b #$1F
-#_7E951A: STA.w $0528
+|7E9518| LDA.b #$1F
+|7E951A| STA.w $0528
 
-#_7E951D: REP #$20
-#_7E951F: JSL ROUTINE_00D968_long
+|7E951D| REP #$20
+|7E951F| JSL ROUTINE_00D968_long
 
-#_7E9523: LDA.w #$00C0
-#_7E9526: TSB.w $0536
+|7E9523| LDA.w #$00C0
+|7E9526| TSB.w $0536
 
-#_7E9529: RTS
+|7E9529| RTS
 
 ;===================================================================================================
 
 CutsceneWindowing_7E952A:
-#_7E952A: LDA.w #$003F
-#_7E952D: STA.w $18F0
+|7E952A| LDA.w #$003F
+|7E952D| STA.w $18F0
 
-#_7E9530: LDA.w #$001F
-#_7E9533: STA.w $18F2
+|7E9530| LDA.w #$001F
+|7E9533| STA.w $18F2
 
-#_7E9536: LDA.w #$00BE
-#_7E9539: STA.w $18F4
+|7E9536| LDA.w #$00BE
+|7E9539| STA.w $18F4
 
-#_7E953C: LDA.w #$007E
-#_7E953F: STA.w $18F6
+|7E953C| LDA.w #$007E
+|7E953F| STA.w $18F6
 
-#_7E9542: LDA.w #$0020
-#_7E9545: STA.w $18F8
+|7E9542| LDA.w #$0020
+|7E9545| STA.w $18F8
 
-#_7E9548: LDA.w #$0001
-#_7E954B: STA.w $18FA
+|7E9548| LDA.w #$0001
+|7E954B| STA.w $18FA
 
-#_7E954E: LDA.w #$00FA
-#_7E9551: STA.w $18FC
+|7E954E| LDA.w #$00FA
+|7E9551| STA.w $18FC
 
-#_7E9554: LDA.w #$00C8
-#_7E9557: STA.w $18FE
+|7E9554| LDA.w #$00C8
+|7E9557| STA.w $18FE
 
-#_7E955A: SEP #$20
+|7E955A| SEP #$20
 
-#_7E955C: LDA.b #$AA
-#_7E955E: STA.w W12SEL
-#_7E9561: STZ.w W34SEL
+|7E955C| LDA.b #$AA
+|7E955E| STA.w W12SEL
+|7E9561| STZ.w W34SEL
 
-#_7E9564: LDA.b #$0A
-#_7E9566: STA.w WOBJSEL
+|7E9564| LDA.b #$0A
+|7E9566| STA.w WOBJSEL
 
-#_7E9569: LDA.b #$AA
-#_7E956B: STA.w WBGLOG
+|7E9569| LDA.b #$AA
+|7E956B| STA.w WBGLOG
 
-#_7E956E: LDA.b #$0A
-#_7E9570: STA.w WOBJLOG
+|7E956E| LDA.b #$0A
+|7E9570| STA.w WOBJLOG
 
-#_7E9573: LDA.b #$1F
-#_7E9575: STA.w $0528
+|7E9573| LDA.b #$1F
+|7E9575| STA.w $0528
 
-#_7E9578: REP #$20
+|7E9578| REP #$20
 
-#_7E957A: JSL ROUTINE_00D968_long
+|7E957A| JSL ROUTINE_00D968_long
 
-#_7E957E: LDA.w #$00C0
-#_7E9581: TSB.w $0536
+|7E957E| LDA.w #$00C0
+|7E9581| TSB.w $0536
 
-#_7E9584: RTS
+|7E9584| RTS
 
 ;===================================================================================================
 
 ROUTINE_7E9585:
-#_7E9585: LDA.w #$00FD ; SFX FD - Fade music
-#_7E9588: STA.l $0004A0
+|7E9585| LDA.w #$00FD ; SFX FD - Fade music
+|7E9588| STA.l $0004A0
 
-#_7E958C: STZ.w $0536
-#_7E958F: STZ.w $0532
-#_7E9592: STZ.w $0534
+|7E958C| STZ.w $0536
+|7E958F| STZ.w $0532
+|7E9592| STZ.w $0534
 
-#_7E9595: LDA.w #$0081
-#_7E9598: STA.w $0530
+|7E9595| LDA.w #$0081
+|7E9598| STA.w $0530
 
-#_7E959B: LDA.w #$0000
-#_7E959E: STA.l $7E258C
-#_7E95A2: STA.l $7E258E
+|7E959B| LDA.w #$0000
+|7E959E| STA.l $7E258C
+|7E95A2| STA.l $7E258E
 
-#_7E95A6: LDA.w $05A8
-#_7E95A9: STA.w $0500
+|7E95A6| LDA.w $05A8
+|7E95A9| STA.w $0500
 
-#_7E95AC: STZ.w $0506
-#_7E95AF: STZ.w $0508
+|7E95AC| STZ.w $0506
+|7E95AF| STZ.w $0508
 
-#_7E95B2: LDA.w #$0001
-#_7E95B5: TSB.w $0530
+|7E95B2| LDA.w #$0001
+|7E95B5| TSB.w $0530
 
-#_7E95B8: RTL
+|7E95B8| RTL
 
 ;===================================================================================================
 
 ; Pocky:"What's the matter?"
 Message_7E95B9:
-#_7E95B9: dw $0001, $0003, $0012, $001B ; TODO, box x position, box y position, width
-#_7E95C1: dw $0003, $0000, $0000, $0000 ; height, indent, text start x, text start y, theme
-#_7E95C9: dw .data, $0000 ; pointer
+|7E95B9| dw $0001, $0003, $0012, $001B ; TODO, box x position, box y position, width
+|7E95C1| dw $0003, $0000, $0000, $0000 ; height, indent, text start x, text start y, theme
+|7E95C9| dw .data, $0000 ; pointer
 
 .data
-#_7E95CD: db $05, $04 ; set delay
-#_7E95CF: db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $D3 ; «Pocky:"W»
-#_7E95D7: db $B8, $B1, $C4, $27, $C3, $20, $C4, $B8 ; «hat's th»
-#_7E95DF: db $B5, $20, $BD, $B1, $C4, $C4, $B5, $C2 ; «e matter»
-#_7E95E7: db $3F, $2B                               ; «?"»
-#_7E95E9: db $00 ; end message
+|7E95CD| db $05, $04 ; set delay
+|7E95CF| db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $D3 ; «Pocky:"W»
+|7E95D7| db $B8, $B1, $C4, $27, $C3, $20, $C4, $B8 ; «hat's th»
+|7E95DF| db $B5, $20, $BD, $B1, $C4, $C4, $B5, $C2 ; «e matter»
+|7E95E7| db $3F, $2B                               ; «?"»
+|7E95E9| db $00 ; end message
 
 ;===================================================================================================
 
@@ -4270,27 +4270,27 @@ Message_7E95B9:
 ; Monkey:"Eeek,eeek."
 ; Pheasant:"Gobble gobble."
 Message_7E95EA:
-#_7E95EA: dw $0001, $0003, $0012, $001B ; TODO, box x position, box y position, width
-#_7E95F2: dw $0003, $0000, $0000, $0000 ; height, indent, text start x, text start y, theme
-#_7E95FA: dw .data, $0000 ; pointer
+|7E95EA| dw $0001, $0003, $0012, $001B ; TODO, box x position, box y position, width
+|7E95F2| dw $0003, $0000, $0000, $0000 ; height, indent, text start x, text start y, theme
+|7E95FA| dw .data, $0000 ; pointer
 
 .data
-#_7E95FE: db $05, $03 ; set delay
-#_7E9600: db $05, $03 ; set delay
-#_7E9602: db $DB, $BF, $B7, $3A, $20, $2B, $AD, $C5 ; «Dog: "Ru»
-#_7E960A: db $B6, $B6, $20, $C2, $C5, $B6, $B6, $2E ; «ff ruff.»
-#_7E9612: db $2B                                    ; «"»
-#_7E9613: db $02 ; new line
-#_7E9614: db $A8, $BF, $BE, $BB, $B5, $C9, $3A, $2B ; «Monkey:"»
-#_7E961C: db $DC, $B5, $B5, $BB, $2C, $B5, $B5, $B5 ; «Eeek,eee»
-#_7E9624: db $BB, $2E, $2B                          ; «k."»
-#_7E9627: db $02 ; new line
-#_7E9628: db $AB, $B8, $B5, $B1, $C3, $B1, $BE, $C4 ; «Pheasant»
-#_7E9630: db $3A, $2B, $3C, $BF, $B2, $B2, $BC, $B5 ; «:"Gobble»
-#_7E9638: db $20, $B7, $BF, $B2, $B2, $BC, $B5, $2E ; « gobble.»
-#_7E9640: db $2B                                    ; «"»
-#_7E9641: db $05, $04 ; set delay
-#_7E9643: db $00 ; end message
+|7E95FE| db $05, $03 ; set delay
+|7E9600| db $05, $03 ; set delay
+|7E9602| db $DB, $BF, $B7, $3A, $20, $2B, $AD, $C5 ; «Dog: "Ru»
+|7E960A| db $B6, $B6, $20, $C2, $C5, $B6, $B6, $2E ; «ff ruff.»
+|7E9612| db $2B                                    ; «"»
+|7E9613| db $02 ; new line
+|7E9614| db $A8, $BF, $BE, $BB, $B5, $C9, $3A, $2B ; «Monkey:"»
+|7E961C| db $DC, $B5, $B5, $BB, $2C, $B5, $B5, $B5 ; «Eeek,eee»
+|7E9624| db $BB, $2E, $2B                          ; «k."»
+|7E9627| db $02 ; new line
+|7E9628| db $AB, $B8, $B5, $B1, $C3, $B1, $BE, $C4 ; «Pheasant»
+|7E9630| db $3A, $2B, $3C, $BF, $B2, $B2, $BC, $B5 ; «:"Gobble»
+|7E9638| db $20, $B7, $BF, $B2, $B2, $BC, $B5, $2E ; « gobble.»
+|7E9640| db $2B                                    ; «"»
+|7E9641| db $05, $04 ; set delay
+|7E9643| db $00 ; end message
 
 ;===================================================================================================
 
@@ -4299,46 +4299,46 @@ Message_7E95EA:
 ;        Hey, where are you
 ;        guys going?"
 Message_7E9644:
-#_7E9644: dw $0001, $0003, $0012, $001B ; TODO, box x position, box y position, width
-#_7E964C: dw $0003, $0000, $0000, $0000 ; height, indent, text start x, text start y, theme
-#_7E9654: dw .data, $0000 ; pointer
+|7E9644| dw $0001, $0003, $0012, $001B ; TODO, box x position, box y position, width
+|7E964C| dw $0003, $0000, $0000, $0000 ; height, indent, text start x, text start y, theme
+|7E9654| dw .data, $0000 ; pointer
 
 .data
-#_7E9658: db $05, $02 ; set delay
-#_7E965A: db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $3F ; «Pocky:"?»
-#_7E9662: db $3F, $3F, $D3, $B8, $B1, $C4, $20, $B1 ; «??What a»
-#_7E966A: db $C2, $B5, $20, $C9, $BF, $C5           ; «re you»
-#_7E9670: db $02 ; new line
-#_7E9671: db $20, $20, $20, $20, $20, $20, $20, $C3 ; «       s»
-#_7E9679: db $B1, $C9, $B9, $BE, $B7, $3F, $2B      ; «aying?"»
-#_7E9680: db $02 ; new line
-#_7E9681: db $20, $20, $20, $20, $20, $20, $20, $3D ; «       H»
-#_7E9689: db $B5, $C9, $2C, $20, $C7, $B8, $B5, $C2 ; «ey, wher»
-#_7E9691: db $B5, $20, $B1, $C2, $B5, $20, $C9, $BF ; «e are yo»
-#_7E9699: db $C5                                    ; «u»
-#_7E969A: db $02 ; new line
-#_7E969B: db $20, $20, $20, $20, $20, $20, $20, $B7 ; «       g»
-#_7E96A3: db $C5, $C9, $C3, $20, $B7, $BF, $B9, $BE ; «uys goin»
-#_7E96AB: db $B7, $3F, $2B                          ; «g?"»
-#_7E96AE: db $05, $32 ; set delay
-#_7E96B0: db $05, $03 ; set delay
-#_7E96B2: db $00 ; end message
+|7E9658| db $05, $02 ; set delay
+|7E965A| db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $3F ; «Pocky:"?»
+|7E9662| db $3F, $3F, $D3, $B8, $B1, $C4, $20, $B1 ; «??What a»
+|7E966A| db $C2, $B5, $20, $C9, $BF, $C5           ; «re you»
+|7E9670| db $02 ; new line
+|7E9671| db $20, $20, $20, $20, $20, $20, $20, $C3 ; «       s»
+|7E9679| db $B1, $C9, $B9, $BE, $B7, $3F, $2B      ; «aying?"»
+|7E9680| db $02 ; new line
+|7E9681| db $20, $20, $20, $20, $20, $20, $20, $3D ; «       H»
+|7E9689| db $B5, $C9, $2C, $20, $C7, $B8, $B5, $C2 ; «ey, wher»
+|7E9691| db $B5, $20, $B1, $C2, $B5, $20, $C9, $BF ; «e are yo»
+|7E9699| db $C5                                    ; «u»
+|7E969A| db $02 ; new line
+|7E969B| db $20, $20, $20, $20, $20, $20, $20, $B7 ; «       g»
+|7E96A3| db $C5, $C9, $C3, $20, $B7, $BF, $B9, $BE ; «uys goin»
+|7E96AB| db $B7, $3F, $2B                          ; «g?"»
+|7E96AE| db $05, $32 ; set delay
+|7E96B0| db $05, $03 ; set delay
+|7E96B2| db $00 ; end message
 
 ;===================================================================================================
 
 ; Dog: "Ruff ruff."
 Message_7E96B3:
-#_7E96B3: dw $0001, $0003, $0012, $001B ; TODO, box x position, box y position, width
-#_7E96BB: dw $0003, $0000, $0000, $0000 ; height, indent, text start x, text start y, theme
-#_7E96C3: dw .data, $0000 ; pointer
+|7E96B3| dw $0001, $0003, $0012, $001B ; TODO, box x position, box y position, width
+|7E96BB| dw $0003, $0000, $0000, $0000 ; height, indent, text start x, text start y, theme
+|7E96C3| dw .data, $0000 ; pointer
 
 .data
-#_7E96C7: db $05, $04 ; set delay
-#_7E96C9: db $DB, $BF, $B7, $3A, $20, $2B, $AD, $C5 ; «Dog: "Ru»
-#_7E96D1: db $B6, $B6, $20, $C2, $C5, $B6, $B6, $2E ; «ff ruff.»
-#_7E96D9: db $2B                                    ; «"»
-#_7E96DA: db $02 ; new line
-#_7E96DB: db $00 ; end message
+|7E96C7| db $05, $04 ; set delay
+|7E96C9| db $DB, $BF, $B7, $3A, $20, $2B, $AD, $C5 ; «Dog: "Ru»
+|7E96D1| db $B6, $B6, $20, $C2, $C5, $B6, $B6, $2E ; «ff ruff.»
+|7E96D9| db $2B                                    ; «"»
+|7E96DA| db $02 ; new line
+|7E96DB| db $00 ; end message
 
 ;===================================================================================================
 
@@ -4346,28 +4346,28 @@ Message_7E96B3:
 ; Pheasant:"Gobble gobble."
 ; Pocky:"What are you doing?"
 Message_7E96DC:
-#_7E96DC: dw $0001, $0003, $0012, $001B ; TODO, box x position, box y position, width
-#_7E96E4: dw $0003, $0000, $0000, $0000 ; height, indent, text start x, text start y, theme
-#_7E96EC: dw .data, $0000 ; pointer
+|7E96DC| dw $0001, $0003, $0012, $001B ; TODO, box x position, box y position, width
+|7E96E4| dw $0003, $0000, $0000, $0000 ; height, indent, text start x, text start y, theme
+|7E96EC| dw .data, $0000 ; pointer
 
 .data
-#_7E96F0: db $A8, $BF, $BE, $BB, $B5, $C9, $3A, $2B ; «Monkey:"»
-#_7E96F8: db $DC, $B5, $B5, $BB, $2C, $20, $B5, $B5 ; «Eeek, ee»
-#_7E9700: db $B5, $BB, $2E, $2B                     ; «ek."»
-#_7E9704: db $02 ; new line
-#_7E9705: db $AB, $B8, $B5, $B1, $C3, $B1, $BE, $C4 ; «Pheasant»
-#_7E970D: db $3A, $2B, $3C, $BF, $B2, $B2, $BC, $B5 ; «:"Gobble»
-#_7E9715: db $20, $B7, $BF, $B2, $B2, $BC, $B5, $2E ; « gobble.»
-#_7E971D: db $2B                                    ; «"»
-#_7E971E: db $02 ; new line
-#_7E971F: db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $D3 ; «Pocky:"W»
-#_7E9727: db $B8, $B1, $C4, $20, $B1, $C2, $B5, $20 ; «hat are »
-#_7E972F: db $C9, $BF, $C5, $20, $B4, $BF, $B9, $BE ; «you doin»
-#_7E9737: db $B7, $3F, $2B                          ; «g?"»
-#_7E973A: db $05, $3C ; set delay
-#_7E973C: db $03 ; height, indent, text start x, text start y, theme
-#_7E973D: db $05, $06 ; set delay
-#_7E973F: db $00 ; end message
+|7E96F0| db $A8, $BF, $BE, $BB, $B5, $C9, $3A, $2B ; «Monkey:"»
+|7E96F8| db $DC, $B5, $B5, $BB, $2C, $20, $B5, $B5 ; «Eeek, ee»
+|7E9700| db $B5, $BB, $2E, $2B                     ; «ek."»
+|7E9704| db $02 ; new line
+|7E9705| db $AB, $B8, $B5, $B1, $C3, $B1, $BE, $C4 ; «Pheasant»
+|7E970D| db $3A, $2B, $3C, $BF, $B2, $B2, $BC, $B5 ; «:"Gobble»
+|7E9715| db $20, $B7, $BF, $B2, $B2, $BC, $B5, $2E ; « gobble.»
+|7E971D| db $2B                                    ; «"»
+|7E971E| db $02 ; new line
+|7E971F| db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $D3 ; «Pocky:"W»
+|7E9727| db $B8, $B1, $C4, $20, $B1, $C2, $B5, $20 ; «hat are »
+|7E972F| db $C9, $BF, $C5, $20, $B4, $BF, $B9, $BE ; «you doin»
+|7E9737| db $B7, $3F, $2B                          ; «g?"»
+|7E973A| db $05, $3C ; set delay
+|7E973C| db $03 ; height, indent, text start x, text start y, theme
+|7E973D| db $05, $06 ; set delay
+|7E973F| db $00 ; end message
 
 ;===================================================================================================
 
@@ -4376,30 +4376,30 @@ Message_7E96DC:
 ;        you?"
 ; Pocky:"I am Pocky."
 Message_7E9740:
-#_7E9740: dw $0001, $0003, $0012, $001B ; TODO, box x position, box y position, width
-#_7E9748: dw $0003, $0000, $0000, $0000 ; height, indent, text start x, text start y, theme
-#_7E9750: dw .data, $0000 ; pointer
+|7E9740| dw $0001, $0003, $0012, $001B ; TODO, box x position, box y position, width
+|7E9748| dw $0003, $0000, $0000, $0000 ; height, indent, text start x, text start y, theme
+|7E9750| dw .data, $0000 ; pointer
 
 .data
-#_7E9754: db $05, $06 ; set delay
-#_7E9756: db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $DA ; «Pocky:"C»
-#_7E975E: db $B1, $C0, $C4, $B1, $B9, $BE, $20, $AB ; «aptain P»
-#_7E9766: db $B5, $B1, $B3, $B8, $3F, $2B           ; «each?"»
-#_7E976C: db $02 ; new line
-#_7E976D: db $DA, $B1, $C0, $C4, $B1, $B9, $BE, $20 ; «Captain »
-#_7E9775: db $AB, $B5, $B1, $B3, $B8, $3A, $2B, $D3 ; «Peach:"W»
-#_7E977D: db $B8, $BF, $20, $B1, $C2, $B5           ; «ho are»
-#_7E9783: db $02 ; new line
-#_7E9784: db $05, $FF ; set delay
-#_7E9786: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7E978D: db $05, $04 ; set delay
-#_7E978F: db $C9, $BF, $C5, $3F, $2B                ; «you?"»
-#_7E9794: db $02 ; new line
-#_7E9795: db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $3E ; «Pocky:"I»
-#_7E979D: db $20, $B1, $BD, $20, $AB, $BF, $B3, $BB ; « am Pock»
-#_7E97A5: db $C9, $2E, $2B                          ; «y."»
-#_7E97A8: db $02 ; new line
-#_7E97A9: db $00 ; end message
+|7E9754| db $05, $06 ; set delay
+|7E9756| db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $DA ; «Pocky:"C»
+|7E975E| db $B1, $C0, $C4, $B1, $B9, $BE, $20, $AB ; «aptain P»
+|7E9766| db $B5, $B1, $B3, $B8, $3F, $2B           ; «each?"»
+|7E976C| db $02 ; new line
+|7E976D| db $DA, $B1, $C0, $C4, $B1, $B9, $BE, $20 ; «Captain »
+|7E9775| db $AB, $B5, $B1, $B3, $B8, $3A, $2B, $D3 ; «Peach:"W»
+|7E977D| db $B8, $BF, $20, $B1, $C2, $B5           ; «ho are»
+|7E9783| db $02 ; new line
+|7E9784| db $05, $FF ; set delay
+|7E9786| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7E978D| db $05, $04 ; set delay
+|7E978F| db $C9, $BF, $C5, $3F, $2B                ; «you?"»
+|7E9794| db $02 ; new line
+|7E9795| db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $3E ; «Pocky:"I»
+|7E979D| db $20, $B1, $BD, $20, $AB, $BF, $B3, $BB ; « am Pock»
+|7E97A5| db $C9, $2E, $2B                          ; «y."»
+|7E97A8| db $02 ; new line
+|7E97A9| db $00 ; end message
 
 ;===================================================================================================
 
@@ -4424,123 +4424,123 @@ Message_7E9740:
 ;        go see Gordon the
 ;        Dragon."
 Message_7E97AA:
-#_7E97AA: dw $0001, $0003, $0012, $001B ; TODO, box x position, box y position, width
-#_7E97B2: dw $0003, $0000, $0000, $0000 ; height, indent, text start x, text start y, theme
-#_7E97BA: dw .data, $0000 ; pointer
+|7E97AA| dw $0001, $0003, $0012, $001B ; TODO, box x position, box y position, width
+|7E97B2| dw $0003, $0000, $0000, $0000 ; height, indent, text start x, text start y, theme
+|7E97BA| dw .data, $0000 ; pointer
 
 .data
-#_7E97BE: db $05, $03 ; set delay
-#_7E97C0: db $03 ; height, indent, text start x, text start y, theme
-#_7E97C1: db $01, $00, $00 ; height, indent, text start x, text start y, theme
-#_7E97C4: db $DB, $BF, $B7, $3A, $20, $2B, $AD, $C5 ; «Dog: "Ru»
-#_7E97CC: db $B6, $B6, $20, $C2, $C5, $B6, $B6, $2E ; «ff ruff.»
-#_7E97D4: db $2B                                    ; «"»
-#_7E97D5: db $02 ; new line
-#_7E97D6: db $A8, $BF, $BE, $BB, $B5, $C9, $3A, $2B ; «Monkey:"»
-#_7E97DE: db $DC, $B5, $B5, $BB, $2C, $20, $B5, $B5 ; «Eeek, ee»
-#_7E97E6: db $B5, $BB, $2E, $2B                     ; «ek."»
-#_7E97EA: db $02 ; new line
-#_7E97EB: db $AB, $B8, $B5, $B1, $C3, $B1, $BE, $C4 ; «Pheasant»
-#_7E97F3: db $3A, $2B, $3C, $BF, $B2, $B2, $BC, $B5 ; «:"Gobble»
-#_7E97FB: db $20, $B7, $BF, $B2, $B2, $BC, $B5, $2E ; « gobble.»
-#_7E9803: db $2B                                    ; «"»
-#_7E9804: db $02 ; new line
-#_7E9805: db $05, $04 ; set delay
-#_7E9807: db $DA, $B1, $C0, $C4, $B1, $B9, $BE, $20 ; «Captain »
-#_7E980F: db $AB, $B5, $B1, $B3, $B8, $3A, $2B, $3E ; «Peach:"I»
-#_7E9817: db $20, $B1, $BD, $20, $B8, $B1, $C0, $C0 ; « am happ»
-#_7E981F: db $C9                                    ; «y»
-#_7E9820: db $02 ; new line
-#_7E9821: db $05, $FF ; set delay
-#_7E9823: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7E982A: db $05, $04 ; set delay
-#_7E982C: db $C4, $B8, $B1, $C4, $20, $B1, $BC, $BC ; «that all»
-#_7E9834: db $20, $BF, $B6, $20, $C9, $BF, $C5      ; « of you»
-#_7E983B: db $02 ; new line
-#_7E983C: db $05, $FF ; set delay
-#_7E983E: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7E9845: db $05, $04 ; set delay
-#_7E9847: db $B1, $C2, $B5, $20, $C3, $B1, $B6, $B5 ; «are safe»
-#_7E984F: db $2E, $2B                               ; «."»
-#_7E9851: db $02 ; new line
-#_7E9852: db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $AF ; «Pocky:"T»
-#_7E985A: db $B8, $B1, $C4, $27, $C3, $20, $B7, $BF ; «hat's go»
-#_7E9862: db $BF, $B4, $2E, $2B                     ; «od."»
-#_7E9866: db $02 ; new line
-#_7E9867: db $DA, $B1, $C0, $C4, $B1, $B9, $BE, $20 ; «Captain »
-#_7E986F: db $AB, $B5, $B1, $B3, $B8, $3A, $2B, $AB ; «Peach:"P»
-#_7E9877: db $BF, $B3, $BB, $C9, $2C, $20, $B8, $BF ; «ocky, ho»
-#_7E987F: db $C7                                    ; «w»
-#_7E9880: db $02 ; new line
-#_7E9881: db $05, $FF ; set delay
-#_7E9883: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7E988A: db $05, $04 ; set delay
-#_7E988C: db $B3, $B1, $BE, $20, $3E, $20, $B5, $C6 ; «can I ev»
-#_7E9894: db $B5, $C2, $20, $C4, $B8, $B1, $BE, $BB ; «er thank»
-#_7E989C: db $02 ; new line
-#_7E989D: db $05, $FF ; set delay
-#_7E989F: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7E98A6: db $05, $04 ; set delay
-#_7E98A8: db $C9, $BF, $C5, $20, $B5, $BE, $BF, $C5 ; «you enou»
-#_7E98B0: db $B7, $B8, $3F                          ; «gh?»
-#_7E98B3: db $02 ; new line
-#_7E98B4: db $05, $FF ; set delay
-#_7E98B6: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7E98BD: db $05, $04 ; set delay
-#_7E98BF: db $D8, $C3, $20, $C9, $BF, $C5, $20, $BB ; «As you k»
-#_7E98C7: db $BE, $BF, $C7, $2C                     ; «now,»
-#_7E98CB: db $02 ; new line
-#_7E98CC: db $05, $FF ; set delay
-#_7E98CE: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7E98D5: db $05, $04 ; set delay
-#_7E98D7: db $AB, $C2, $B9, $BE, $B3, $B5, $C3, $C3 ; «Princess»
-#_7E98DF: db $20, $A7, $C5, $BE, $B1, $20, $B8, $B1 ; « Luna ha»
-#_7E98E7: db $C3                                    ; «s»
-#_7E98E8: db $02 ; new line
-#_7E98E9: db $05, $FF ; set delay
-#_7E98EB: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7E98F2: db $05, $04 ; set delay
-#_7E98F4: db $B2, $B5, $B5, $BE, $20, $BB, $B9, $B4 ; «been kid»
-#_7E98FC: db $BE, $B1, $C0, $C0, $B5, $B4, $2E      ; «napped.»
-#_7E9903: db $02 ; new line
-#_7E9904: db $05, $FF ; set delay
-#_7E9906: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7E990D: db $05, $04 ; set delay
-#_7E990F: db $AE, $B8, $B5, $20, $B8, $B1, $C3, $20 ; «She has »
-#_7E9917: db $B2, $B5, $B5, $BE                     ; «been»
-#_7E991B: db $02 ; new line
-#_7E991C: db $05, $FF ; set delay
-#_7E991E: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7E9925: db $05, $04 ; set delay
-#_7E9927: db $C4, $B1, $BB, $B5, $BE, $20, $C4, $BF ; «taken to»
-#_7E992F: db $20, $DB, $B5, $BD, $BF, $BE, $27, $C3 ; « Demon's»
-#_7E9937: db $02 ; new line
-#_7E9938: db $05, $FF ; set delay
-#_7E993A: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7E9941: db $05, $04 ; set delay
-#_7E9943: db $DA, $B1, $C3, $C4, $BC, $B5, $2E, $2B ; «Castle."»
-#_7E994B: db $02 ; new line
-#_7E994C: db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $D3 ; «Pocky:"W»
-#_7E9954: db $B8, $B1, $C4, $3F, $2B                ; «hat?"»
-#_7E9959: db $02 ; new line
-#_7E995A: db $DA, $B1, $C0, $C4, $B1, $B9, $BE, $20 ; «Captain »
-#_7E9962: db $AB, $B5, $B1, $B3, $B8, $3A, $2B, $D5 ; «Peach:"Y»
-#_7E996A: db $BF, $C5, $20, $C3, $B8, $BF, $C5, $BC ; «ou shoul»
-#_7E9972: db $B4                                    ; «d»
-#_7E9973: db $02 ; new line
-#_7E9974: db $05, $FF ; set delay
-#_7E9976: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7E997D: db $05, $04 ; set delay
-#_7E997F: db $B7, $BF, $20, $C3, $B5, $B5, $20, $3C ; «go see G»
-#_7E9987: db $BF, $C2, $B4, $BF, $BE, $20, $C4, $B8 ; «ordon th»
-#_7E998F: db $B5                                    ; «e»
-#_7E9990: db $02 ; new line
-#_7E9991: db $05, $FF ; set delay
-#_7E9993: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7E999A: db $05, $04 ; set delay
-#_7E999C: db $DB, $C2, $B1, $B7, $BF, $BE, $2E, $2B ; «Dragon."»
-#_7E99A4: db $02 ; new line
-#_7E99A5: db $00 ; end message
+|7E97BE| db $05, $03 ; set delay
+|7E97C0| db $03 ; height, indent, text start x, text start y, theme
+|7E97C1| db $01, $00, $00 ; height, indent, text start x, text start y, theme
+|7E97C4| db $DB, $BF, $B7, $3A, $20, $2B, $AD, $C5 ; «Dog: "Ru»
+|7E97CC| db $B6, $B6, $20, $C2, $C5, $B6, $B6, $2E ; «ff ruff.»
+|7E97D4| db $2B                                    ; «"»
+|7E97D5| db $02 ; new line
+|7E97D6| db $A8, $BF, $BE, $BB, $B5, $C9, $3A, $2B ; «Monkey:"»
+|7E97DE| db $DC, $B5, $B5, $BB, $2C, $20, $B5, $B5 ; «Eeek, ee»
+|7E97E6| db $B5, $BB, $2E, $2B                     ; «ek."»
+|7E97EA| db $02 ; new line
+|7E97EB| db $AB, $B8, $B5, $B1, $C3, $B1, $BE, $C4 ; «Pheasant»
+|7E97F3| db $3A, $2B, $3C, $BF, $B2, $B2, $BC, $B5 ; «:"Gobble»
+|7E97FB| db $20, $B7, $BF, $B2, $B2, $BC, $B5, $2E ; « gobble.»
+|7E9803| db $2B                                    ; «"»
+|7E9804| db $02 ; new line
+|7E9805| db $05, $04 ; set delay
+|7E9807| db $DA, $B1, $C0, $C4, $B1, $B9, $BE, $20 ; «Captain »
+|7E980F| db $AB, $B5, $B1, $B3, $B8, $3A, $2B, $3E ; «Peach:"I»
+|7E9817| db $20, $B1, $BD, $20, $B8, $B1, $C0, $C0 ; « am happ»
+|7E981F| db $C9                                    ; «y»
+|7E9820| db $02 ; new line
+|7E9821| db $05, $FF ; set delay
+|7E9823| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7E982A| db $05, $04 ; set delay
+|7E982C| db $C4, $B8, $B1, $C4, $20, $B1, $BC, $BC ; «that all»
+|7E9834| db $20, $BF, $B6, $20, $C9, $BF, $C5      ; « of you»
+|7E983B| db $02 ; new line
+|7E983C| db $05, $FF ; set delay
+|7E983E| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7E9845| db $05, $04 ; set delay
+|7E9847| db $B1, $C2, $B5, $20, $C3, $B1, $B6, $B5 ; «are safe»
+|7E984F| db $2E, $2B                               ; «."»
+|7E9851| db $02 ; new line
+|7E9852| db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $AF ; «Pocky:"T»
+|7E985A| db $B8, $B1, $C4, $27, $C3, $20, $B7, $BF ; «hat's go»
+|7E9862| db $BF, $B4, $2E, $2B                     ; «od."»
+|7E9866| db $02 ; new line
+|7E9867| db $DA, $B1, $C0, $C4, $B1, $B9, $BE, $20 ; «Captain »
+|7E986F| db $AB, $B5, $B1, $B3, $B8, $3A, $2B, $AB ; «Peach:"P»
+|7E9877| db $BF, $B3, $BB, $C9, $2C, $20, $B8, $BF ; «ocky, ho»
+|7E987F| db $C7                                    ; «w»
+|7E9880| db $02 ; new line
+|7E9881| db $05, $FF ; set delay
+|7E9883| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7E988A| db $05, $04 ; set delay
+|7E988C| db $B3, $B1, $BE, $20, $3E, $20, $B5, $C6 ; «can I ev»
+|7E9894| db $B5, $C2, $20, $C4, $B8, $B1, $BE, $BB ; «er thank»
+|7E989C| db $02 ; new line
+|7E989D| db $05, $FF ; set delay
+|7E989F| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7E98A6| db $05, $04 ; set delay
+|7E98A8| db $C9, $BF, $C5, $20, $B5, $BE, $BF, $C5 ; «you enou»
+|7E98B0| db $B7, $B8, $3F                          ; «gh?»
+|7E98B3| db $02 ; new line
+|7E98B4| db $05, $FF ; set delay
+|7E98B6| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7E98BD| db $05, $04 ; set delay
+|7E98BF| db $D8, $C3, $20, $C9, $BF, $C5, $20, $BB ; «As you k»
+|7E98C7| db $BE, $BF, $C7, $2C                     ; «now,»
+|7E98CB| db $02 ; new line
+|7E98CC| db $05, $FF ; set delay
+|7E98CE| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7E98D5| db $05, $04 ; set delay
+|7E98D7| db $AB, $C2, $B9, $BE, $B3, $B5, $C3, $C3 ; «Princess»
+|7E98DF| db $20, $A7, $C5, $BE, $B1, $20, $B8, $B1 ; « Luna ha»
+|7E98E7| db $C3                                    ; «s»
+|7E98E8| db $02 ; new line
+|7E98E9| db $05, $FF ; set delay
+|7E98EB| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7E98F2| db $05, $04 ; set delay
+|7E98F4| db $B2, $B5, $B5, $BE, $20, $BB, $B9, $B4 ; «been kid»
+|7E98FC| db $BE, $B1, $C0, $C0, $B5, $B4, $2E      ; «napped.»
+|7E9903| db $02 ; new line
+|7E9904| db $05, $FF ; set delay
+|7E9906| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7E990D| db $05, $04 ; set delay
+|7E990F| db $AE, $B8, $B5, $20, $B8, $B1, $C3, $20 ; «She has »
+|7E9917| db $B2, $B5, $B5, $BE                     ; «been»
+|7E991B| db $02 ; new line
+|7E991C| db $05, $FF ; set delay
+|7E991E| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7E9925| db $05, $04 ; set delay
+|7E9927| db $C4, $B1, $BB, $B5, $BE, $20, $C4, $BF ; «taken to»
+|7E992F| db $20, $DB, $B5, $BD, $BF, $BE, $27, $C3 ; « Demon's»
+|7E9937| db $02 ; new line
+|7E9938| db $05, $FF ; set delay
+|7E993A| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7E9941| db $05, $04 ; set delay
+|7E9943| db $DA, $B1, $C3, $C4, $BC, $B5, $2E, $2B ; «Castle."»
+|7E994B| db $02 ; new line
+|7E994C| db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $D3 ; «Pocky:"W»
+|7E9954| db $B8, $B1, $C4, $3F, $2B                ; «hat?"»
+|7E9959| db $02 ; new line
+|7E995A| db $DA, $B1, $C0, $C4, $B1, $B9, $BE, $20 ; «Captain »
+|7E9962| db $AB, $B5, $B1, $B3, $B8, $3A, $2B, $D5 ; «Peach:"Y»
+|7E996A| db $BF, $C5, $20, $C3, $B8, $BF, $C5, $BC ; «ou shoul»
+|7E9972| db $B4                                    ; «d»
+|7E9973| db $02 ; new line
+|7E9974| db $05, $FF ; set delay
+|7E9976| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7E997D| db $05, $04 ; set delay
+|7E997F| db $B7, $BF, $20, $C3, $B5, $B5, $20, $3C ; «go see G»
+|7E9987| db $BF, $C2, $B4, $BF, $BE, $20, $C4, $B8 ; «ordon th»
+|7E998F| db $B5                                    ; «e»
+|7E9990| db $02 ; new line
+|7E9991| db $05, $FF ; set delay
+|7E9993| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7E999A| db $05, $04 ; set delay
+|7E999C| db $DB, $C2, $B1, $B7, $BF, $BE, $2E, $2B ; «Dragon."»
+|7E99A4| db $02 ; new line
+|7E99A5| db $00 ; end message
 
 ;===================================================================================================
 
@@ -4552,38 +4552,38 @@ Message_7E97AA:
 ;        here."
 ; Pocky:"OK."
 Message_7E99A6:
-#_7E99A6: db $AA ; height, indent, text start x, text start y, theme
-#_7E99A7: db $99 ; height, indent, text start x, text start y, theme
-#_7E99A8: db $00 ; height, indent, text start x, text start y, theme
-#_7E99A9: db $00 ; height, indent, text start x, text start y, theme
-#_7E99AA: db $DB, $BF, $B7, $3A, $20, $2B, $AD, $C5 ; «Dog: "Ru»
-#_7E99B2: db $B6, $B6, $20, $C2, $C5, $B6, $B6, $2E ; «ff ruff.»
-#_7E99BA: db $2B                                    ; «"»
-#_7E99BB: db $02 ; new line
-#_7E99BC: db $05, $3C ; set delay
-#_7E99BE: db $05, $04 ; set delay
-#_7E99C0: db $DA, $B1, $C0, $C4, $B1, $B9, $BE, $20 ; «Captain »
-#_7E99C8: db $AB, $B5, $B1, $B3, $B8, $3A, $2B, $3C ; «Peach:"G»
-#_7E99D0: db $BF, $20, $C4, $B8, $C2, $BF, $C5, $B7 ; «o throug»
-#_7E99D8: db $B8                                    ; «h»
-#_7E99D9: db $02 ; new line
-#_7E99DA: db $05, $FF ; set delay
-#_7E99DC: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7E99E3: db $05, $04 ; set delay
-#_7E99E5: db $C4, $B8, $B5, $20, $B3, $BF, $C2, $C2 ; «the corr»
-#_7E99ED: db $B9, $B4, $BF, $C2, $20, $B6, $C2, $BF ; «idor fro»
-#_7E99F5: db $BD                                    ; «m»
-#_7E99F6: db $02 ; new line
-#_7E99F7: db $05, $FF ; set delay
-#_7E99F9: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7E9A00: db $05, $04 ; set delay
-#_7E9A02: db $B8, $B5, $C2, $B5, $2E, $2B           ; «here."»
-#_7E9A08: db $02 ; new line
-#_7E9A09: db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $AA ; «Pocky:"O»
-#_7E9A11: db $A6, $2E, $2B                          ; «K."»
-#_7E9A14: db $05, $28 ; set delay
-#_7E9A16: db $05, $04 ; set delay
-#_7E9A18: db $00 ; end message
+|7E99A6| db $AA ; height, indent, text start x, text start y, theme
+|7E99A7| db $99 ; height, indent, text start x, text start y, theme
+|7E99A8| db $00 ; height, indent, text start x, text start y, theme
+|7E99A9| db $00 ; height, indent, text start x, text start y, theme
+|7E99AA| db $DB, $BF, $B7, $3A, $20, $2B, $AD, $C5 ; «Dog: "Ru»
+|7E99B2| db $B6, $B6, $20, $C2, $C5, $B6, $B6, $2E ; «ff ruff.»
+|7E99BA| db $2B                                    ; «"»
+|7E99BB| db $02 ; new line
+|7E99BC| db $05, $3C ; set delay
+|7E99BE| db $05, $04 ; set delay
+|7E99C0| db $DA, $B1, $C0, $C4, $B1, $B9, $BE, $20 ; «Captain »
+|7E99C8| db $AB, $B5, $B1, $B3, $B8, $3A, $2B, $3C ; «Peach:"G»
+|7E99D0| db $BF, $20, $C4, $B8, $C2, $BF, $C5, $B7 ; «o throug»
+|7E99D8| db $B8                                    ; «h»
+|7E99D9| db $02 ; new line
+|7E99DA| db $05, $FF ; set delay
+|7E99DC| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7E99E3| db $05, $04 ; set delay
+|7E99E5| db $C4, $B8, $B5, $20, $B3, $BF, $C2, $C2 ; «the corr»
+|7E99ED| db $B9, $B4, $BF, $C2, $20, $B6, $C2, $BF ; «idor fro»
+|7E99F5| db $BD                                    ; «m»
+|7E99F6| db $02 ; new line
+|7E99F7| db $05, $FF ; set delay
+|7E99F9| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7E9A00| db $05, $04 ; set delay
+|7E9A02| db $B8, $B5, $C2, $B5, $2E, $2B           ; «here."»
+|7E9A08| db $02 ; new line
+|7E9A09| db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $AA ; «Pocky:"O»
+|7E9A11| db $A6, $2E, $2B                          ; «K."»
+|7E9A14| db $05, $28 ; set delay
+|7E9A16| db $05, $04 ; set delay
+|7E9A18| db $00 ; end message
 
 ;===================================================================================================
 
@@ -4595,53 +4595,53 @@ Message_7E99A6:
 ;        are you?"
 ; Pocky:"I am Pocky."
 Message_7E9A19:
-#_7E9A19: dw $0001, $0003, $0012, $001B ; TODO, box x position, box y position, width
-#_7E9A21: dw $0003, $0000, $0000, $0000 ; height, indent, text start x, text start y, theme
-#_7E9A29: dw .data, $0000 ; pointer
+|7E9A19| dw $0001, $0003, $0012, $001B ; TODO, box x position, box y position, width
+|7E9A21| dw $0003, $0000, $0000, $0000 ; height, indent, text start x, text start y, theme
+|7E9A29| dw .data, $0000 ; pointer
 
 .data
-#_7E9A2D: db $05, $04 ; set delay
-#_7E9A2F: db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $3E ; «Pocky:"I»
-#_7E9A37: db $20, $B1, $BD, $20, $C2, $B5, $BC, $B9 ; « am reli»
-#_7E9A3F: db $B5, $C6, $B5, $B4, $20, $C4, $B8, $B1 ; «eved tha»
-#_7E9A47: db $C4                                    ; «t»
-#_7E9A48: db $05, $FF ; set delay
-#_7E9A4A: db $20, $20, $20, $20, $20, $20, $20, $20 ; «        »
-#_7E9A52: db $20                                    ; « »
-#_7E9A53: db $05, $04 ; set delay
-#_7E9A55: db $C9, $BF, $C5, $20, $B1, $C2, $B5, $20 ; «you are »
-#_7E9A5D: db $B6, $B9, $BE, $B5, $2E, $2B           ; «fine."»
-#_7E9A63: db $02 ; new line
-#_7E9A64: db $AB, $C2, $B9, $BE, $B3, $B5, $C3, $C3 ; «Princess»
-#_7E9A6C: db $20, $A7, $C5, $BE, $B1, $3A, $2B, $AF ; « Luna:"T»
-#_7E9A74: db $B8, $B1, $BE, $BB, $20, $C9, $BF, $C5 ; «hank you»
-#_7E9A7C: db $2C                                    ; «,»
-#_7E9A7D: db $02 ; new line
-#_7E9A7E: db $05, $FF ; set delay
-#_7E9A80: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7E9A87: db $05, $04 ; set delay
-#_7E9A89: db $C9, $BF, $C5, $20, $B8, $B1, $C6, $B5 ; «you have»
-#_7E9A91: db $20, $C3, $B1, $C6, $B5, $B4, $20, $BD ; « saved m»
-#_7E9A99: db $B5, $2E                               ; «e.»
-#_7E9A9B: db $02 ; new line
-#_7E9A9C: db $05, $FF ; set delay
-#_7E9A9E: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7E9AA5: db $05, $04 ; set delay
-#_7E9AA7: db $3E, $20, $B1, $BD, $20, $A7, $C5, $BE ; «I am Lun»
-#_7E9AAF: db $B1, $2C, $20, $B1, $BE, $B4, $20, $C7 ; «a, and w»
-#_7E9AB7: db $B8, $BF                               ; «ho»
-#_7E9AB9: db $02 ; new line
-#_7E9ABA: db $05, $FF ; set delay
-#_7E9ABC: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7E9AC3: db $05, $04 ; set delay
-#_7E9AC5: db $B1, $C2, $B5, $20, $C9, $BF, $C5, $3F ; «are you?»
-#_7E9ACD: db $2B                                    ; «"»
-#_7E9ACE: db $02 ; new line
-#_7E9ACF: db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $3E ; «Pocky:"I»
-#_7E9AD7: db $20, $B1, $BD, $20, $AB, $BF, $B3, $BB ; « am Pock»
-#_7E9ADF: db $C9, $2E, $2B                          ; «y."»
-#_7E9AE2: db $02 ; new line
-#_7E9AE3: db $00 ; end message
+|7E9A2D| db $05, $04 ; set delay
+|7E9A2F| db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $3E ; «Pocky:"I»
+|7E9A37| db $20, $B1, $BD, $20, $C2, $B5, $BC, $B9 ; « am reli»
+|7E9A3F| db $B5, $C6, $B5, $B4, $20, $C4, $B8, $B1 ; «eved tha»
+|7E9A47| db $C4                                    ; «t»
+|7E9A48| db $05, $FF ; set delay
+|7E9A4A| db $20, $20, $20, $20, $20, $20, $20, $20 ; «        »
+|7E9A52| db $20                                    ; « »
+|7E9A53| db $05, $04 ; set delay
+|7E9A55| db $C9, $BF, $C5, $20, $B1, $C2, $B5, $20 ; «you are »
+|7E9A5D| db $B6, $B9, $BE, $B5, $2E, $2B           ; «fine."»
+|7E9A63| db $02 ; new line
+|7E9A64| db $AB, $C2, $B9, $BE, $B3, $B5, $C3, $C3 ; «Princess»
+|7E9A6C| db $20, $A7, $C5, $BE, $B1, $3A, $2B, $AF ; « Luna:"T»
+|7E9A74| db $B8, $B1, $BE, $BB, $20, $C9, $BF, $C5 ; «hank you»
+|7E9A7C| db $2C                                    ; «,»
+|7E9A7D| db $02 ; new line
+|7E9A7E| db $05, $FF ; set delay
+|7E9A80| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7E9A87| db $05, $04 ; set delay
+|7E9A89| db $C9, $BF, $C5, $20, $B8, $B1, $C6, $B5 ; «you have»
+|7E9A91| db $20, $C3, $B1, $C6, $B5, $B4, $20, $BD ; « saved m»
+|7E9A99| db $B5, $2E                               ; «e.»
+|7E9A9B| db $02 ; new line
+|7E9A9C| db $05, $FF ; set delay
+|7E9A9E| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7E9AA5| db $05, $04 ; set delay
+|7E9AA7| db $3E, $20, $B1, $BD, $20, $A7, $C5, $BE ; «I am Lun»
+|7E9AAF| db $B1, $2C, $20, $B1, $BE, $B4, $20, $C7 ; «a, and w»
+|7E9AB7| db $B8, $BF                               ; «ho»
+|7E9AB9| db $02 ; new line
+|7E9ABA| db $05, $FF ; set delay
+|7E9ABC| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7E9AC3| db $05, $04 ; set delay
+|7E9AC5| db $B1, $C2, $B5, $20, $C9, $BF, $C5, $3F ; «are you?»
+|7E9ACD| db $2B                                    ; «"»
+|7E9ACE| db $02 ; new line
+|7E9ACF| db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $3E ; «Pocky:"I»
+|7E9AD7| db $20, $B1, $BD, $20, $AB, $BF, $B3, $BB ; « am Pock»
+|7E9ADF| db $C9, $2E, $2B                          ; «y."»
+|7E9AE2| db $02 ; new line
+|7E9AE3| db $00 ; end message
 
 ;===================================================================================================
 
@@ -4651,29 +4651,29 @@ Message_7E9A19:
 ; here."
 ; Pocky:"Impy!!!"
 Message_7E9AE4:
-#_7E9AE4: db $E8 ; height, indent, text start x, text start y, theme
-#_7E9AE5: db $9A ; height, indent, text start x, text start y, theme
-#_7E9AE6: db $00 ; height, indent, text start x, text start y, theme
-#_7E9AE7: db $00 ; height, indent, text start x, text start y, theme
-#_7E9AE8: db $05, $28 ; set delay
-#_7E9AEA: db $05, $04 ; set delay
-#_7E9AEC: db $3E, $BD, $C0, $C9, $3A, $20, $2B, $3E ; «Impy: "I»
-#_7E9AF4: db $20, $BB, $BE, $B5, $C7, $20, $C4, $B8 ; « knew th»
-#_7E9AFC: db $B1, $C4, $20, $C9, $BF, $C5           ; «at you»
-#_7E9B02: db $02 ; new line
-#_7E9B03: db $05, $FF ; set delay
-#_7E9B05: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7E9B0C: db $05, $04 ; set delay
-#_7E9B0E: db $C7, $BF, $C5, $BC, $B4, $20, $B3, $BF ; «would co»
-#_7E9B16: db $BD, $B5, $20, $B8, $B5, $C2, $B5, $2E ; «me here.»
-#_7E9B1E: db $2B                                    ; «"»
-#_7E9B1F: db $02 ; new line
-#_7E9B20: db $05, $3C ; set delay
-#_7E9B22: db $05, $04 ; set delay
-#_7E9B24: db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $3E ; «Pocky:"I»
-#_7E9B2C: db $BD, $C0, $C9, $21, $21, $21, $2B      ; «mpy!!!"»
-#_7E9B33: db $02 ; new line
-#_7E9B34: db $00 ; end message
+|7E9AE4| db $E8 ; height, indent, text start x, text start y, theme
+|7E9AE5| db $9A ; height, indent, text start x, text start y, theme
+|7E9AE6| db $00 ; height, indent, text start x, text start y, theme
+|7E9AE7| db $00 ; height, indent, text start x, text start y, theme
+|7E9AE8| db $05, $28 ; set delay
+|7E9AEA| db $05, $04 ; set delay
+|7E9AEC| db $3E, $BD, $C0, $C9, $3A, $20, $2B, $3E ; «Impy: "I»
+|7E9AF4| db $20, $BB, $BE, $B5, $C7, $20, $C4, $B8 ; « knew th»
+|7E9AFC| db $B1, $C4, $20, $C9, $BF, $C5           ; «at you»
+|7E9B02| db $02 ; new line
+|7E9B03| db $05, $FF ; set delay
+|7E9B05| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7E9B0C| db $05, $04 ; set delay
+|7E9B0E| db $C7, $BF, $C5, $BC, $B4, $20, $B3, $BF ; «would co»
+|7E9B16| db $BD, $B5, $20, $B8, $B5, $C2, $B5, $2E ; «me here.»
+|7E9B1E| db $2B                                    ; «"»
+|7E9B1F| db $02 ; new line
+|7E9B20| db $05, $3C ; set delay
+|7E9B22| db $05, $04 ; set delay
+|7E9B24| db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $3E ; «Pocky:"I»
+|7E9B2C| db $BD, $C0, $C9, $21, $21, $21, $2B      ; «mpy!!!"»
+|7E9B33| db $02 ; new line
+|7E9B34| db $00 ; end message
 
 ;===================================================================================================
 
@@ -4684,34 +4684,34 @@ Message_7E9AE4:
 ;  Princess       Lu
 ; na with me."
 Message_7E9B35:
-#_7E9B35: db $39 ; height, indent, text start x, text start y, theme
-#_7E9B36: db $9B ; height, indent, text start x, text start y, theme
-#_7E9B37: db $00 ; height, indent, text start x, text start y, theme
-#_7E9B38: db $00 ; height, indent, text start x, text start y, theme
-#_7E9B39: db $3E, $BD, $C0, $C9, $3A, $20, $2B, $3E ; «Impy: "I»
-#_7E9B41: db $20, $C7, $B9, $BC, $BC, $20, $C4, $B1 ; « will ta»
-#_7E9B49: db $BB, $B5, $20, $B3, $B1, $C2, $B5, $20 ; «ke care »
-#_7E9B51: db $BF, $B6                               ; «of»
-#_7E9B53: db $02 ; new line
-#_7E9B54: db $05, $FF ; set delay
-#_7E9B56: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7E9B5D: db $05, $04 ; set delay
-#_7E9B5F: db $C9, $BF, $C5, $20, $BC, $B1, $C4, $B5 ; «you late»
-#_7E9B67: db $C2, $2E                               ; «r.»
-#_7E9B69: db $02 ; new line
-#_7E9B6A: db $05, $FF ; set delay
-#_7E9B6C: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7E9B73: db $05, $04 ; set delay
-#_7E9B75: db $3E, $20, $B1, $BD, $20, $C4, $B1, $BB ; «I am tak»
-#_7E9B7D: db $B9, $BE, $B7, $20, $AB, $C2, $B9, $BE ; «ing Prin»
-#_7E9B85: db $B3, $B5, $C3, $C3                     ; «cess»
-#_7E9B89: db $05, $FF ; set delay
-#_7E9B8B: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7E9B92: db $05, $04 ; set delay
-#_7E9B94: db $A7, $C5, $BE, $B1, $20, $C7, $B9, $C4 ; «Luna wit»
-#_7E9B9C: db $B8, $20, $BD, $B5, $2E, $2B           ; «h me."»
-#_7E9BA2: db $02 ; new line
-#_7E9BA3: db $00 ; end message
+|7E9B35| db $39 ; height, indent, text start x, text start y, theme
+|7E9B36| db $9B ; height, indent, text start x, text start y, theme
+|7E9B37| db $00 ; height, indent, text start x, text start y, theme
+|7E9B38| db $00 ; height, indent, text start x, text start y, theme
+|7E9B39| db $3E, $BD, $C0, $C9, $3A, $20, $2B, $3E ; «Impy: "I»
+|7E9B41| db $20, $C7, $B9, $BC, $BC, $20, $C4, $B1 ; « will ta»
+|7E9B49| db $BB, $B5, $20, $B3, $B1, $C2, $B5, $20 ; «ke care »
+|7E9B51| db $BF, $B6                               ; «of»
+|7E9B53| db $02 ; new line
+|7E9B54| db $05, $FF ; set delay
+|7E9B56| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7E9B5D| db $05, $04 ; set delay
+|7E9B5F| db $C9, $BF, $C5, $20, $BC, $B1, $C4, $B5 ; «you late»
+|7E9B67| db $C2, $2E                               ; «r.»
+|7E9B69| db $02 ; new line
+|7E9B6A| db $05, $FF ; set delay
+|7E9B6C| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7E9B73| db $05, $04 ; set delay
+|7E9B75| db $3E, $20, $B1, $BD, $20, $C4, $B1, $BB ; «I am tak»
+|7E9B7D| db $B9, $BE, $B7, $20, $AB, $C2, $B9, $BE ; «ing Prin»
+|7E9B85| db $B3, $B5, $C3, $C3                     ; «cess»
+|7E9B89| db $05, $FF ; set delay
+|7E9B8B| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7E9B92| db $05, $04 ; set delay
+|7E9B94| db $A7, $C5, $BE, $B1, $20, $C7, $B9, $C4 ; «Luna wit»
+|7E9B9C| db $B8, $20, $BD, $B5, $2E, $2B           ; «h me."»
+|7E9BA2| db $02 ; new line
+|7E9BA3| db $00 ; end message
 
 ;===================================================================================================
 
@@ -4719,20 +4719,20 @@ Message_7E9B35:
 ; k!!!"
 ; Pocky:"Wait!!"
 Message_7E9BA4:
-#_7E9BA4: db $A8 ; height, indent, text start x, text start y, theme
-#_7E9BA5: db $9B ; height, indent, text start x, text start y, theme
-#_7E9BA6: db $00 ; height, indent, text start x, text start y, theme
-#_7E9BA7: db $00 ; height, indent, text start x, text start y, theme
-#_7E9BA8: db $AB, $C2, $B9, $BE, $B3, $B5, $C3, $C3 ; «Princess»
-#_7E9BB0: db $20, $A7, $C5, $BE, $B1, $3A, $2B, $DC ; « Luna:"E»
-#_7E9BB8: db $B5, $B5, $BB, $21, $21, $21, $2B      ; «eek!!!"»
-#_7E9BBF: db $02 ; new line
-#_7E9BC0: db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $D3 ; «Pocky:"W»
-#_7E9BC8: db $B1, $B9, $C4, $21, $21, $2B           ; «ait!!"»
-#_7E9BCE: db $02 ; new line
-#_7E9BCF: db $05, $28 ; set delay
-#_7E9BD1: db $05, $00 ; set delay
-#_7E9BD3: db $00 ; end message
+|7E9BA4| db $A8 ; height, indent, text start x, text start y, theme
+|7E9BA5| db $9B ; height, indent, text start x, text start y, theme
+|7E9BA6| db $00 ; height, indent, text start x, text start y, theme
+|7E9BA7| db $00 ; height, indent, text start x, text start y, theme
+|7E9BA8| db $AB, $C2, $B9, $BE, $B3, $B5, $C3, $C3 ; «Princess»
+|7E9BB0| db $20, $A7, $C5, $BE, $B1, $3A, $2B, $DC ; « Luna:"E»
+|7E9BB8| db $B5, $B5, $BB, $21, $21, $21, $2B      ; «eek!!!"»
+|7E9BBF| db $02 ; new line
+|7E9BC0| db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $D3 ; «Pocky:"W»
+|7E9BC8| db $B1, $B9, $C4, $21, $21, $2B           ; «ait!!"»
+|7E9BCE| db $02 ; new line
+|7E9BCF| db $05, $28 ; set delay
+|7E9BD1| db $05, $00 ; set delay
+|7E9BD3| db $00 ; end message
 
 ;===================================================================================================
 
@@ -4754,112 +4754,112 @@ Message_7E9BA4:
 ; Mad Dog:"Be careful, and
 ;        have a safe trip."
 Message_7E9BD4:
-#_7E9BD4: dw $0001, $0003, $0012, $001B ; TODO, box x position, box y position, width
-#_7E9BDC: dw $0003, $0000, $0000, $0000 ; height, indent, text start x, text start y, theme
-#_7E9BE4: dw .data, $0000 ; pointer
+|7E9BD4| dw $0001, $0003, $0012, $001B ; TODO, box x position, box y position, width
+|7E9BDC| dw $0003, $0000, $0000, $0000 ; height, indent, text start x, text start y, theme
+|7E9BE4| dw .data, $0000 ; pointer
 
 .data
-#_7E9BE8: db $05, $04 ; set delay
-#_7E9BEA: db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $3E ; «Pocky:"I»
-#_7E9BF2: db $C4, $20, $B8, $B1, $C3, $20, $B2, $B5 ; «t has be»
-#_7E9BFA: db $B3, $BF, $BD, $B5, $20, $B3, $BF, $BC ; «come col»
-#_7E9C02: db $B4                                    ; «d»
-#_7E9C03: db $02 ; new line
-#_7E9C04: db $05, $FF ; set delay
-#_7E9C06: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7E9C0D: db $05, $04 ; set delay
-#_7E9C0F: db $B1, $BC, $BC, $20, $BF, $B6, $20, $B1 ; «all of a»
-#_7E9C17: db $20, $C3, $C5, $B4, $B4, $B5, $BE, $2E ; « sudden.»
-#_7E9C1F: db $2B                                    ; «"»
-#_7E9C20: db $02 ; new line
-#_7E9C21: db $A8, $B1, $B4, $20, $DB, $BF, $B7, $3A ; «Mad Dog:»
-#_7E9C29: db $2B, $D3, $B5, $20, $C7, $B9, $BC, $BC ; «"We will»
-#_7E9C31: db $20, $BE, $BF, $C4, $20, $B2, $B5      ; « not be»
-#_7E9C38: db $02 ; new line
-#_7E9C39: db $05, $FF ; set delay
-#_7E9C3B: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7E9C42: db $05, $04 ; set delay
-#_7E9C44: db $B1, $B2, $BC, $B5, $20, $C4, $BF, $20 ; «able to »
-#_7E9C4C: db $C3, $B5, $B5, $20, $3C, $BF, $C2, $B4 ; «see Gord»
-#_7E9C54: db $BF, $BE                               ; «on»
-#_7E9C56: db $02 ; new line
-#_7E9C57: db $05, $FF ; set delay
-#_7E9C59: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7E9C60: db $05, $04 ; set delay
-#_7E9C62: db $C4, $B8, $B5, $20, $DB, $C2, $B1, $B7 ; «the Drag»
-#_7E9C6A: db $BF, $BE, $2C, $20, $C5, $BE, $C4, $B9 ; «on, unti»
-#_7E9C72: db $BC                                    ; «l»
-#_7E9C73: db $02 ; new line
-#_7E9C74: db $05, $FF ; set delay
-#_7E9C76: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7E9C7D: db $05, $04 ; set delay
-#_7E9C7F: db $C7, $B5, $20, $B7, $B5, $C4, $20, $C4 ; «we get t»
-#_7E9C87: db $B8, $C2, $BF, $C5, $B7, $B8           ; «hrough»
-#_7E9C8D: db $02 ; new line
-#_7E9C8E: db $05, $FF ; set delay
-#_7E9C90: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7E9C97: db $05, $04 ; set delay
-#_7E9C99: db $C4, $B8, $B9, $C3, $20, $C6, $B1, $BC ; «this val»
-#_7E9CA1: db $BC, $B5, $C9, $2E                     ; «ley.»
-#_7E9CA5: db $02 ; new line
-#_7E9CA6: db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $D3 ; «Pocky:"W»
-#_7E9CAE: db $B8, $B1, $C4, $27, $C3, $20, $C4, $B8 ; «hat's th»
-#_7E9CB6: db $B5, $20, $BD, $B1, $C4, $C4, $B5, $C2 ; «e matter»
-#_7E9CBE: db $2C                                    ; «,»
-#_7E9CBF: db $02 ; new line
-#_7E9CC0: db $05, $FF ; set delay
-#_7E9CC2: db $20, $20, $20, $20, $20, $20           ; «      »
-#_7E9CC8: db $05, $04 ; set delay
-#_7E9CCA: db $B4, $BF, $BE, $27, $C4, $20, $C9, $BF ; «don't yo»
-#_7E9CD2: db $C5, $20, $B6, $B5, $B5, $BC, $20, $C7 ; «u feel w»
-#_7E9CDA: db $B5, $BC, $BC, $3F, $2B, $A8, $B1, $B4 ; «ell?"Mad»
-#_7E9CE2: db $20, $DB, $BF, $B7, $3A, $2B, $AB, $BF ; « Dog:"Po»
-#_7E9CEA: db $B3, $BB, $C9, $2C, $3E, $27, $BD, $20 ; «cky,I'm »
-#_7E9CF2: db $C3, $BF, $C2, $C2, $C9                ; «sorry»
-#_7E9CF7: db $02 ; new line
-#_7E9CF8: db $05, $FF ; set delay
-#_7E9CFA: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7E9D01: db $05, $04 ; set delay
-#_7E9D03: db $B2, $C5, $C4, $20, $C4, $C2, $B1, $C6 ; «but trav»
-#_7E9D0B: db $B5, $BC, $B9, $BE, $B7, $20, $B1, $BE ; «eling an»
-#_7E9D13: db $C9                                    ; «y»
-#_7E9D14: db $02 ; new line
-#_7E9D15: db $05, $FF ; set delay
-#_7E9D17: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7E9D1E: db $05, $04 ; set delay
-#_7E9D20: db $B6, $C5, $C2, $C4, $B8, $B5, $C2, $20 ; «further »
-#_7E9D28: db $C4, $B8, $B1, $BE, $20, $C4, $B8, $B9 ; «than thi»
-#_7E9D30: db $C3, $20, $B9, $C3                     ; «s is»
-#_7E9D34: db $05, $FF ; set delay
-#_7E9D36: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7E9D3D: db $05, $04 ; set delay
-#_7E9D3F: db $C4, $BF, $BF, $20, $BD, $C5, $B3, $B8 ; «too much»
-#_7E9D47: db $20, $B6, $BF, $C2, $20, $BD, $B5, $2E ; « for me.»
-#_7E9D4F: db $2B                                    ; «"»
-#_7E9D50: db $02 ; new line
-#_7E9D51: db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $AF ; «Pocky:"T»
-#_7E9D59: db $B8, $B1, $BE, $BB, $C3, $20, $B6, $BF ; «hanks fo»
-#_7E9D61: db $C2, $20, $C4, $B1, $BB, $B9, $BE, $B7 ; «r taking»
-#_7E9D69: db $20, $BD, $B5                          ; « me»
-#_7E9D6C: db $05, $FF ; set delay
-#_7E9D6E: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7E9D75: db $05, $04 ; set delay
-#_7E9D77: db $C4, $B8, $B9, $C3, $20, $B6, $B1, $C2 ; «this far»
-#_7E9D7F: db $2E, $2B                               ; «."»
-#_7E9D81: db $02 ; new line
-#_7E9D82: db $A8, $B1, $B4, $20, $DB, $BF, $B7, $3A ; «Mad Dog:»
-#_7E9D8A: db $2B, $D9, $B5, $20, $B3, $B1, $C2, $B5 ; «"Be care»
-#_7E9D92: db $B6, $C5, $BC, $2C, $20, $B1, $BE, $B4 ; «ful, and»
-#_7E9D9A: db $02 ; new line
-#_7E9D9B: db $05, $FF ; set delay
-#_7E9D9D: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7E9DA4: db $05, $04 ; set delay
-#_7E9DA6: db $B8, $B1, $C6, $B5, $20, $B1, $20, $C3 ; «have a s»
-#_7E9DAE: db $B1, $B6, $B5, $20, $C4, $C2, $B9, $C0 ; «afe trip»
-#_7E9DB6: db $2E, $2B                               ; «."»
-#_7E9DB8: db $05, $28 ; set delay
-#_7E9DBA: db $05, $04 ; set delay
-#_7E9DBC: db $00 ; end message
+|7E9BE8| db $05, $04 ; set delay
+|7E9BEA| db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $3E ; «Pocky:"I»
+|7E9BF2| db $C4, $20, $B8, $B1, $C3, $20, $B2, $B5 ; «t has be»
+|7E9BFA| db $B3, $BF, $BD, $B5, $20, $B3, $BF, $BC ; «come col»
+|7E9C02| db $B4                                    ; «d»
+|7E9C03| db $02 ; new line
+|7E9C04| db $05, $FF ; set delay
+|7E9C06| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7E9C0D| db $05, $04 ; set delay
+|7E9C0F| db $B1, $BC, $BC, $20, $BF, $B6, $20, $B1 ; «all of a»
+|7E9C17| db $20, $C3, $C5, $B4, $B4, $B5, $BE, $2E ; « sudden.»
+|7E9C1F| db $2B                                    ; «"»
+|7E9C20| db $02 ; new line
+|7E9C21| db $A8, $B1, $B4, $20, $DB, $BF, $B7, $3A ; «Mad Dog:»
+|7E9C29| db $2B, $D3, $B5, $20, $C7, $B9, $BC, $BC ; «"We will»
+|7E9C31| db $20, $BE, $BF, $C4, $20, $B2, $B5      ; « not be»
+|7E9C38| db $02 ; new line
+|7E9C39| db $05, $FF ; set delay
+|7E9C3B| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7E9C42| db $05, $04 ; set delay
+|7E9C44| db $B1, $B2, $BC, $B5, $20, $C4, $BF, $20 ; «able to »
+|7E9C4C| db $C3, $B5, $B5, $20, $3C, $BF, $C2, $B4 ; «see Gord»
+|7E9C54| db $BF, $BE                               ; «on»
+|7E9C56| db $02 ; new line
+|7E9C57| db $05, $FF ; set delay
+|7E9C59| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7E9C60| db $05, $04 ; set delay
+|7E9C62| db $C4, $B8, $B5, $20, $DB, $C2, $B1, $B7 ; «the Drag»
+|7E9C6A| db $BF, $BE, $2C, $20, $C5, $BE, $C4, $B9 ; «on, unti»
+|7E9C72| db $BC                                    ; «l»
+|7E9C73| db $02 ; new line
+|7E9C74| db $05, $FF ; set delay
+|7E9C76| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7E9C7D| db $05, $04 ; set delay
+|7E9C7F| db $C7, $B5, $20, $B7, $B5, $C4, $20, $C4 ; «we get t»
+|7E9C87| db $B8, $C2, $BF, $C5, $B7, $B8           ; «hrough»
+|7E9C8D| db $02 ; new line
+|7E9C8E| db $05, $FF ; set delay
+|7E9C90| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7E9C97| db $05, $04 ; set delay
+|7E9C99| db $C4, $B8, $B9, $C3, $20, $C6, $B1, $BC ; «this val»
+|7E9CA1| db $BC, $B5, $C9, $2E                     ; «ley.»
+|7E9CA5| db $02 ; new line
+|7E9CA6| db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $D3 ; «Pocky:"W»
+|7E9CAE| db $B8, $B1, $C4, $27, $C3, $20, $C4, $B8 ; «hat's th»
+|7E9CB6| db $B5, $20, $BD, $B1, $C4, $C4, $B5, $C2 ; «e matter»
+|7E9CBE| db $2C                                    ; «,»
+|7E9CBF| db $02 ; new line
+|7E9CC0| db $05, $FF ; set delay
+|7E9CC2| db $20, $20, $20, $20, $20, $20           ; «      »
+|7E9CC8| db $05, $04 ; set delay
+|7E9CCA| db $B4, $BF, $BE, $27, $C4, $20, $C9, $BF ; «don't yo»
+|7E9CD2| db $C5, $20, $B6, $B5, $B5, $BC, $20, $C7 ; «u feel w»
+|7E9CDA| db $B5, $BC, $BC, $3F, $2B, $A8, $B1, $B4 ; «ell?"Mad»
+|7E9CE2| db $20, $DB, $BF, $B7, $3A, $2B, $AB, $BF ; « Dog:"Po»
+|7E9CEA| db $B3, $BB, $C9, $2C, $3E, $27, $BD, $20 ; «cky,I'm »
+|7E9CF2| db $C3, $BF, $C2, $C2, $C9                ; «sorry»
+|7E9CF7| db $02 ; new line
+|7E9CF8| db $05, $FF ; set delay
+|7E9CFA| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7E9D01| db $05, $04 ; set delay
+|7E9D03| db $B2, $C5, $C4, $20, $C4, $C2, $B1, $C6 ; «but trav»
+|7E9D0B| db $B5, $BC, $B9, $BE, $B7, $20, $B1, $BE ; «eling an»
+|7E9D13| db $C9                                    ; «y»
+|7E9D14| db $02 ; new line
+|7E9D15| db $05, $FF ; set delay
+|7E9D17| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7E9D1E| db $05, $04 ; set delay
+|7E9D20| db $B6, $C5, $C2, $C4, $B8, $B5, $C2, $20 ; «further »
+|7E9D28| db $C4, $B8, $B1, $BE, $20, $C4, $B8, $B9 ; «than thi»
+|7E9D30| db $C3, $20, $B9, $C3                     ; «s is»
+|7E9D34| db $05, $FF ; set delay
+|7E9D36| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7E9D3D| db $05, $04 ; set delay
+|7E9D3F| db $C4, $BF, $BF, $20, $BD, $C5, $B3, $B8 ; «too much»
+|7E9D47| db $20, $B6, $BF, $C2, $20, $BD, $B5, $2E ; « for me.»
+|7E9D4F| db $2B                                    ; «"»
+|7E9D50| db $02 ; new line
+|7E9D51| db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $AF ; «Pocky:"T»
+|7E9D59| db $B8, $B1, $BE, $BB, $C3, $20, $B6, $BF ; «hanks fo»
+|7E9D61| db $C2, $20, $C4, $B1, $BB, $B9, $BE, $B7 ; «r taking»
+|7E9D69| db $20, $BD, $B5                          ; « me»
+|7E9D6C| db $05, $FF ; set delay
+|7E9D6E| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7E9D75| db $05, $04 ; set delay
+|7E9D77| db $C4, $B8, $B9, $C3, $20, $B6, $B1, $C2 ; «this far»
+|7E9D7F| db $2E, $2B                               ; «."»
+|7E9D81| db $02 ; new line
+|7E9D82| db $A8, $B1, $B4, $20, $DB, $BF, $B7, $3A ; «Mad Dog:»
+|7E9D8A| db $2B, $D9, $B5, $20, $B3, $B1, $C2, $B5 ; «"Be care»
+|7E9D92| db $B6, $C5, $BC, $2C, $20, $B1, $BE, $B4 ; «ful, and»
+|7E9D9A| db $02 ; new line
+|7E9D9B| db $05, $FF ; set delay
+|7E9D9D| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7E9DA4| db $05, $04 ; set delay
+|7E9DA6| db $B8, $B1, $C6, $B5, $20, $B1, $20, $C3 ; «have a s»
+|7E9DAE| db $B1, $B6, $B5, $20, $C4, $C2, $B9, $C0 ; «afe trip»
+|7E9DB6| db $2E, $2B                               ; «."»
+|7E9DB8| db $05, $28 ; set delay
+|7E9DBA| db $05, $04 ; set delay
+|7E9DBC| db $00 ; end message
 
 ;===================================================================================================
 
@@ -4874,65 +4874,65 @@ Message_7E9BD4:
 ;        called Demon Island.
 ; "
 Message_7E9DBD:
-#_7E9DBD: dw $0001, $0003, $0012, $001B ; TODO, box x position, box y position, width
-#_7E9DC5: dw $0003, $0000, $0000, $0000 ; height, indent, text start x, text start y, theme
-#_7E9DCD: dw .data, $0000 ; pointer
+|7E9DBD| dw $0001, $0003, $0012, $001B ; TODO, box x position, box y position, width
+|7E9DC5| dw $0003, $0000, $0000, $0000 ; height, indent, text start x, text start y, theme
+|7E9DCD| dw .data, $0000 ; pointer
 
 .data
-#_7E9DD1: db $05, $04 ; set delay
-#_7E9DD3: db $DA, $B1, $C0, $C4, $B1, $B9, $BE, $20 ; «Captain »
-#_7E9DDB: db $AB, $B5, $B1, $B3, $B8, $3A, $2B, $3C ; «Peach:"G»
-#_7E9DE3: db $C2, $B5, $B1, $C4, $20, $BA, $BF, $B2 ; «reat job»
-#_7E9DEB: db $02 ; new line
-#_7E9DEC: db $05, $FF ; set delay
-#_7E9DEE: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7E9DF5: db $05, $04 ; set delay
-#_7E9DF7: db $AB, $BF, $B3, $BB, $C9, $2E, $2B      ; «Pocky."»
-#_7E9DFE: db $02 ; new line
-#_7E9DFF: db $05, $14 ; set delay
-#_7E9E01: db $05, $04 ; set delay
-#_7E9E03: db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $3C ; «Pocky:"G»
-#_7E9E0B: db $BF, $C2, $B4, $BF, $BE, $20, $C4, $B8 ; «ordon th»
-#_7E9E13: db $B5, $20, $DB, $C2, $B1, $B7, $BF, $BE ; «e Dragon»
-#_7E9E1B: db $02 ; new line
-#_7E9E1C: db $05, $FF ; set delay
-#_7E9E1E: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7E9E25: db $05, $04 ; set delay
-#_7E9E27: db $B9, $C3, $20, $C5, $C0, $20, $B1, $B8 ; «is up ah»
-#_7E9E2F: db $B5, $B1, $B4, $2C, $20, $B9, $C3, $BE ; «ead, isn»
-#_7E9E37: db $27, $C4                               ; «'t»
-#_7E9E39: db $02 ; new line
-#_7E9E3A: db $05, $FF ; set delay
-#_7E9E3C: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7E9E43: db $05, $04 ; set delay
-#_7E9E45: db $B8, $B5, $3F, $2B                     ; «he?"»
-#_7E9E49: db $02 ; new line
-#_7E9E4A: db $05, $14 ; set delay
-#_7E9E4C: db $05, $04 ; set delay
-#_7E9E4E: db $DA, $B1, $C0, $C4, $B1, $B9, $BE, $20 ; «Captain »
-#_7E9E56: db $AB, $B5, $B1, $B3, $B8, $3A, $2B, $D5 ; «Peach:"Y»
-#_7E9E5E: db $B5, $C3, $2C, $20, $B2, $C5, $C4, $20 ; «es, but »
-#_7E9E66: db $C5, $C0                               ; «up»
-#_7E9E68: db $02 ; new line
-#_7E9E69: db $05, $FF ; set delay
-#_7E9E6B: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7E9E72: db $05, $04 ; set delay
-#_7E9E74: db $B1, $B8, $B5, $B1, $B4, $20, $B9, $C3 ; «ahead is»
-#_7E9E7C: db $20, $B1, $20, $C0, $BC, $B1, $B3, $B5 ; « a place»
-#_7E9E84: db $02 ; new line
-#_7E9E85: db $05, $FF ; set delay
-#_7E9E87: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7E9E8E: db $05, $04 ; set delay
-#_7E9E90: db $C7, $B8, $B9, $B3, $B8, $20, $C5, $C3 ; «which us»
-#_7E9E98: db $B5, $B4, $20, $C4, $BF, $20, $B2, $B5 ; «ed to be»
-#_7E9EA0: db $02 ; new line
-#_7E9EA1: db $05, $FF ; set delay
-#_7E9EA3: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7E9EAA: db $05, $04 ; set delay
-#_7E9EAC: db $B3, $B1, $BC, $BC, $B5, $B4, $20, $DB ; «called D»
-#_7E9EB4: db $B5, $BD, $BF, $BE, $20, $3E, $C3, $BC ; «emon Isl»
-#_7E9EBC: db $B1, $BE, $B4, $2E, $2B                ; «and."»
-#_7E9EC1: db $00 ; end message
+|7E9DD1| db $05, $04 ; set delay
+|7E9DD3| db $DA, $B1, $C0, $C4, $B1, $B9, $BE, $20 ; «Captain »
+|7E9DDB| db $AB, $B5, $B1, $B3, $B8, $3A, $2B, $3C ; «Peach:"G»
+|7E9DE3| db $C2, $B5, $B1, $C4, $20, $BA, $BF, $B2 ; «reat job»
+|7E9DEB| db $02 ; new line
+|7E9DEC| db $05, $FF ; set delay
+|7E9DEE| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7E9DF5| db $05, $04 ; set delay
+|7E9DF7| db $AB, $BF, $B3, $BB, $C9, $2E, $2B      ; «Pocky."»
+|7E9DFE| db $02 ; new line
+|7E9DFF| db $05, $14 ; set delay
+|7E9E01| db $05, $04 ; set delay
+|7E9E03| db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $3C ; «Pocky:"G»
+|7E9E0B| db $BF, $C2, $B4, $BF, $BE, $20, $C4, $B8 ; «ordon th»
+|7E9E13| db $B5, $20, $DB, $C2, $B1, $B7, $BF, $BE ; «e Dragon»
+|7E9E1B| db $02 ; new line
+|7E9E1C| db $05, $FF ; set delay
+|7E9E1E| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7E9E25| db $05, $04 ; set delay
+|7E9E27| db $B9, $C3, $20, $C5, $C0, $20, $B1, $B8 ; «is up ah»
+|7E9E2F| db $B5, $B1, $B4, $2C, $20, $B9, $C3, $BE ; «ead, isn»
+|7E9E37| db $27, $C4                               ; «'t»
+|7E9E39| db $02 ; new line
+|7E9E3A| db $05, $FF ; set delay
+|7E9E3C| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7E9E43| db $05, $04 ; set delay
+|7E9E45| db $B8, $B5, $3F, $2B                     ; «he?"»
+|7E9E49| db $02 ; new line
+|7E9E4A| db $05, $14 ; set delay
+|7E9E4C| db $05, $04 ; set delay
+|7E9E4E| db $DA, $B1, $C0, $C4, $B1, $B9, $BE, $20 ; «Captain »
+|7E9E56| db $AB, $B5, $B1, $B3, $B8, $3A, $2B, $D5 ; «Peach:"Y»
+|7E9E5E| db $B5, $C3, $2C, $20, $B2, $C5, $C4, $20 ; «es, but »
+|7E9E66| db $C5, $C0                               ; «up»
+|7E9E68| db $02 ; new line
+|7E9E69| db $05, $FF ; set delay
+|7E9E6B| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7E9E72| db $05, $04 ; set delay
+|7E9E74| db $B1, $B8, $B5, $B1, $B4, $20, $B9, $C3 ; «ahead is»
+|7E9E7C| db $20, $B1, $20, $C0, $BC, $B1, $B3, $B5 ; « a place»
+|7E9E84| db $02 ; new line
+|7E9E85| db $05, $FF ; set delay
+|7E9E87| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7E9E8E| db $05, $04 ; set delay
+|7E9E90| db $C7, $B8, $B9, $B3, $B8, $20, $C5, $C3 ; «which us»
+|7E9E98| db $B5, $B4, $20, $C4, $BF, $20, $B2, $B5 ; «ed to be»
+|7E9EA0| db $02 ; new line
+|7E9EA1| db $05, $FF ; set delay
+|7E9EA3| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7E9EAA| db $05, $04 ; set delay
+|7E9EAC| db $B3, $B1, $BC, $BC, $B5, $B4, $20, $DB ; «called D»
+|7E9EB4| db $B5, $BD, $BF, $BE, $20, $3E, $C3, $BC ; «emon Isl»
+|7E9EBC| db $B1, $BE, $B4, $2E, $2B                ; «and."»
+|7E9EC1| db $00 ; end message
 
 ;===================================================================================================
 ; TODO reformat for correct length
@@ -4974,132 +4974,132 @@ Message_7E9DBD:
 ; t.
 ;        Good luck."
 Message_7E9EC2:
-#_7E9EC2: dw .data, $0000 ; pointer
+|7E9EC2| dw .data, $0000 ; pointer
 
 .data
-#_7E9EC6: db $05, $04 ; set delay
-#_7E9EC8: db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $DB ; «Pocky:"D»
-#_7E9ED0: db $B5, $BD, $BF, $BE, $20, $3E, $C3, $BC ; «emon Isl»
-#_7E9ED8: db $B1, $BE, $B4, $3F, $2B                ; «and?"»
-#_7E9EDD: db $02 ; new line
-#_7E9EDE: db $DA, $B1, $C0, $C4, $B1, $B9, $BE, $20 ; «Captain »
-#_7E9EE6: db $AB, $B5, $B1, $B3, $B8, $3A, $2B, $D8 ; «Peach:"A»
-#_7E9EEE: db $B6, $C4, $B5, $C2, $20, $3E           ; «fter I»
-#_7E9EF4: db $02 ; new line
-#_7E9EF5: db $05, $FF ; set delay
-#_7E9EF7: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7E9EFE: db $05, $04 ; set delay
-#_7E9F00: db $B4, $B5, $B6, $B5, $B1, $C4, $B5, $B4 ; «defeated»
-#_7E9F08: db $20, $C4, $B8, $B5, $20, $B4, $B5, $BD ; « the dem»
-#_7E9F10: db $BF, $BE, $2C                          ; «on,»
-#_7E9F13: db $02 ; new line
-#_7E9F14: db $05, $FF ; set delay
-#_7E9F16: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7E9F1D: db $05, $04 ; set delay
-#_7E9F1F: db $B9, $C4, $20, $C3, $B5, $B5, $BD, $C3 ; «it seems»
-#_7E9F27: db $20, $C4, $B8, $B1, $C4, $20, $C4, $B8 ; « that th»
-#_7E9F2F: db $B5                                    ; «e»
-#_7E9F30: db $02 ; new line
-#_7E9F31: db $05, $FF ; set delay
-#_7E9F33: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7E9F3A: db $05, $04 ; set delay
-#_7E9F3C: db $B9, $C3, $BC, $B1, $BE, $B4, $20, $B9 ; «island i»
-#_7E9F44: db $C4, $C3, $B5, $BC, $B6, $20, $BD, $BF ; «tself mo»
-#_7E9F4C: db $C6, $B5, $B4                          ; «ved»
-#_7E9F4F: db $02 ; new line
-#_7E9F50: db $05, $FF ; set delay
-#_7E9F52: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7E9F59: db $05, $04 ; set delay
-#_7E9F5B: db $C4, $BF, $20, $C4, $B8, $B1, $C4, $20 ; «to that »
-#_7E9F63: db $C0, $BC, $B1, $B3, $B5, $20, $C5, $C0 ; «place up»
-#_7E9F6B: db $02 ; new line
-#_7E9F6C: db $05, $FF ; set delay
-#_7E9F6E: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7E9F75: db $05, $04 ; set delay
-#_7E9F77: db $B1, $B8, $B5, $B1, $B4, $2E, $2B      ; «ahead."»
-#_7E9F7E: db $02 ; new line
-#_7E9F7F: db $05, $14 ; set delay
-#_7E9F81: db $05, $04 ; set delay
-#_7E9F83: db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $AF ; «Pocky:"T»
-#_7E9F8B: db $B8, $B5, $C2, $B5, $20, $B1, $C2, $B5 ; «here are»
-#_7E9F93: db $BE, $27, $C4, $20, $B1, $BE, $C9      ; «n't any»
-#_7E9F9A: db $02 ; new line
-#_7E9F9B: db $05, $FF ; set delay
-#_7E9F9D: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7E9FA4: db $05, $04 ; set delay
-#_7E9FA6: db $BD, $BF, $C2, $B5, $20, $B4, $B5, $BD ; «more dem»
-#_7E9FAE: db $BF, $BE, $C3, $20, $BC, $B5, $B6, $C4 ; «ons left»
-#_7E9FB6: db $20, $BF, $BE                          ; « on»
-#_7E9FB9: db $02 ; new line
-#_7E9FBA: db $05, $FF ; set delay
-#_7E9FBC: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7E9FC3: db $05, $04 ; set delay
-#_7E9FC5: db $C4, $B8, $B5, $20, $B9, $C3, $BC, $B1 ; «the isla»
-#_7E9FCD: db $BE, $B4, $20, $B1, $C2, $B5           ; «nd are»
-#_7E9FD3: db $02 ; new line
-#_7E9FD4: db $05, $FF ; set delay
-#_7E9FD6: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7E9FDD: db $05, $04 ; set delay
-#_7E9FDF: db $C4, $B8, $B5, $C2, $B5, $3F, $2B      ; «there?"»
-#_7E9FE6: db $02 ; new line
-#_7E9FE7: db $DA, $B1, $C0, $C4, $B1, $B9, $BE, $20 ; «Captain »
-#_7E9FEF: db $AB, $B5, $B1, $B3, $B8, $3A, $2B, $A9 ; «Peach:"N»
-#_7E9FF7: db $BF, $2C, $20, $B2, $C5, $C4, $20, $C4 ; «o, but t»
-#_7E9FFF: db $B8, $B5                               ; «he»
-#_7EA001: db $02 ; new line
-#_7EA002: db $05, $FF ; set delay
-#_7EA004: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7EA00B: db $05, $04 ; set delay
-#_7EA00D: db $B9, $C3, $BC, $B1, $BE, $B4, $20, $B9 ; «island i»
-#_7EA015: db $C3, $20, $B3, $BF, $C6, $B5, $C2, $B5 ; «s covere»
-#_7EA01D: db $B4                                    ; «d»
-#_7EA01E: db $02 ; new line
-#_7EA01F: db $05, $FF ; set delay
-#_7EA021: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7EA028: db $05, $04 ; set delay
-#_7EA02A: db $C7, $B9, $C4, $B8, $20, $BC, $B1, $C6 ; «with lav»
-#_7EA032: db $B1, $2E, $2B                          ; «a."»
-#_7EA035: db $02 ; new line
-#_7EA036: db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $3C ; «Pocky:"G»
-#_7EA03E: db $C2, $B5, $B1, $C4, $2C, $20, $B1, $B6 ; «reat, af»
-#_7EA046: db $C4, $B5, $C2, $20, $C3, $BE, $BF, $C7 ; «ter snow»
-#_7EA04E: db $2C                                    ; «,»
-#_7EA04F: db $02 ; new line
-#_7EA050: db $05, $FF ; set delay
-#_7EA052: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7EA059: db $05, $04 ; set delay
-#_7EA05B: db $B9, $C4, $C3, $20, $B7, $BF, $B9, $BE ; «its goin»
-#_7EA063: db $B7, $20, $C4, $BF, $20, $B2, $B5      ; «g to be»
-#_7EA06A: db $02 ; new line
-#_7EA06B: db $05, $FF ; set delay
-#_7EA06D: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7EA074: db $05, $04 ; set delay
-#_7EA076: db $BC, $B1, $C6, $B1, $21, $20, $3E, $C4 ; «lava! It»
-#_7EA07E: db $27, $C3, $20, $BF, $BB, $B1, $C9      ; «'s okay»
-#_7EA085: db $05, $FF ; set delay
-#_7EA087: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7EA08E: db $05, $04 ; set delay
-#_7EA090: db $3E, $20, $B1, $BD, $20, $C2, $B5, $B1 ; «I am rea»
-#_7EA098: db $B4, $C9, $2E, $2B                     ; «dy."»
-#_7EA09C: db $02 ; new line
-#_7EA09D: db $DA, $B1, $C0, $C4, $B1, $B9, $BE, $20 ; «Captain »
-#_7EA0A5: db $AB, $B5, $B1, $B3, $B8, $3A, $2B, $3E ; «Peach:"I»
-#_7EA0AD: db $20, $B1, $BD, $20, $B7, $BC, $B1, $B4 ; « am glad»
-#_7EA0B5: db $02 ; new line
-#_7EA0B6: db $05, $FF ; set delay
-#_7EA0B8: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7EA0BF: db $05, $04 ; set delay
-#_7EA0C1: db $C4, $BF, $20, $B8, $B5, $B1, $C2, $20 ; «to hear »
-#_7EA0C9: db $C4, $B8, $B1, $C4, $2E                ; «that.»
-#_7EA0CE: db $02 ; new line
-#_7EA0CF: db $05, $FF ; set delay
-#_7EA0D1: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7EA0D8: db $05, $04 ; set delay
-#_7EA0DA: db $3C, $BF, $BF, $B4, $20, $BC, $C5, $B3 ; «Good luc»
-#_7EA0E2: db $BB, $2E, $2B                          ; «k."»
-#_7EA0E5: db $05, $28 ; set delay
-#_7EA0E7: db $05, $04 ; set delay
-#_7EA0E9: db $00 ; end message
+|7E9EC6| db $05, $04 ; set delay
+|7E9EC8| db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $DB ; «Pocky:"D»
+|7E9ED0| db $B5, $BD, $BF, $BE, $20, $3E, $C3, $BC ; «emon Isl»
+|7E9ED8| db $B1, $BE, $B4, $3F, $2B                ; «and?"»
+|7E9EDD| db $02 ; new line
+|7E9EDE| db $DA, $B1, $C0, $C4, $B1, $B9, $BE, $20 ; «Captain »
+|7E9EE6| db $AB, $B5, $B1, $B3, $B8, $3A, $2B, $D8 ; «Peach:"A»
+|7E9EEE| db $B6, $C4, $B5, $C2, $20, $3E           ; «fter I»
+|7E9EF4| db $02 ; new line
+|7E9EF5| db $05, $FF ; set delay
+|7E9EF7| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7E9EFE| db $05, $04 ; set delay
+|7E9F00| db $B4, $B5, $B6, $B5, $B1, $C4, $B5, $B4 ; «defeated»
+|7E9F08| db $20, $C4, $B8, $B5, $20, $B4, $B5, $BD ; « the dem»
+|7E9F10| db $BF, $BE, $2C                          ; «on,»
+|7E9F13| db $02 ; new line
+|7E9F14| db $05, $FF ; set delay
+|7E9F16| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7E9F1D| db $05, $04 ; set delay
+|7E9F1F| db $B9, $C4, $20, $C3, $B5, $B5, $BD, $C3 ; «it seems»
+|7E9F27| db $20, $C4, $B8, $B1, $C4, $20, $C4, $B8 ; « that th»
+|7E9F2F| db $B5                                    ; «e»
+|7E9F30| db $02 ; new line
+|7E9F31| db $05, $FF ; set delay
+|7E9F33| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7E9F3A| db $05, $04 ; set delay
+|7E9F3C| db $B9, $C3, $BC, $B1, $BE, $B4, $20, $B9 ; «island i»
+|7E9F44| db $C4, $C3, $B5, $BC, $B6, $20, $BD, $BF ; «tself mo»
+|7E9F4C| db $C6, $B5, $B4                          ; «ved»
+|7E9F4F| db $02 ; new line
+|7E9F50| db $05, $FF ; set delay
+|7E9F52| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7E9F59| db $05, $04 ; set delay
+|7E9F5B| db $C4, $BF, $20, $C4, $B8, $B1, $C4, $20 ; «to that »
+|7E9F63| db $C0, $BC, $B1, $B3, $B5, $20, $C5, $C0 ; «place up»
+|7E9F6B| db $02 ; new line
+|7E9F6C| db $05, $FF ; set delay
+|7E9F6E| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7E9F75| db $05, $04 ; set delay
+|7E9F77| db $B1, $B8, $B5, $B1, $B4, $2E, $2B      ; «ahead."»
+|7E9F7E| db $02 ; new line
+|7E9F7F| db $05, $14 ; set delay
+|7E9F81| db $05, $04 ; set delay
+|7E9F83| db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $AF ; «Pocky:"T»
+|7E9F8B| db $B8, $B5, $C2, $B5, $20, $B1, $C2, $B5 ; «here are»
+|7E9F93| db $BE, $27, $C4, $20, $B1, $BE, $C9      ; «n't any»
+|7E9F9A| db $02 ; new line
+|7E9F9B| db $05, $FF ; set delay
+|7E9F9D| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7E9FA4| db $05, $04 ; set delay
+|7E9FA6| db $BD, $BF, $C2, $B5, $20, $B4, $B5, $BD ; «more dem»
+|7E9FAE| db $BF, $BE, $C3, $20, $BC, $B5, $B6, $C4 ; «ons left»
+|7E9FB6| db $20, $BF, $BE                          ; « on»
+|7E9FB9| db $02 ; new line
+|7E9FBA| db $05, $FF ; set delay
+|7E9FBC| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7E9FC3| db $05, $04 ; set delay
+|7E9FC5| db $C4, $B8, $B5, $20, $B9, $C3, $BC, $B1 ; «the isla»
+|7E9FCD| db $BE, $B4, $20, $B1, $C2, $B5           ; «nd are»
+|7E9FD3| db $02 ; new line
+|7E9FD4| db $05, $FF ; set delay
+|7E9FD6| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7E9FDD| db $05, $04 ; set delay
+|7E9FDF| db $C4, $B8, $B5, $C2, $B5, $3F, $2B      ; «there?"»
+|7E9FE6| db $02 ; new line
+|7E9FE7| db $DA, $B1, $C0, $C4, $B1, $B9, $BE, $20 ; «Captain »
+|7E9FEF| db $AB, $B5, $B1, $B3, $B8, $3A, $2B, $A9 ; «Peach:"N»
+|7E9FF7| db $BF, $2C, $20, $B2, $C5, $C4, $20, $C4 ; «o, but t»
+|7E9FFF| db $B8, $B5                               ; «he»
+|7EA001| db $02 ; new line
+|7EA002| db $05, $FF ; set delay
+|7EA004| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7EA00B| db $05, $04 ; set delay
+|7EA00D| db $B9, $C3, $BC, $B1, $BE, $B4, $20, $B9 ; «island i»
+|7EA015| db $C3, $20, $B3, $BF, $C6, $B5, $C2, $B5 ; «s covere»
+|7EA01D| db $B4                                    ; «d»
+|7EA01E| db $02 ; new line
+|7EA01F| db $05, $FF ; set delay
+|7EA021| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7EA028| db $05, $04 ; set delay
+|7EA02A| db $C7, $B9, $C4, $B8, $20, $BC, $B1, $C6 ; «with lav»
+|7EA032| db $B1, $2E, $2B                          ; «a."»
+|7EA035| db $02 ; new line
+|7EA036| db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $3C ; «Pocky:"G»
+|7EA03E| db $C2, $B5, $B1, $C4, $2C, $20, $B1, $B6 ; «reat, af»
+|7EA046| db $C4, $B5, $C2, $20, $C3, $BE, $BF, $C7 ; «ter snow»
+|7EA04E| db $2C                                    ; «,»
+|7EA04F| db $02 ; new line
+|7EA050| db $05, $FF ; set delay
+|7EA052| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7EA059| db $05, $04 ; set delay
+|7EA05B| db $B9, $C4, $C3, $20, $B7, $BF, $B9, $BE ; «its goin»
+|7EA063| db $B7, $20, $C4, $BF, $20, $B2, $B5      ; «g to be»
+|7EA06A| db $02 ; new line
+|7EA06B| db $05, $FF ; set delay
+|7EA06D| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7EA074| db $05, $04 ; set delay
+|7EA076| db $BC, $B1, $C6, $B1, $21, $20, $3E, $C4 ; «lava! It»
+|7EA07E| db $27, $C3, $20, $BF, $BB, $B1, $C9      ; «'s okay»
+|7EA085| db $05, $FF ; set delay
+|7EA087| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7EA08E| db $05, $04 ; set delay
+|7EA090| db $3E, $20, $B1, $BD, $20, $C2, $B5, $B1 ; «I am rea»
+|7EA098| db $B4, $C9, $2E, $2B                     ; «dy."»
+|7EA09C| db $02 ; new line
+|7EA09D| db $DA, $B1, $C0, $C4, $B1, $B9, $BE, $20 ; «Captain »
+|7EA0A5| db $AB, $B5, $B1, $B3, $B8, $3A, $2B, $3E ; «Peach:"I»
+|7EA0AD| db $20, $B1, $BD, $20, $B7, $BC, $B1, $B4 ; « am glad»
+|7EA0B5| db $02 ; new line
+|7EA0B6| db $05, $FF ; set delay
+|7EA0B8| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7EA0BF| db $05, $04 ; set delay
+|7EA0C1| db $C4, $BF, $20, $B8, $B5, $B1, $C2, $20 ; «to hear »
+|7EA0C9| db $C4, $B8, $B1, $C4, $2E                ; «that.»
+|7EA0CE| db $02 ; new line
+|7EA0CF| db $05, $FF ; set delay
+|7EA0D1| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7EA0D8| db $05, $04 ; set delay
+|7EA0DA| db $3C, $BF, $BF, $B4, $20, $BC, $C5, $B3 ; «Good luc»
+|7EA0E2| db $BB, $2E, $2B                          ; «k."»
+|7EA0E5| db $05, $28 ; set delay
+|7EA0E7| db $05, $04 ; set delay
+|7EA0E9| db $00 ; end message
 
 ;===================================================================================================
 
@@ -5124,124 +5124,124 @@ Message_7E9EC2:
 ;        right away."
 ; Pocky:"Let's go!"
 Message_7EA0EA:
-#_7EA0EA: dw $0001, $0003, $0012, $001B ; TODO, box x position, box y position, width
-#_7EA0F2: dw $0003, $0000, $0000, $0000 ; height, indent, text start x, text start y, theme
-#_7EA0FA: dw .data, $0000 ; pointer
+|7EA0EA| dw $0001, $0003, $0012, $001B ; TODO, box x position, box y position, width
+|7EA0F2| dw $0003, $0000, $0000, $0000 ; height, indent, text start x, text start y, theme
+|7EA0FA| dw .data, $0000 ; pointer
 
 .data
-#_7EA0FE: db $05, $3C ; set delay
-#_7EA100: db $05, $04 ; set delay
-#_7EA102: db $3C, $BF, $C2, $B4, $BF, $BE, $3A, $2B ; «Gordon:"»
-#_7EA10A: db $D5, $BF, $C5, $20, $B6, $B9, $BE, $B1 ; «You fina»
-#_7EA112: db $BC, $BC, $C9, $20, $BD, $B1, $B4, $B5 ; «lly made»
-#_7EA11A: db $20, $B9, $C4                          ; « it»
-#_7EA11D: db $05, $FF ; set delay
-#_7EA11F: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7EA126: db $05, $04 ; set delay
-#_7EA128: db $B8, $B5, $C2, $B5, $2E, $2B           ; «here."»
-#_7EA12E: db $02 ; new line
-#_7EA12F: db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $3E ; «Pocky:"I»
-#_7EA137: db $20, $B8, $B1, $C6, $B5, $20, $C3, $BF ; « have so»
-#_7EA13F: db $BD, $B5, $C4, $B8, $B9, $BE, $B7, $20 ; «mething »
-#_7EA147: db $C4, $BF                               ; «to»
-#_7EA149: db $02 ; new line
-#_7EA14A: db $05, $FF ; set delay
-#_7EA14C: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7EA153: db $05, $04 ; set delay
-#_7EA155: db $B1, $C3, $BB, $2E, $2B                ; «ask."»
-#_7EA15A: db $02 ; new line
-#_7EA15B: db $05, $14 ; set delay
-#_7EA15D: db $05, $04 ; set delay
-#_7EA15F: db $3C, $BF, $C2, $B4, $BF, $BE, $3A, $2B ; «Gordon:"»
-#_7EA167: db $3E, $20, $BB, $BE, $BF, $C7, $2C, $20 ; «I know, »
-#_7EA16F: db $B9, $C4, $27, $C3, $20, $B1, $B2, $BF ; «it's abo»
-#_7EA177: db $C5, $C4                               ; «ut»
-#_7EA179: db $02 ; new line
-#_7EA17A: db $05, $FF ; set delay
-#_7EA17C: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7EA183: db $05, $04 ; set delay
-#_7EA185: db $AB, $C2, $B9, $BE, $B3, $B5, $C3, $C3 ; «Princess»
-#_7EA18D: db $20, $A7, $C5, $BE, $B1, $20, $B9, $C3 ; « Luna is»
-#_7EA195: db $BE, $27, $C4                          ; «n't»
-#_7EA198: db $02 ; new line
-#_7EA199: db $05, $FF ; set delay
-#_7EA19B: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7EA1A2: db $05, $04 ; set delay
-#_7EA1A4: db $B9, $C4, $3F, $2B                     ; «it?"»
-#_7EA1A8: db $02 ; new line
-#_7EA1A9: db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $D5 ; «Pocky:"Y»
-#_7EA1B1: db $B5, $C3, $20, $B9, $C4, $20, $B9, $C3 ; «es it is»
-#_7EA1B9: db $2C, $20, $C7, $B8, $B5, $C2, $B5, $20 ; «, where »
-#_7EA1C1: db $B9, $C3                               ; «is»
-#_7EA1C3: db $02 ; new line
-#_7EA1C4: db $05, $FF ; set delay
-#_7EA1C6: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7EA1CD: db $05, $04 ; set delay
-#_7EA1CF: db $C3, $B8, $B5, $3F, $2B                ; «she?"»
-#_7EA1D4: db $02 ; new line
-#_7EA1D5: db $05, $14 ; set delay
-#_7EA1D7: db $05, $04 ; set delay
-#_7EA1D9: db $3C, $BF, $C2, $B4, $BF, $BE, $3A, $2B ; «Gordon:"»
-#_7EA1E1: db $AE, $B8, $B5, $20, $B9, $C3, $20, $B9 ; «She is i»
-#_7EA1E9: db $BD, $C0, $C2, $B9, $C3, $BF, $BE, $B5 ; «mprisone»
-#_7EA1F1: db $B4                                    ; «d»
-#_7EA1F2: db $02 ; new line
-#_7EA1F3: db $05, $FF ; set delay
-#_7EA1F5: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7EA1FC: db $05, $04 ; set delay
-#_7EA1FE: db $B9, $BE, $20, $C4, $B8, $B5, $20, $DB ; «in the D»
-#_7EA206: db $B5, $BD, $BF, $BE                     ; «emon»
-#_7EA20A: db $02 ; new line
-#_7EA20B: db $05, $FF ; set delay
-#_7EA20D: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7EA214: db $05, $04 ; set delay
-#_7EA216: db $DA, $B1, $C3, $C4, $BC, $B5, $2E, $2B ; «Castle."»
-#_7EA21E: db $02 ; new line
-#_7EA21F: db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $3D ; «Pocky:"H»
-#_7EA227: db $BF, $C7, $20, $B3, $B1, $BE, $20, $3E ; «ow can I»
-#_7EA22F: db $20, $B7, $B5, $C4                     ; « get»
-#_7EA233: db $02 ; new line
-#_7EA234: db $05, $FF ; set delay
-#_7EA236: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7EA23D: db $05, $04 ; set delay
-#_7EA23F: db $C4, $B8, $B5, $C2, $B5, $3F, $2B      ; «there?"»
-#_7EA246: db $02 ; new line
-#_7EA247: db $05, $14 ; set delay
-#_7EA249: db $05, $04 ; set delay
-#_7EA24B: db $3C, $BF, $C2, $B4, $BF, $BE, $3A, $2B ; «Gordon:"»
-#_7EA253: db $AF, $B8, $B5, $20, $DB, $B5, $BD, $BF ; «The Demo»
-#_7EA25B: db $BE, $20, $DA, $B1, $C3, $C4, $BC, $B5 ; «n Castle»
-#_7EA263: db $20, $B9, $C3                          ; « is»
-#_7EA266: db $05, $FF ; set delay
-#_7EA268: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7EA26F: db $05, $04 ; set delay
-#_7EA271: db $B6, $BC, $BF, $B1, $C4, $B9, $BE, $B7 ; «floating»
-#_7EA279: db $20, $BF, $BE, $20, $C4, $B8, $B5, $20 ; « on the »
-#_7EA281: db $C3, $B5, $B1, $2E                     ; «sea.»
-#_7EA285: db $05, $FF ; set delay
-#_7EA287: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7EA28E: db $05, $04 ; set delay
-#_7EA290: db $3E, $20, $C7, $B9, $BC, $BC, $20, $C4 ; «I will t»
-#_7EA298: db $B1, $BB, $B5, $20, $C9, $BF, $C5      ; «ake you»
-#_7EA29F: db $02 ; new line
-#_7EA2A0: db $05, $FF ; set delay
-#_7EA2A2: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7EA2A9: db $05, $04 ; set delay
-#_7EA2AB: db $C4, $B8, $B5, $C2, $B5, $2C, $20, $BC ; «there, l»
-#_7EA2B3: db $B5, $C4, $27, $C3, $20, $BC, $B5, $B1 ; «et's lea»
-#_7EA2BB: db $C6, $B5                               ; «ve»
-#_7EA2BD: db $02 ; new line
-#_7EA2BE: db $05, $FF ; set delay
-#_7EA2C0: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7EA2C7: db $05, $04 ; set delay
-#_7EA2C9: db $C2, $B9, $B7, $B8, $C4, $20, $B1, $C7 ; «right aw»
-#_7EA2D1: db $B1, $C9, $2E, $2B                     ; «ay."»
-#_7EA2D5: db $02 ; new line
-#_7EA2D6: db $05, $14 ; set delay
-#_7EA2D8: db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $A7 ; «Pocky:"L»
-#_7EA2E0: db $B5, $C4, $27, $C3, $20, $B7, $BF, $21 ; «et's go!»
-#_7EA2E8: db $2B                                    ; «"»
-#_7EA2E9: db $00 ; end message
+|7EA0FE| db $05, $3C ; set delay
+|7EA100| db $05, $04 ; set delay
+|7EA102| db $3C, $BF, $C2, $B4, $BF, $BE, $3A, $2B ; «Gordon:"»
+|7EA10A| db $D5, $BF, $C5, $20, $B6, $B9, $BE, $B1 ; «You fina»
+|7EA112| db $BC, $BC, $C9, $20, $BD, $B1, $B4, $B5 ; «lly made»
+|7EA11A| db $20, $B9, $C4                          ; « it»
+|7EA11D| db $05, $FF ; set delay
+|7EA11F| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7EA126| db $05, $04 ; set delay
+|7EA128| db $B8, $B5, $C2, $B5, $2E, $2B           ; «here."»
+|7EA12E| db $02 ; new line
+|7EA12F| db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $3E ; «Pocky:"I»
+|7EA137| db $20, $B8, $B1, $C6, $B5, $20, $C3, $BF ; « have so»
+|7EA13F| db $BD, $B5, $C4, $B8, $B9, $BE, $B7, $20 ; «mething »
+|7EA147| db $C4, $BF                               ; «to»
+|7EA149| db $02 ; new line
+|7EA14A| db $05, $FF ; set delay
+|7EA14C| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7EA153| db $05, $04 ; set delay
+|7EA155| db $B1, $C3, $BB, $2E, $2B                ; «ask."»
+|7EA15A| db $02 ; new line
+|7EA15B| db $05, $14 ; set delay
+|7EA15D| db $05, $04 ; set delay
+|7EA15F| db $3C, $BF, $C2, $B4, $BF, $BE, $3A, $2B ; «Gordon:"»
+|7EA167| db $3E, $20, $BB, $BE, $BF, $C7, $2C, $20 ; «I know, »
+|7EA16F| db $B9, $C4, $27, $C3, $20, $B1, $B2, $BF ; «it's abo»
+|7EA177| db $C5, $C4                               ; «ut»
+|7EA179| db $02 ; new line
+|7EA17A| db $05, $FF ; set delay
+|7EA17C| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7EA183| db $05, $04 ; set delay
+|7EA185| db $AB, $C2, $B9, $BE, $B3, $B5, $C3, $C3 ; «Princess»
+|7EA18D| db $20, $A7, $C5, $BE, $B1, $20, $B9, $C3 ; « Luna is»
+|7EA195| db $BE, $27, $C4                          ; «n't»
+|7EA198| db $02 ; new line
+|7EA199| db $05, $FF ; set delay
+|7EA19B| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7EA1A2| db $05, $04 ; set delay
+|7EA1A4| db $B9, $C4, $3F, $2B                     ; «it?"»
+|7EA1A8| db $02 ; new line
+|7EA1A9| db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $D5 ; «Pocky:"Y»
+|7EA1B1| db $B5, $C3, $20, $B9, $C4, $20, $B9, $C3 ; «es it is»
+|7EA1B9| db $2C, $20, $C7, $B8, $B5, $C2, $B5, $20 ; «, where »
+|7EA1C1| db $B9, $C3                               ; «is»
+|7EA1C3| db $02 ; new line
+|7EA1C4| db $05, $FF ; set delay
+|7EA1C6| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7EA1CD| db $05, $04 ; set delay
+|7EA1CF| db $C3, $B8, $B5, $3F, $2B                ; «she?"»
+|7EA1D4| db $02 ; new line
+|7EA1D5| db $05, $14 ; set delay
+|7EA1D7| db $05, $04 ; set delay
+|7EA1D9| db $3C, $BF, $C2, $B4, $BF, $BE, $3A, $2B ; «Gordon:"»
+|7EA1E1| db $AE, $B8, $B5, $20, $B9, $C3, $20, $B9 ; «She is i»
+|7EA1E9| db $BD, $C0, $C2, $B9, $C3, $BF, $BE, $B5 ; «mprisone»
+|7EA1F1| db $B4                                    ; «d»
+|7EA1F2| db $02 ; new line
+|7EA1F3| db $05, $FF ; set delay
+|7EA1F5| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7EA1FC| db $05, $04 ; set delay
+|7EA1FE| db $B9, $BE, $20, $C4, $B8, $B5, $20, $DB ; «in the D»
+|7EA206| db $B5, $BD, $BF, $BE                     ; «emon»
+|7EA20A| db $02 ; new line
+|7EA20B| db $05, $FF ; set delay
+|7EA20D| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7EA214| db $05, $04 ; set delay
+|7EA216| db $DA, $B1, $C3, $C4, $BC, $B5, $2E, $2B ; «Castle."»
+|7EA21E| db $02 ; new line
+|7EA21F| db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $3D ; «Pocky:"H»
+|7EA227| db $BF, $C7, $20, $B3, $B1, $BE, $20, $3E ; «ow can I»
+|7EA22F| db $20, $B7, $B5, $C4                     ; « get»
+|7EA233| db $02 ; new line
+|7EA234| db $05, $FF ; set delay
+|7EA236| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7EA23D| db $05, $04 ; set delay
+|7EA23F| db $C4, $B8, $B5, $C2, $B5, $3F, $2B      ; «there?"»
+|7EA246| db $02 ; new line
+|7EA247| db $05, $14 ; set delay
+|7EA249| db $05, $04 ; set delay
+|7EA24B| db $3C, $BF, $C2, $B4, $BF, $BE, $3A, $2B ; «Gordon:"»
+|7EA253| db $AF, $B8, $B5, $20, $DB, $B5, $BD, $BF ; «The Demo»
+|7EA25B| db $BE, $20, $DA, $B1, $C3, $C4, $BC, $B5 ; «n Castle»
+|7EA263| db $20, $B9, $C3                          ; « is»
+|7EA266| db $05, $FF ; set delay
+|7EA268| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7EA26F| db $05, $04 ; set delay
+|7EA271| db $B6, $BC, $BF, $B1, $C4, $B9, $BE, $B7 ; «floating»
+|7EA279| db $20, $BF, $BE, $20, $C4, $B8, $B5, $20 ; « on the »
+|7EA281| db $C3, $B5, $B1, $2E                     ; «sea.»
+|7EA285| db $05, $FF ; set delay
+|7EA287| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7EA28E| db $05, $04 ; set delay
+|7EA290| db $3E, $20, $C7, $B9, $BC, $BC, $20, $C4 ; «I will t»
+|7EA298| db $B1, $BB, $B5, $20, $C9, $BF, $C5      ; «ake you»
+|7EA29F| db $02 ; new line
+|7EA2A0| db $05, $FF ; set delay
+|7EA2A2| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7EA2A9| db $05, $04 ; set delay
+|7EA2AB| db $C4, $B8, $B5, $C2, $B5, $2C, $20, $BC ; «there, l»
+|7EA2B3| db $B5, $C4, $27, $C3, $20, $BC, $B5, $B1 ; «et's lea»
+|7EA2BB| db $C6, $B5                               ; «ve»
+|7EA2BD| db $02 ; new line
+|7EA2BE| db $05, $FF ; set delay
+|7EA2C0| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7EA2C7| db $05, $04 ; set delay
+|7EA2C9| db $C2, $B9, $B7, $B8, $C4, $20, $B1, $C7 ; «right aw»
+|7EA2D1| db $B1, $C9, $2E, $2B                     ; «ay."»
+|7EA2D5| db $02 ; new line
+|7EA2D6| db $05, $14 ; set delay
+|7EA2D8| db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $A7 ; «Pocky:"L»
+|7EA2E0| db $B5, $C4, $27, $C3, $20, $B7, $BF, $21 ; «et's go!»
+|7EA2E8| db $2B                                    ; «"»
+|7EA2E9| db $00 ; end message
 
 ;===================================================================================================
 
@@ -5251,41 +5251,41 @@ Message_7EA0EA:
 ; Pocky:"Is that Demon
 ;        Castle?"
 Message_7EA2EA:
-#_7EA2EA: dw $0001, $0003, $0012, $001B ; TODO, box x position, box y position, width
-#_7EA2F2: dw $0003, $0000, $0000, $0000 ; height, indent, text start x, text start y, theme
-#_7EA2FA: dw .data, $0000 ; pointer
+|7EA2EA| dw $0001, $0003, $0012, $001B ; TODO, box x position, box y position, width
+|7EA2F2| dw $0003, $0000, $0000, $0000 ; height, indent, text start x, text start y, theme
+|7EA2FA| dw .data, $0000 ; pointer
 
 .data
-#_7EA2FE: db $05, $04 ; set delay
-#_7EA300: db $3C, $BF, $C2, $B4, $BF, $BE, $3A, $2B ; «Gordon:"»
-#_7EA308: db $D3, $B5, $20, $B3, $B1, $BE, $20, $B6 ; «We can f»
-#_7EA310: db $B9, $BE, $B1, $BC, $BC, $C9, $20, $C3 ; «inally s»
-#_7EA318: db $B5, $B5                               ; «ee»
-#_7EA31A: db $02 ; new line
-#_7EA31B: db $05, $FF ; set delay
-#_7EA31D: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7EA324: db $05, $04 ; set delay
-#_7EA326: db $C4, $B8, $B5, $20, $B3, $B1, $C3, $C4 ; «the cast»
-#_7EA32E: db $BC, $B5, $2E, $2E, $2E                ; «le...»
-#_7EA333: db $02 ; new line
-#_7EA334: db $05, $FF ; set delay
-#_7EA336: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7EA33D: db $05, $04 ; set delay
-#_7EA33F: db $AF, $B8, $B5, $C2, $B5, $20, $B9, $C4 ; «There it»
-#_7EA347: db $20, $B9, $C3, $2E, $2B                ; « is."»
-#_7EA34C: db $02 ; new line
-#_7EA34D: db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $3E ; «Pocky:"I»
-#_7EA355: db $C3, $20, $C4, $B8, $B1, $C4, $20, $DB ; «s that D»
-#_7EA35D: db $B5, $BD, $BF, $BE                     ; «emon»
-#_7EA361: db $02 ; new line
-#_7EA362: db $05, $FF ; set delay
-#_7EA364: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7EA36B: db $05, $04 ; set delay
-#_7EA36D: db $DA, $B1, $C3, $C4, $BC, $B5, $3F, $2B ; «Castle?"»
-#_7EA375: db $02 ; new line
-#_7EA376: db $05, $3C ; set delay
-#_7EA378: db $05, $04 ; set delay
-#_7EA37A: db $00 ; end message
+|7EA2FE| db $05, $04 ; set delay
+|7EA300| db $3C, $BF, $C2, $B4, $BF, $BE, $3A, $2B ; «Gordon:"»
+|7EA308| db $D3, $B5, $20, $B3, $B1, $BE, $20, $B6 ; «We can f»
+|7EA310| db $B9, $BE, $B1, $BC, $BC, $C9, $20, $C3 ; «inally s»
+|7EA318| db $B5, $B5                               ; «ee»
+|7EA31A| db $02 ; new line
+|7EA31B| db $05, $FF ; set delay
+|7EA31D| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7EA324| db $05, $04 ; set delay
+|7EA326| db $C4, $B8, $B5, $20, $B3, $B1, $C3, $C4 ; «the cast»
+|7EA32E| db $BC, $B5, $2E, $2E, $2E                ; «le...»
+|7EA333| db $02 ; new line
+|7EA334| db $05, $FF ; set delay
+|7EA336| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7EA33D| db $05, $04 ; set delay
+|7EA33F| db $AF, $B8, $B5, $C2, $B5, $20, $B9, $C4 ; «There it»
+|7EA347| db $20, $B9, $C3, $2E, $2B                ; « is."»
+|7EA34C| db $02 ; new line
+|7EA34D| db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $3E ; «Pocky:"I»
+|7EA355| db $C3, $20, $C4, $B8, $B1, $C4, $20, $DB ; «s that D»
+|7EA35D| db $B5, $BD, $BF, $BE                     ; «emon»
+|7EA361| db $02 ; new line
+|7EA362| db $05, $FF ; set delay
+|7EA364| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7EA36B| db $05, $04 ; set delay
+|7EA36D| db $DA, $B1, $C3, $C4, $BC, $B5, $3F, $2B ; «Castle?"»
+|7EA375| db $02 ; new line
+|7EA376| db $05, $3C ; set delay
+|7EA378| db $05, $04 ; set delay
+|7EA37A| db $00 ; end message
 
 ;===================================================================================================
 
@@ -5304,97 +5304,97 @@ Message_7EA2EA:
 ; Gordon:"You must return
 ;        safely."
 Message_7EA37B:
-#_7EA37B: dw $0001, $0003, $0012, $001B ; TODO, box x position, box y position, width
-#_7EA383: dw $0003, $0000, $0000, $0000 ; height, indent, text start x, text start y, theme
-#_7EA38B: dw .data, $0000 ; pointer
+|7EA37B| dw $0001, $0003, $0012, $001B ; TODO, box x position, box y position, width
+|7EA383| dw $0003, $0000, $0000, $0000 ; height, indent, text start x, text start y, theme
+|7EA38B| dw .data, $0000 ; pointer
 
 .data
-#_7EA38F: db $05, $28 ; set delay
-#_7EA391: db $05, $04 ; set delay
-#_7EA393: db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $AB ; «Pocky:"P»
-#_7EA39B: db $C2, $B9, $BE, $B3, $B5, $C3, $C3, $20 ; «rincess »
-#_7EA3A3: db $A7, $C5, $BE, $B1, $20, $B9, $C3      ; «Luna is»
-#_7EA3AA: db $02 ; new line
-#_7EA3AB: db $05, $FF ; set delay
-#_7EA3AD: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7EA3B4: db $05, $04 ; set delay
-#_7EA3B6: db $B9, $BD, $C0, $C2, $B9, $C3, $BF, $BE ; «imprison»
-#_7EA3BE: db $B5, $B4, $20, $B9, $BE, $20, $C4, $B8 ; «ed in th»
-#_7EA3C6: db $B5, $C2, $B5                          ; «ere»
-#_7EA3C9: db $02 ; new line
-#_7EA3CA: db $05, $FF ; set delay
-#_7EA3CC: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7EA3D3: db $05, $04 ; set delay
-#_7EA3D5: db $B9, $C3, $BE, $27, $C4, $20, $C3, $B8 ; «isn't sh»
-#_7EA3DD: db $B5, $3F, $2B                          ; «e?"»
-#_7EA3E0: db $02 ; new line
-#_7EA3E1: db $05, $14 ; set delay
-#_7EA3E3: db $05, $04 ; set delay
-#_7EA3E5: db $3C, $BF, $C2, $B4, $BF, $BE, $3A, $2B ; «Gordon:"»
-#_7EA3ED: db $DB, $C9, $BE, $B1, $B7, $BF, $BE, $20 ; «Dynagon »
-#_7EA3F5: db $B9, $C3, $20, $C4, $B8, $B5, $C2, $B5 ; «is there»
-#_7EA3FD: db $02 ; new line
-#_7EA3FE: db $05, $FF ; set delay
-#_7EA400: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7EA407: db $05, $04 ; set delay
-#_7EA409: db $C4, $BF, $BF, $2E, $2B                ; «too."»
-#_7EA40E: db $02 ; new line
-#_7EA40F: db $05, $FF ; set delay
-#_7EA411: db $20, $20, $20, $20, $20, $20           ; «      »
-#_7EA417: db $05, $04 ; set delay
-#_7EA419: db $2B, $3E, $C4, $20, $B9, $C3, $20, $C4 ; «"It is t»
-#_7EA421: db $B9, $BD, $B5, $20, $B6, $BF, $C2, $20 ; «ime for »
-#_7EA429: db $C4, $B8, $B5                          ; «the»
-#_7EA42C: db $02 ; new line
-#_7EA42D: db $05, $FF ; set delay
-#_7EA42F: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7EA436: db $05, $04 ; set delay
-#_7EA438: db $B6, $B9, $BE, $B1, $BC, $20, $B2, $B1 ; «final ba»
-#_7EA440: db $C4, $C4, $BC, $B5, $2E                ; «ttle.»
-#_7EA445: db $02 ; new line
-#_7EA446: db $05, $FF ; set delay
-#_7EA448: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7EA44F: db $05, $04 ; set delay
-#_7EA451: db $DB, $BF, $20, $C9, $BF, $C5, $C2, $20 ; «Do your »
-#_7EA459: db $B2, $B5, $C3, $C4, $2E, $2B           ; «best."»
-#_7EA45F: db $02 ; new line
-#_7EA460: db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $AF ; «Pocky:"T»
-#_7EA468: db $B8, $B1, $BE, $BB, $20, $C9, $BF, $C5 ; «hank you»
-#_7EA470: db $2C                                    ; «,»
-#_7EA471: db $02 ; new line
-#_7EA472: db $05, $FF ; set delay
-#_7EA474: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7EA47B: db $05, $04 ; set delay
-#_7EA47D: db $3E, $20, $C7, $B9, $BC, $BC, $20, $B4 ; «I will d»
-#_7EA485: db $B5, $B6, $B9, $BE, $B9, $C4, $B5, $BC ; «efinitel»
-#_7EA48D: db $C9                                    ; «y»
-#_7EA48E: db $02 ; new line
-#_7EA48F: db $05, $FF ; set delay
-#_7EA491: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7EA498: db $05, $04 ; set delay
-#_7EA49A: db $C2, $B5, $C3, $B3, $C5, $B5, $20, $AB ; «rescue P»
-#_7EA4A2: db $C2, $B9, $BE, $B3, $B5, $C3, $C3      ; «rincess»
-#_7EA4A9: db $02 ; new line
-#_7EA4AA: db $05, $FF ; set delay
-#_7EA4AC: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7EA4B3: db $05, $04 ; set delay
-#_7EA4B5: db $A7, $C5, $BE, $B1, $2E, $2B           ; «Luna."»
-#_7EA4BB: db $02 ; new line
-#_7EA4BC: db $3C, $BF, $C2, $B4, $BF, $BE, $3A, $2B ; «Gordon:"»
-#_7EA4C4: db $D5, $BF, $C5, $20, $BD, $C5, $C3, $C4 ; «You must»
-#_7EA4CC: db $20, $C2, $B5, $C4, $C5, $C2, $BE      ; « return»
-#_7EA4D3: db $02 ; new line
-#_7EA4D4: db $05, $FF ; set delay
-#_7EA4D6: db $20, $20, $20, $20, $20, $20, $20      ; «       »
-#_7EA4DD: db $05, $04 ; set delay
-#_7EA4DF: db $C3, $B1, $B6, $B5, $BC, $C9, $2E, $2B ; «safely."»
-#_7EA4E7: db $05, $28 ; set delay
-#_7EA4E9: db $05, $04 ; set delay
-#_7EA4EB: db $00 ; end message
+|7EA38F| db $05, $28 ; set delay
+|7EA391| db $05, $04 ; set delay
+|7EA393| db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $AB ; «Pocky:"P»
+|7EA39B| db $C2, $B9, $BE, $B3, $B5, $C3, $C3, $20 ; «rincess »
+|7EA3A3| db $A7, $C5, $BE, $B1, $20, $B9, $C3      ; «Luna is»
+|7EA3AA| db $02 ; new line
+|7EA3AB| db $05, $FF ; set delay
+|7EA3AD| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7EA3B4| db $05, $04 ; set delay
+|7EA3B6| db $B9, $BD, $C0, $C2, $B9, $C3, $BF, $BE ; «imprison»
+|7EA3BE| db $B5, $B4, $20, $B9, $BE, $20, $C4, $B8 ; «ed in th»
+|7EA3C6| db $B5, $C2, $B5                          ; «ere»
+|7EA3C9| db $02 ; new line
+|7EA3CA| db $05, $FF ; set delay
+|7EA3CC| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7EA3D3| db $05, $04 ; set delay
+|7EA3D5| db $B9, $C3, $BE, $27, $C4, $20, $C3, $B8 ; «isn't sh»
+|7EA3DD| db $B5, $3F, $2B                          ; «e?"»
+|7EA3E0| db $02 ; new line
+|7EA3E1| db $05, $14 ; set delay
+|7EA3E3| db $05, $04 ; set delay
+|7EA3E5| db $3C, $BF, $C2, $B4, $BF, $BE, $3A, $2B ; «Gordon:"»
+|7EA3ED| db $DB, $C9, $BE, $B1, $B7, $BF, $BE, $20 ; «Dynagon »
+|7EA3F5| db $B9, $C3, $20, $C4, $B8, $B5, $C2, $B5 ; «is there»
+|7EA3FD| db $02 ; new line
+|7EA3FE| db $05, $FF ; set delay
+|7EA400| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7EA407| db $05, $04 ; set delay
+|7EA409| db $C4, $BF, $BF, $2E, $2B                ; «too."»
+|7EA40E| db $02 ; new line
+|7EA40F| db $05, $FF ; set delay
+|7EA411| db $20, $20, $20, $20, $20, $20           ; «      »
+|7EA417| db $05, $04 ; set delay
+|7EA419| db $2B, $3E, $C4, $20, $B9, $C3, $20, $C4 ; «"It is t»
+|7EA421| db $B9, $BD, $B5, $20, $B6, $BF, $C2, $20 ; «ime for »
+|7EA429| db $C4, $B8, $B5                          ; «the»
+|7EA42C| db $02 ; new line
+|7EA42D| db $05, $FF ; set delay
+|7EA42F| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7EA436| db $05, $04 ; set delay
+|7EA438| db $B6, $B9, $BE, $B1, $BC, $20, $B2, $B1 ; «final ba»
+|7EA440| db $C4, $C4, $BC, $B5, $2E                ; «ttle.»
+|7EA445| db $02 ; new line
+|7EA446| db $05, $FF ; set delay
+|7EA448| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7EA44F| db $05, $04 ; set delay
+|7EA451| db $DB, $BF, $20, $C9, $BF, $C5, $C2, $20 ; «Do your »
+|7EA459| db $B2, $B5, $C3, $C4, $2E, $2B           ; «best."»
+|7EA45F| db $02 ; new line
+|7EA460| db $AB, $BF, $B3, $BB, $C9, $3A, $2B, $AF ; «Pocky:"T»
+|7EA468| db $B8, $B1, $BE, $BB, $20, $C9, $BF, $C5 ; «hank you»
+|7EA470| db $2C                                    ; «,»
+|7EA471| db $02 ; new line
+|7EA472| db $05, $FF ; set delay
+|7EA474| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7EA47B| db $05, $04 ; set delay
+|7EA47D| db $3E, $20, $C7, $B9, $BC, $BC, $20, $B4 ; «I will d»
+|7EA485| db $B5, $B6, $B9, $BE, $B9, $C4, $B5, $BC ; «efinitel»
+|7EA48D| db $C9                                    ; «y»
+|7EA48E| db $02 ; new line
+|7EA48F| db $05, $FF ; set delay
+|7EA491| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7EA498| db $05, $04 ; set delay
+|7EA49A| db $C2, $B5, $C3, $B3, $C5, $B5, $20, $AB ; «rescue P»
+|7EA4A2| db $C2, $B9, $BE, $B3, $B5, $C3, $C3      ; «rincess»
+|7EA4A9| db $02 ; new line
+|7EA4AA| db $05, $FF ; set delay
+|7EA4AC| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7EA4B3| db $05, $04 ; set delay
+|7EA4B5| db $A7, $C5, $BE, $B1, $2E, $2B           ; «Luna."»
+|7EA4BB| db $02 ; new line
+|7EA4BC| db $3C, $BF, $C2, $B4, $BF, $BE, $3A, $2B ; «Gordon:"»
+|7EA4C4| db $D5, $BF, $C5, $20, $BD, $C5, $C3, $C4 ; «You must»
+|7EA4CC| db $20, $C2, $B5, $C4, $C5, $C2, $BE      ; « return»
+|7EA4D3| db $02 ; new line
+|7EA4D4| db $05, $FF ; set delay
+|7EA4D6| db $20, $20, $20, $20, $20, $20, $20      ; «       »
+|7EA4DD| db $05, $04 ; set delay
+|7EA4DF| db $C3, $B1, $B6, $B5, $BC, $C9, $2E, $2B ; «safely."»
+|7EA4E7| db $05, $28 ; set delay
+|7EA4E9| db $05, $04 ; set delay
+|7EA4EB| db $00 ; end message
 
 ;===================================================================================================
 
-#_7EA4EC: db $00, $00, $00, $00, $00, $00, $00, $00
-#_7EA4F4: db $00, $00, $00, $00, $00, $00
+|7EA4EC| db $00, $00, $00, $00, $00, $00, $00, $00
+|7EA4F4| db $00, $00, $00, $00, $00, $00
 
 ;===================================================================================================
